@@ -10,22 +10,22 @@
 
   <!-- Sarlavha -->
   <text x="325" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" letter-spacing="0.3">
-    TARMOQLANUVCHI ALGORITM BLOK-SXEMASI (GOST 19.701-90)
+    TARMOQLANUVÇI ALGORITM BLOK-SXEMASI (GOST 19.701-90)
   </text>
   <text x="325" y="50" text-anchor="middle" font-size="12" fill="#64748b">
-    Masala: Ikki sonning kattasini (Maximum: a va b) topish va solishtirish
+    Masala: Ikki sonning kattasini (Maximum: a va b) topiş va soliştiriş
   </text>
 
   <!-- 1. Boshlanish -->
   <rect x="245" y="68" width="160" height="40" rx="20" ry="20" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadowB)"/>
-  <text x="325" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Boshlanish</text>
+  <text x="325" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Boşlaniş</text>
 
   <!-- Chiziq -->
   <line x1="325" y1="108" x2="325" y2="136" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>
 
   <!-- 2. Kiritish -->
   <polygon points="240,180 410,180 390,140 220,140" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadowB)"/>
-  <text x="315" y="165" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Kiritish: a, b</text>
+  <text x="315" y="165" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Kiritiş: a, b</text>
 
   <!-- Chiziq -->
   <line x1="315" y1="180" x2="325" y2="214" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>
@@ -42,7 +42,7 @@
   <!-- O'ngga shox (Yo'q / Yolg'on) -->
   <line x1="430" y1="260" x2="510" y2="260" stroke="#2563eb" stroke-width="2"/>
   <line x1="510" y1="260" x2="510" y2="308" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>
-  <text x="445" y="250" font-size="12" font-weight="700" fill="#dc2626">Yo'q (Yolg'on / 0)</text>
+  <text x="445" y="250" font-size="12" font-weight="700" fill="#dc2626">Yöq (Yolğon / 0)</text>
 
   <!-- Chap blok: max = a -->
   <rect x="70" y="312" width="140" height="42" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2" filter="url(#shadowB)"/>
@@ -60,7 +60,7 @@
 
   <!-- Chiqarish (Parallelogramm) -->
   <polygon points="230,458 420,458 400,418 210,418" fill="#fdf4ff" stroke="#a855f7" stroke-width="2" filter="url(#shadowB)"/>
-  <text x="315" y="443" text-anchor="middle" font-size="13" font-weight="600" fill="#6b21a8">Chiqarish: max</text>
+  <text x="315" y="443" text-anchor="middle" font-size="13" font-weight="600" fill="#6b21a8">Çiqariş: max</text>
 
   <!-- Chiziq -->
   <line x1="315" y1="458" x2="325" y2="492" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowB)"/>

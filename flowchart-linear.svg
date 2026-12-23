@@ -12,22 +12,22 @@
 
   <!-- Sarlavha -->
   <text x="300" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" letter-spacing="0.3">
-    CHIZIQLI ALGORITM BLOK-SXEMASI (GOST 19.701-90)
+    ÇIZIQLI ALGORITM BLOK-SXEMASI (GOST 19.701-90)
   </text>
   <text x="300" y="52" text-anchor="middle" font-size="12" fill="#64748b">
-    Masala: To'g'ri to'rtburchak yuzi (S = a · b) va perimetrini (P = 2 · (a + b)) hisoblash
+    Masala: Töğri törtburçak yuzi (S = a · b) va perimetrini (P = 2 · (a + b)) hisoblaş
   </text>
 
   <!-- 1. Boshlanish (Oval) -->
   <rect x="220" y="70" width="160" height="42" rx="21" ry="21" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#cardDropShadow)"/>
-  <text x="300" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Boshlanish</text>
+  <text x="300" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Boşlaniş</text>
 
   <!-- Chiziq 1 -->
   <line x1="300" y1="112" x2="300" y2="142" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
 
   <!-- 2. Kiritish (Parallelogramm) -->
   <polygon points="215,188 385,188 365,146 195,146" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#cardDropShadow)"/>
-  <text x="290" y="172" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Kiritish: a, b (tomonlar)</text>
+  <text x="290" y="172" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Kiritiş: a, b (tomonlar)</text>
 
   <!-- Chiziq 2 -->
   <line x1="290" y1="188" x2="290" y2="222" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>
@@ -48,7 +48,7 @@
 
   <!-- 5. Chiqarish (Parallelogramm) -->
   <polygon points="215,428 385,428 365,386 195,386" fill="#fdf4ff" stroke="#a855f7" stroke-width="2" filter="url(#cardDropShadow)"/>
-  <text x="290" y="412" text-anchor="middle" font-size="13" font-weight="600" fill="#6b21a8">Chiqarish: S, P</text>
+  <text x="290" y="412" text-anchor="middle" font-size="13" font-weight="600" fill="#6b21a8">Çiqariş: S, P</text>
 
   <!-- Chiziq 5 -->
   <line x1="290" y1="428" x2="290" y2="462" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)"/>

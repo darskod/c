@@ -654,8 +654,8 @@ const PROGRAMMING_COURSE = [
                                 [
                                     "<code>\\\"</code>",
                                     "Qöştirnoq belgisini matnda çiqariş",
-                                    "<code>printf(\"Kitob \\\"O'tkan kunlar\\\"\");</code>",
-                                    "Kitob \"O'tkan kunlar\""
+                                    "<code>printf(\"Kitob \\\"Ötkan kunlar\\\"\");</code>",
+                                    "Kitob \"Ötkan kunlar\""
                                 ],
                                 [
                                     "<code>\\0</code>",
@@ -1862,7 +1862,7 @@ const PROGRAMMING_COURSE = [
                     },
                     {
                         "name": "3-Misol: switch bilan baho harfini izohlaş",
-                        "desc": "char qiymati boyiça tanlaş.",
+                        "desc": "char qiymati böyiça tanlaş.",
                         "codeC": "#include <stdio.h>\n\nvoid izoh(char baho) {\n    switch (baho) {\n        case 'A': case 'a': printf(\"%c: A'lo\\n\", baho); break;\n        case 'B': case 'b': printf(\"%c: Yaxşi\\n\", baho); break;\n        case 'C': case 'c': printf(\"%c: Qoniqarli\\n\", baho); break;\n        case 'F': case 'f': printf(\"%c: Qayta topşiriş\\n\", baho); break;\n        default:            printf(\"%c: Noma'lum belgi\\n\", baho);\n    }\n}\n\nint main() {\n    izoh('A');\n    izoh('b');\n    izoh('F');\n    izoh('Z');\n    return 0;\n}",
                         "codeCpp": "#include <iostream>\n#include <cctype>\nusing namespace std;\n\nvoid izoh(char baho) {\n    cout << baho << \": \";\n    switch (toupper(baho)) {\n        case 'A': cout << \"A'lo\"; break;\n        case 'B': cout << \"Yaxşi\"; break;\n        case 'C': cout << \"Qoniqarli\"; break;\n        case 'F': cout << \"Qayta topşiriş\"; break;\n        default:  cout << \"Noma'lum belgi\";\n    }\n    cout << endl;\n}\n\nint main() {\n    for (char c : {'A', 'b', 'F', 'Z'}) izoh(c);\n    return 0;\n}",
                         "explanation": [
@@ -2310,7 +2310,7 @@ const PROGRAMMING_COURSE = [
                         "codeCpp": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    int b[3][4] = {{5, 4, 3, 5}, {4, 4, 5, 5}, {3, 5, 4, 4}};\n    cout << fixed << setprecision(2);\n    for (int i = 0; i < 3; i++) {\n        int s = 0;\n        for (int j = 0; j < 4; j++) s += b[i][j];\n        cout << i + 1 << \"-talaba örtaça: \" << s / 4.0 << endl;\n    }\n    for (int j = 0; j < 4; j++) {\n        int s = 0;\n        for (int i = 0; i < 3; i++) s += b[i][j];\n        cout << j + 1 << \"-fan yiğindi: \" << s << endl;\n    }\n    return 0;\n}",
                         "explanation": [
                             "`b[i][j]`: i — qator (talaba), j — ustun (fan).",
-                            "Qator yiğindisi uçun taşqi sikl i boyiça, ustun uçun j boyiça yuradi.",
+                            "Qator yiğindisi uçun taşqi sikl i böyiça, ustun uçun j böyiça yuradi.",
                             "Yiğindi `s` har yangi qatorda nolga qaytariladi.",
                             "`s / 4.0` haqiqiy bölişni ta'minlaydi."
                         ],
@@ -2581,7 +2581,7 @@ const PROGRAMMING_COURSE = [
                         "explanation": [
                             "`swap(&x, &y)` — x va y ning manzillari uzatiladi.",
                             "`*a = *b` — Körsatkiç orqali töğridan-töğri asl x va y joylaşgan xotiradagi qiymatlar örni almaştiriladi.",
-                            "Qiymat boyiça uzatilsa almaşiş faqat funksiya içida qolardi."
+                            "Qiymat böyiça uzatilsa almaşiş faqat funksiya içida qolardi."
                         ],
                         "terminalOutput": "Oldin: x = 10, y = 20\nKeyin: x = 20, y = 10 (Muvaffaqiyatli almaşdi!)",
                         "terminalOutputCpp": "x: 20, y: 10"
@@ -2592,7 +2592,7 @@ const PROGRAMMING_COURSE = [
                         "codeC": "#include <stdio.h>\n\nvoid qiymat(int x)   { x += 100; }\nvoid manzil(int *x)  { *x += 100; }\n\nint main() {\n    int n = 5;\n    qiymat(n);\n    printf(\"qiymat böyiça: %d\\n\", n);\n    manzil(&n);\n    printf(\"manzil böyiça: %d\\n\", n);\n    return 0;\n}",
                         "codeCpp": "#include <iostream>\nusing namespace std;\n\nvoid qiymat(int x)  { x += 100; }\nvoid havola(int &x) { x += 100; }\n\nint main() {\n    int n = 5;\n    qiymat(n);\n    cout << \"qiymat böyiça: \" << n << endl;\n    havola(n);\n    cout << \"manzil böyiça: \" << n << endl;\n    return 0;\n}",
                         "explanation": [
-                            "Qiymat boyiça uzatilganda funksiya nusxa bilan işlaydi, `n` özgarmaydi.",
+                            "Qiymat böyiça uzatilganda funksiya nusxa bilan işlaydi, `n` özgarmaydi.",
                             "Manzil berilsa, `*x` orqali asl özgaruvçiga yoziladi.",
                             "C++ havolasi (`int &x`) buni `*` va `&` siz bajaradi.",
                             "Katta obyektlarni `const &` bilan uzatiş ortiqça nusxadan qutqaradi."
@@ -3400,7 +3400,7 @@ const PROGRAMMING_COURSE = [
                     "`Klass obj();` — bu obyekt emas, funksiya e'loni! Standart konstruktor uçun `Klass obj;` yoki `Klass obj{};` yozing."
                 ],
                 "theory": {
-                    "formula": "class A {\npublic:\n    A();                 // standart konstruktor\n    A(int x) : m(x) {}   // parametrli + initsializatsiya ro'yxati\n    ~A();                // destruktor\n    static int soni;     // umumiy a'zo\n};",
+                    "formula": "class A {\npublic:\n    A();                 // standart konstruktor\n    A(int x) : m(x) {}   // parametrli + initsializatsiya röyxati\n    ~A();                // destruktor\n    static int soni;     // umumiy a'zo\n};",
                     "points": [
                         "Konstruktor nomi klass nomi bilan bir xil va qaytariş turi yöq. Bir neçta konstruktor bölişi mumkin (overloading).",
                         "Initsializatsiya röyxati `: eni(e), boyi(b)` — maydonlarni konstruktor tanasidan oldin boşlaydi; `const` va havola maydonlar uçun majburiy.",

@@ -13836,7 +13836,7 @@ const QUIZ_ARENA_DATA = {
           },
           {
             "type": "concept",
-            "q": "C da \"lug'at\" (söz → son) qanday yasaladi?",
+            "q": "C da \"luğat\" (söz → son) qanday yasaladi?",
             "options": [
               "Struktura massivi + qölda qidiriş (yoki xeş jadval)",
               "map turi bilan",
