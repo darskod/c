@@ -1991,8 +1991,6 @@ body.in-quiz-arena .arena-callout-hint {
     right: 0;
     bottom: 0;
     background: rgba(15, 23, 42, 0.65) !important;
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
     z-index: 990 !important;
     cursor: pointer;
 }
@@ -2932,7 +2930,6 @@ body.in-quiz-arena .arena-callout-hint {
     right: 0;
     bottom: 0;
     background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(4px);
     z-index: 1000;
     display: flex;
     align-items: center;
@@ -3654,7 +3651,6 @@ body.in-quiz-arena .arena-callout-hint {
     width: 100vw;
     height: 100vh;
     background: rgba(15, 23, 42, 0.75);
-    backdrop-filter: blur(6px);
     z-index: 99999;
     display: flex;
     align-items: center;
@@ -3867,8 +3863,6 @@ code, pre, kbd, .code-editor-body, .theory-formula-code, .output-box { font-fami
 
 /* ---------- Sarlavha va sidebar ---------- */
 .site-header, .left-sidebar, .sidebar-header {
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
-    backdrop-filter: saturate(180%) blur(14px);
     border-color: var(--border-color) !important;
 }
 .sidebar-search-input { border: 1px solid var(--border-color) !important; border-radius: 10px !important; color: var(--text-color) !important;
@@ -3991,7 +3985,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .output-content .ce-muted { color: var(--terminal-muted, #8796b3); font-style: italic; }
 
 /* Kod maydoni (playground) */
-.pg-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(8, 12, 24, .6); backdrop-filter: blur(3px);
+.pg-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(8, 12, 24, .6);
     display: flex; align-items: flex-start; justify-content: center; padding: 4vh 16px; overflow-y: auto; }
 .pg-box { width: min(980px, 100%); border: 1px solid var(--border-color); padding: 18px 20px 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
 .pg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -4332,7 +4326,7 @@ h1, h2, h3, .example-title, .theory-card-title, .exercise-card-title, .pg-title,
 .left-sidebar, .site-header { background-image: none !important; }
 
 /* Bezak emojilari — olib taşlanadi, matn özi gapiradi */
-.why-icon, .theory-icon, .pitfalls-icon, .arena-icon, .callout-arrow, .module-icon { display: none !important; }
+.why-icon, .theory-icon, .pitfalls-icon, .arena-icon, .callout-arrow { display: none !important; }
 button, input, select { font-family: inherit !important; }
 .sidebar-section-title { text-transform: none !important; letter-spacing: -.01em !important; font-weight: 750 !important; }
 .module-name-text { font-weight: 600; }
@@ -4409,3 +4403,16 @@ code, pre, textarea, .ce-ta { font-variant-ligatures: none; font-feature-setting
 @media (max-width: 640px) {
     .topic-info-card { padding-left: 14px !important; }
 }
+/* =====================================================================
+   3D KÖRINIŞ — sirtlar qalin, tugmalar bosiladi. Blur va oğir soyalar yöq.
+   ===================================================================== */
+.module-icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; color: var(--text-muted); border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-bg); }
+.sidebar-module-item.active .module-icon { background: var(--accent); color: #182440; border-color: #182440; }
+#topicIcon { display: block; margin-bottom: 12px; }
+#topicIcon .ik3 { width: 58px; height: 58px; --d: 10px; }
+.theory-main-card, .example-card, .w3-exercise-card, .pitfalls-card, .ascii-banner-card, .module-test-cta { box-shadow: 0 5px 0 var(--border-color) !important; }
+.nav-step-btn, .btn-editor, .btn-ex-submit, .btn-ex-secondary, .btn-summary-primary, .btn-summary-secondary, .btn-play-level { box-shadow: 0 4px 0 color-mix(in srgb, var(--border-color) 80%, #182440) !important; transition: transform .08s, box-shadow .08s !important; }
+.nav-step-btn:active:not(:disabled), .btn-editor:active, .btn-ex-submit:active, .btn-ex-secondary:active, .btn-summary-primary:active, .btn-summary-secondary:active, .btn-play-level:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 var(--border-color) !important; }
+.in-game-choice-btn, .ex-option { box-shadow: 0 4px 0 var(--border-color); }
+.level-icon-wrap { background: none !important; border: 0 !important; box-shadow: none !important; }
+.site-header, .left-sidebar, .sidebar-header { background: var(--bg-color) !important; }

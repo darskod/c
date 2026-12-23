@@ -15,19 +15,21 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" href="kiut-logo.png">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232346b0'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='25' font-weight='800' text-anchor='middle' fill='%236fdcea'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
     
     <!-- Highlight.js Themes (Atom One Dark & Atom One Light) -->
-    <link id="hljsDark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link id="hljsDark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" media="print" onload="this.media=\'all\'">
     <link id="hljsLight" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-light.min.css" disabled>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/c.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/cpp.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/c.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/cpp.min.js"></script>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Caveat:wght@500..700&family=JetBrains+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="style.css?v=202612231446">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Caveat:wght@500..700&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Caveat:wght@500..700&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+    <link rel="stylesheet" href="style.css?v=202612231506">
+    <link rel="stylesheet" href="jonli.css?v=202612231506">
 </head>
 <body>
     <!-- W3SCHOOLS USLUBIDAGI TOZA VA IXÇAM HEADER -->
@@ -138,7 +140,7 @@
             <div class="topic-info-card" id="topicInfoCard">
                 <div class="topic-info-header">
                     <div class="topic-title-area">
-                        <span class="topic-badge" id="topicModuleBadge">Modul 1</span>
+                        <span id="topicIcon" aria-hidden="true"></span><span class="topic-badge" id="topicModuleBadge">Modul 1</span>
                         <h2 id="currentTopicTitle">Yuklanmoqda...</h2>
                     </div>
                     <div class="nav-breadcrumb-sub" id="currentSubtopicPill"></div>
@@ -174,16 +176,19 @@
             <div class="ascii-banner-card" id="asciiBannerCard" style="display: none;">
                 <div class="ascii-banner-header">
                     <div class="ascii-banner-title">
-                        <span id="asciiBannerTitleText" data-i18n="asciiBannerTitle">📊 Standart ASCII Jadvali (Standard ASCII Table - KIUT Computer Science)</span>
+                        <span id="asciiBannerTitleText" data-i18n="asciiBannerTitle">Standart ASCII Jadvali (Standard ASCII Table - KIUT Computer Science)</span>
                     </div>
                     <button class="btn-zoom-ascii" onclick="openImageZoom('ascii-table.png', 'Standart ASCII Jadvali (0 - 127)')" title="Kattalaştiriş va töliq köriş">
                         🔍 Kattalaştiriş
                     </button>
                 </div>
                 <div class="ascii-img-wrapper" onclick="openImageZoom('ascii-table.png', 'Standart ASCII Jadvali (0 - 127)')" title="Kattalaştiriş uçun bosing">
-                    <img src="ascii-table.png" alt="Standard ASCII Table" class="ascii-img">
+                    <img src="ascii-table.png" alt="Standart ASCII jadvali" class="ascii-img" loading="lazy">
                 </div>
             </div>
+
+            <!-- Qadamli 3D pleyer (jonli.js) -->
+            <div id="jonliSlot"></div>
 
             <!-- W3SCHOOLS USLUBIDAGI AMALIY MISOLLAR (C, C++ YOKI YONMA-YON TAQQOSLAŞ) -->
             <div class="example-section" id="examplesContainer">
@@ -267,24 +272,24 @@
                 <h4 class="footer-title" id="footerQuickTitle">Kurs böğlimlari</h4>
                 <ul class="footer-links-list">
                     <li class="ft-group">Asoslar</li>
-                    <li><a href="#" onclick="selectModule('module_01'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🔢 Sanoq sistemalari va ASCII</a></li>
-                    <li><a href="#" onclick="selectModule('module_03'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🧭 Algoritmlar va blok-sxemalar</a></li>
+                    <li><a href="#" onclick="selectModule('module_01'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Sanoq sistemalari va ASCII</a></li>
+                    <li><a href="#" onclick="selectModule('module_03'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Algoritmlar va blok-sxemalar</a></li>
                     <li class="ft-group">C va C++ asoslari</li>
-                    <li><a href="#" onclick="selectModule('module_04'); window.scrollTo({top:0, behavior:'smooth'}); return false;">💻 Dasturlaşga kiriş</a></li>
-                    <li><a href="#" onclick="selectModule('module_07'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🔀 Şartlar va sikllar</a></li>
-                    <li><a href="#" onclick="selectModule('module_10'); window.scrollTo({top:0, behavior:'smooth'}); return false;">📊 Massivlar va matritsalar</a></li>
-                    <li><a href="#" onclick="selectModule('module_12'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🎯 Körsatkiçlar va funksiyalar</a></li>
+                    <li><a href="#" onclick="selectModule('module_04'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Dasturlaşga kiriş</a></li>
+                    <li><a href="#" onclick="selectModule('module_07'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Şartlar va sikllar</a></li>
+                    <li><a href="#" onclick="selectModule('module_10'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Massivlar va matritsalar</a></li>
+                    <li><a href="#" onclick="selectModule('module_12'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Körsatkiçlar va funksiyalar</a></li>
                     <li class="ft-group">C tili: çuqurlaştirilgan</li>
-                    <li><a href="#" onclick="selectModule('module_16'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🧱 Strukturalar</a></li>
-                    <li><a href="#" onclick="selectModule('module_17'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🧠 Dinamik xotira</a></li>
-                    <li><a href="#" onclick="selectModule('module_18'); window.scrollTo({top:0, behavior:'smooth'}); return false;">📁 Fayllar</a></li>
+                    <li><a href="#" onclick="selectModule('module_16'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Strukturalar</a></li>
+                    <li><a href="#" onclick="selectModule('module_17'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Dinamik xotira</a></li>
+                    <li><a href="#" onclick="selectModule('module_18'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Fayllar</a></li>
                     <li class="ft-group">C++ va OOP</li>
-                    <li><a href="#" onclick="selectModule('module_19'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🏛️ Klass va obyekt</a></li>
-                    <li><a href="#" onclick="selectModule('module_20'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🧬 Meros va polimorfizm</a></li>
-                    <li><a href="#" onclick="selectModule('module_21'); window.scrollTo({top:0, behavior:'smooth'}); return false;">🧰 Şablonlar va STL</a></li>
+                    <li><a href="#" onclick="selectModule('module_19'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Klass va obyekt</a></li>
+                    <li><a href="#" onclick="selectModule('module_20'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Meros va polimorfizm</a></li>
+                    <li><a href="#" onclick="selectModule('module_21'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Şablonlar va STL</a></li>
                     <li class="ft-group">Vositalar</li>
                     <li><a href="#/kod">🧪 Kod maydoni (onlayn kompilyator)</a></li>
-                    <li><a href="#" onclick="toggleQuizArena(true); return false;">🎮 Quiz Arena va yakuniy imtihon</a></li>
+                    <li><a href="#" onclick="toggleQuizArena(true); return false;">Quiz Arena va yakuniy imtihon</a></li>
                 </ul>
             </div>
 
@@ -356,12 +361,14 @@
         </div>
     </div>
 
-    <script src="course-data.js?v=202612231446"></script>
-    <script src="quiz-data.js?v=202612231446"></script>
-    <script src="examples-tools.js?v=202612231446"></script>
-    <script src="exercises-data.js?v=202612231446"></script>
-    <script src="compiler.js?v=202612231446"></script>
-    <script src="runner-ui.js?v=202612231446"></script>
-    <script src="script.js?v=202612231446"></script>
+    <script defer src="course-data.js?v=202612231506"></script>
+    <script defer src="examples-tools.js?v=202612231506"></script>
+    <script defer src="exercises-data.js?v=202612231506"></script>
+    <script defer src="compiler.js?v=202612231506"></script>
+    <script defer src="runner-ui.js?v=202612231506"></script>
+    <script defer src="ikon.js?v=202612231506"></script>
+    <script defer src="jonli.js?v=202612231506"></script>
+    <script defer src="jonli-data.js?v=202612231506"></script>
+    <script defer src="script.js?v=202612231506"></script>
 </body>
 </html>

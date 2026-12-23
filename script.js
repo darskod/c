@@ -7,12 +7,29 @@
 // ==================== TRANSLATIONS (UZ, EN, RU) ====================
 // Quiz Arena: yakuniy imtihon alohida ID da, oxirgi modul bosqiçi ma'lumotdan hisoblanadi
 const FINAL_EXAM_ID = 99;
-const LAST_MODULE_LEVEL = (typeof QUIZ_ARENA_DATA !== "undefined" && QUIZ_ARENA_DATA.levels)
-    ? Math.max(...QUIZ_ARENA_DATA.levels.filter(l => !l.isFinalExam).map(l => l.id))
-    : 21;
+const LAST_MODULE_LEVEL = Math.max(...PROGRAMMING_COURSE.map(m => m.num));
 function allLevelIds() {
-    return (typeof QUIZ_ARENA_DATA !== "undefined" && QUIZ_ARENA_DATA.levels) ? QUIZ_ARENA_DATA.levels.map(l => l.id) : [];
+    return [...PROGRAMMING_COURSE.map(m => m.num), FINAL_EXAM_ID];
 }
+
+// Test savollari (644 KB) faqat Quiz Arena oçilganda yuklanadi
+let quizWaiters = null;
+function quizReady(cb) {
+    if (typeof QUIZ_ARENA_DATA !== "undefined") return true;
+    if (quizWaiters) { quizWaiters.push(cb); return false; }
+    quizWaiters = [cb];
+    const sc = document.createElement("script");
+    sc.src = "quiz-data.js" + (document.querySelector('script[src*="script.js"]').src.match(/\?v=\w+/) || [""])[0];
+    sc.onload = () => { const q = quizWaiters; quizWaiters = null; q.forEach(f => f()); };
+    sc.onerror = () => { quizWaiters = null; sc.remove(); };
+    document.head.appendChild(sc);
+    return false;
+}
+
+// Modul raqamiga mos ikonkalar (ikon.js)
+const MODULE_ICONS = ["bits", "ascii", "flow", "terminal", "types", "ops", "branch", "loop", "skip", "array", "matrix", "pointer", "func", "recursion", "quotes", "struct", "chip", "file", "cube", "inherit", "plug"];
+const BADGE_ICONS = { badge_first_blood: "smile", badge_streak_3: "bolt", badge_streak_7: "bolt", badge_level_3: "chip", badge_pointer_master: "pointer", badge_halfway: "path", badge_xp_500: "trophy", badge_perfectionist: "heart", badge_final_exam_champ: "cap" };
+const modIcon = num => num === FINAL_EXAM_ID ? "cap" : MODULE_ICONS[num - 1];
 
 const TRANSLATIONS = {
     "uz": {
@@ -28,13 +45,13 @@ const TRANSLATIONS = {
         "whyTitle": "Nima uçun kerak? Real dunyodagi mohiyati:",
         "theoryTitle": "Nazariya & Sintaksis qoidalari",
         "theoryBadge": "Mohiyat & Qoidalar",
-        "theoryFormulaTitle": "📐 Sintaksis şabloni / Asosiy formula:",
-        "theoryPointsTitle": "💡 Muhim qoidalar & Körsatmalar:",
+        "theoryFormulaTitle": "Sintaksis şabloni / Asosiy formula:",
+        "theoryPointsTitle": "Muhim qoidalar & Körsatmalar:",
         "theoryEmpty": "Uşbu mavzu böyiça nazariy qoidalar va misollar quyidagi bloklarda töliq berilgan.",
-        "asciiBannerTitle": "📊 Standart ASCII Jadvali (Standard ASCII Table - KIUT Computer Science)",
+        "asciiBannerTitle": "Standart ASCII Jadvali (Standard ASCII Table - KIUT Computer Science)",
         "pitfallsBadge": "Ehtiyot böling",
         "pitfallsTitle": "Keng tarqalgan xatolar va Eslatmalar (Common Pitfalls)",
-        "pitfallsFooter": "💡 Uşbu qoidalarga amal qiliş kodingizdagi xotira xatolari, çeksiz sikllar va noaniq xatti-harakatlarning (Undefined Behavior) oldini oladi.",
+        "pitfallsFooter": "Uşbu qoidalarga amal qiliş kodingizdagi xotira xatolari, çeksiz sikllar va noaniq xatti-harakatlarning (Undefined Behavior) oldini oladi.",
         "flowchartTitle": "Uşbu kodning işlaş blok-sxemasi (Flowchart):",
         "copy": "Nusxa oliş",
         "copied": "Nusxalandi! ✓",
@@ -59,19 +76,19 @@ const TRANSLATIONS = {
         "prevTopic": "Oldingi mavzu",
         "nextTopic": "Keyingi mavzu",
         "noSearchResults": "Mavzu topilmadi",
-        "exerciseHeaderTitle": "🎯 Öz bilimingizni sinab köring (W3Schools Exercise)",
+        "exerciseHeaderTitle": "Öz bilimingizni sinab köring (W3Schools Exercise)",
         "exerciseSubtitle": "Mavzuni mustahkamlaş uçun interaktiv maşq",
         "checkAnswerBtn": "✓ Javobni tekşiriş",
-        "hintBtn": "💡 Maslahat",
-        "showAnswerBtn": "👁️ Javobni köriş",
-        "retryBtn": "🔄 Qayta uriniş",
+        "hintBtn": "Maslahat",
+        "showAnswerBtn": "Javobni köriş",
+        "retryBtn": "Qayta uriniş",
         "selectOptionPrompt": "Iltimos, avval variantlardan birini tanlang!",
         "fillBlankPrompt": "Iltimos, böş joyga javobni yozing!",
         "fillPlaceholder": "Javobni kiriting...",
         "alreadySolvedLabel": "✓ Muvaffaqiyatli topşirilgan!",
         "quizArenaLabel": "Quiz Arena",
         "arenaCalloutText": "Öyin şu yerda!",
-        "backToCourseLabel": "📖 Darslarga qaytiş",
+        "backToCourseLabel": "Darslarga qaytiş",
         "arenaRankActive": "Daraja faol",
         "arenaNextRank": "Keyingi unvon:",
         "arenaMaxRank": "Maksimal",
@@ -79,31 +96,31 @@ const TRANSLATIONS = {
         "arenaCorrect": "Töğri yeçilgan",
         "arenaBadges": "Yutuqlar (Badges)",
         "arenaCompletedLevels": "Tugallangan bosqiç",
-        "arenaFinalExamBtn": "🎓 Yakuniy Imtihon (Final Exam — 4..21 modullar aralaş savollari)",
-        "arenaQuickBtn": "⚡ Tezkor Öyin (Survival - 20s Taymer, 3 Jon)",
-        "arenaBadgesBtn": "🏆 Yutuqlar kolleksiyasini köriş",
+        "arenaFinalExamBtn": "Yakuniy Imtihon (Final Exam — 4..21 modullar aralaş savollari)",
+        "arenaQuickBtn": "Tezkor Öyin (Survival - 20s Taymer, 3 Jon)",
+        "arenaBadgesBtn": "Yutuqlar kolleksiyasini köriş",
         "arenaTrackTitle": "Savollar Yönalişini Tanlang (3 ta tur)",
         "arenaTrackDesc": "Har bir bosqiç 10 tadan savoldan iborat. Yakuniy imtihon esa 4-21 modullar böyiça aralaş savollardan tuzilgan:",
         "trackPillQuestions": "10 ta savol / bosqiç",
-        "trackC_title": "🟦 C Dasturlaş Tili",
+        "trackC_title": "C Dasturlaş Tili",
         "trackC_desc": "printf, scanf, körsatkiçlar, xotira va sof C sintaksisi böyiça töliq testlar.",
-        "trackCpp_title": "🟨 C++ Dasturlaş Tili",
+        "trackCpp_title": "C++ Dasturlaş Tili",
         "trackCpp_desc": "cin, cout, oqimlar, havolalar, toifalar va zamonaviy C++20 imkoniyatlari.",
-        "trackDual_title": "🟣 C va C++ Kombinatsiyasi",
+        "trackDual_title": "C va C++ Kombinatsiyasi",
         "trackDual_desc": "Ikki til örtasidagi farqlar, moslik, sintaktik farqlar va taqqoslaş testlari.",
         "arenaMapTitle": "Modullar & Yakuniy Imtihon Sinovlari Xaritasi",
         "arenaMapDesc": "Barça mavzular oçiq! Xohlagan modul testini yoki Yakuniy Imtihonni erkin tanlab yeçing va XP töplang!",
         "btnStartQuiz": "▶ Boşlaş (10 savol)",
-        "btnRetakeQuiz": "🔄 Qayta sinov",
-        "btnStartFinal": "🎓 Imtihonni boşlaş (50 savol)",
-        "finalBadgeText": "🎓 Yakuniy Imtihon",
+        "btnRetakeQuiz": "Qayta sinov",
+        "btnStartFinal": "Imtihonni boşlaş (50 savol)",
+        "finalBadgeText": "Yakuniy Imtihon",
         "finalExamCardDesc": "4-bosqiçdan 21-bosqiçgaça barça mavzularni qamrab oluvçi, 50 ta kodli va aralaştirilgan (shuffled) yakuniy saralaş imtihoni.",
-        "finalExamCardCounter": "📝 50 ta aralaş yakuniy imtihon savoli (4-21 mavzular)",
-        "normalCardCounter": "📝 10 ta test savoli",
+        "finalExamCardCounter": "50 ta aralaş yakuniy imtihon savoli (4-21 mavzular)",
+        "normalCardCounter": "10 ta test savoli",
         "ingameExit": "✕ Çiqiş",
         "ingameQuestionLabel": "Savol",
         "ingameLivesTitle": "Qolgan jonlar:",
-        "ingameTimerLabel": "⏱️ Qolgan vaqt:",
+        "ingameTimerLabel": "Qolgan vaqt:",
         "ingameFillPlaceholder": "Javobingizni yozing...",
         "ingameSubmitBtn": "Tasdiqlaş ✓",
         "ingameNextBtn": "Keyingi savolga ötiş ►",
@@ -111,9 +128,9 @@ const TRANSLATIONS = {
         "ingameCorrectHeading": "✓ Barakalla! Töğri javob! (+10 XP)",
         "ingameWrongHeading": "✕ Notöğri javob! (-1 Jon)",
         "ingameCorrectAnsLabel": "Töğri javob:",
-        "ingameGameOverBtn": "💔 Jonlaringiz tugadi! Natijani köriş",
+        "ingameGameOverBtn": "Jonlaringiz tugadi! Natijani köriş",
         "summaryWinTitle": "Ğalaba! Bosqiç Zabt Etildi!",
-        "summaryFinalWinTitle": "🎓 Tabriklaymiz! Yakuniy Imtihon Zabt Etildi!",
+        "summaryFinalWinTitle": "Tabriklaymiz! Yakuniy Imtihon Zabt Etildi!",
         "summaryFinalWinSub": "Siz 4-21 modullardagi C va C++ fanidan umumiy yakuniy imtihon sinovidan muvaffaqiyatli ötib, fanni töliq özlaştirganingizni isbotladingiz!",
         "summaryWinSub": "Siz uşbu bosqiç sinovlaridan muvaffaqiyatli ötdingiz va yangi bilim çöqqisini zabt etdingiz!",
         "summaryFailTitle": "Öyin Tugadi!",
@@ -123,10 +140,10 @@ const TRANSLATIONS = {
         "summaryScoreLabel": "Töplangan ball",
         "summaryLivesLabel": "Qolgan jonlar",
         "summaryNextLevel": "Keyingi bosqiçga ötiş ►",
-        "summaryGoFinal": "🎓 Yakuniy Imtihonga ötiş ►",
-        "summaryReplay": "🔄 Qayta öynaş",
-        "summaryRetakeExam": "🔄 Imtihonni qayta topşiriş",
-        "summaryBackMap": "🗺️ Xaritaga qaytiş",
+        "summaryGoFinal": "Yakuniy Imtihonga ötiş ►",
+        "summaryReplay": "Qayta öynaş",
+        "summaryRetakeExam": "Imtihonni qayta topşiriş",
+        "summaryBackMap": "Xaritaga qaytiş",
         "badgesModalTitle": "Yutuqlar va Medallar Kolleksiyasi",
         "badgesModalSub": "Bilimingizni sinab, barça maxsus nişonlarni qölga kiriting!",
         "badgeUnlocked": "Oçildi ✓",
@@ -217,7 +234,7 @@ function applyTheme(theme) {
     // Kod oynalari ikkala rejimda ham töq (Python darsligi uslubi) — doim töq sintaksis mavzusi
     if (hljsDark) hljsDark.removeAttribute("disabled");
     if (hljsLight) hljsLight.setAttribute("disabled", "true");
-    if (themeBtn) themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+    if (themeBtn) themeBtn.innerHTML = Ikon(theme === "dark" ? "sun" : "moon", 19);
 
     rehighlightAllCodes();
 }
@@ -297,7 +314,7 @@ function renderModulesAccordion() {
         item.innerHTML = `
             <button class="module-toggle-btn" onclick="toggleModuleAccordion('${mod.id}')" title="${mod.title[currentLang] || mod.title.uz}">
                 <div class="module-title-wrapper">
-                    <span class="module-icon">${mod.icon || '📌'}</span>
+                    <span class="module-icon">${Ikon(modIcon(mod.num), 18)}</span>
                     <span class="module-name-text">${titleText}</span>
                 </div>
                 <span class="module-arrow">▶</span>
@@ -563,7 +580,7 @@ function filterSidebarTopics(query) {
     }
     if (emptyMsg) {
         const t = TRANSLATIONS[currentLang] || TRANSLATIONS.uz;
-        emptyMsg.textContent = `🔍 ${t.noSearchResults || "Mavzu topilmadi"}`;
+        emptyMsg.textContent = `${t.noSearchResults || "Mavzu topilmadi"}`;
         emptyMsg.hidden = anyMatch;
     }
 }
@@ -654,6 +671,13 @@ function renderContent() {
             asciiBanner.style.display = "none";
         }
     }
+
+    // Mavzuni qadamma-qadam körsatadigan 3D pleyer
+    const live = document.getElementById("jonliSlot");
+    const scene = window.JONLI_C && JONLI_C[sub.id];
+    if (live) live.replaceChildren(...(scene ? [Jonli.create(scene, { lang: "c", title: scene.t, mainLabel: "Xotira" })] : []));
+    const topicIcon = document.getElementById("topicIcon");
+    if (topicIcon) topicIcon.innerHTML = Ikon.cube(modIcon(mod.num), 30);
 
     // 5. Misollar va Kod Muharririni chiqarish (C, C++ yoki Yonma-yon)
     renderExamples();
@@ -757,7 +781,7 @@ function renderTheoryMainCard(sub) {
 
             let tblHtml = `
                 <div class="theory-table-title">
-                    <span class="tbl-icon">📊</span>
+                    
                     <span>${tblTitle}</span>
                 </div>
             `;
@@ -825,7 +849,7 @@ function renderExamples() {
             explainedHtml = `
                 <div class="explanation-box">
                     <div class="explanation-title">
-                        <span>📖</span>
+                        
                         <span>${t.explainedTitle}</span>
                     </div>
                     <ul class="explanation-list">
@@ -841,7 +865,7 @@ function renderExamples() {
             diagramHtml = `
                 <div class="flowchart-diagram-box">
                     <div class="diagram-header">
-                        <span class="diagram-icon">📊</span>
+                        
                         <strong>Blok-sxema çizmasi (Flowchart):</strong>
                     </div>
                     <div class="diagram-img-wrapper">
@@ -856,7 +880,7 @@ function renderExamples() {
             card.innerHTML = `
                 <div class="example-header">
                     <h3 class="example-title">
-                        <span style="color:var(--primary);">📌</span>
+                        
                         <span>${ex.name}</span>
                     </h3>
                     <p class="example-subtitle">${formatRich(ex.desc || "")}</p>
@@ -875,7 +899,7 @@ function renderExamples() {
                                 </div>
                                 <div class="code-editor-actions">
                                     <button class="btn-editor" onclick="copySnippetCode('code_c_${exId}', this)" title="Nusxa oliş">
-                                        📋 ${t.copy}
+                                        ${t.copy}
                                     </button>
                                 </div>
                             </div>
@@ -902,7 +926,7 @@ function renderExamples() {
                                 </div>
                                 <div class="code-editor-actions">
                                     <button class="btn-editor" onclick="copySnippetCode('code_cpp_${exId}', this)" title="Nusxa oliş">
-                                        📋 ${t.copy}
+                                        ${t.copy}
                                     </button>
                                 </div>
                             </div>
@@ -935,7 +959,7 @@ function renderExamples() {
             card.innerHTML = `
                 <div class="example-header">
                     <h3 class="example-title">
-                        <span style="color:var(--primary);">📌</span>
+                        
                         <span>${ex.name}</span>
                     </h3>
                     <p class="example-subtitle">${formatRich(ex.desc || "")}</p>
@@ -950,7 +974,7 @@ function renderExamples() {
                         </div>
                         <div class="code-editor-actions">
                             <button class="btn-editor" onclick="copySnippetCode('code_single_${exId}', this)" title="Kodni nusxalaş">
-                                📋 ${t.copy}
+                                ${t.copy}
                             </button>
                         </div>
                     </div>
@@ -1189,7 +1213,7 @@ function getUserRank(xp, track) {
 }
 
 function checkBadgeUnlocks() {
-    if (typeof QUIZ_ARENA_DATA === "undefined" || !QUIZ_ARENA_DATA.badges) return;
+    if (!USER_GAME_STATE.xp || !quizReady(checkBadgeUnlocks)) return;
     QUIZ_ARENA_DATA.badges.forEach(badge => {
         if (!USER_GAME_STATE.unlockedBadges.includes(badge.id)) {
             if (badge.check && badge.check(USER_GAME_STATE)) {
@@ -1197,7 +1221,7 @@ function checkBadgeUnlocks() {
                 saveGameState();
                 playSound("badge");
                 triggerConfetti();
-                showToastNotification(`🏆 Yangi yutuq oçildi: "${badge.title}"!`, "badge");
+                showToastNotification(`Yangi yutuq oçildi: "${badge.title}"!`, "badge");
             }
         }
     });
@@ -1293,7 +1317,7 @@ function renderTopicExercise() {
     const list = getTopicExercises(currentSubtopicId);
     const mod = PROGRAMMING_COURSE.find(m => m.id === currentModuleId);
     const isLastSub = !!(mod && mod.subtopics.length && mod.subtopics[mod.subtopics.length - 1].id === currentSubtopicId);
-    const hasLevel = !!(mod && typeof QUIZ_ARENA_DATA !== "undefined" && QUIZ_ARENA_DATA.levels.some(l => l.id === mod.num));
+    const hasLevel = !!mod;
 
     if (!list.length && !(isLastSub && hasLevel)) {
         container.innerHTML = "";
@@ -1307,11 +1331,11 @@ function renderTopicExercise() {
     // Modul oxirida: shu modulning 10+ savollik testiga ötiş
     if (isLastSub && hasLevel) {
         const track = ["c", "cpp", "dual"].includes(currentLanguageMode) ? currentLanguageMode : "c";
-        const lbl = { h: `${mod.num}-modul testi`, p: "Modul tugadi. Endi Quiz Arena'dagi modul testi bilan özingizni tekşiring.", b: "📝 Modul testini boşlaş" };
+        const lbl = { h: `${mod.num}-modul testi`, p: "Modul tugadi. Endi Quiz Arena'dagi modul testi bilan özingizni tekşiring.", b: "Modul testini boşlaş" };
         html += `
             <div class="module-test-cta">
                 <div class="module-test-text">
-                    <h3>🏁 ${lbl.h}</h3>
+                    <h3>${lbl.h}</h3>
                     <p>${lbl.p}</p>
                 </div>
                 <button class="btn-ex-submit module-test-btn" onclick="toggleQuizArena(true); startQuizLevel(${mod.num}, '${track}')">${lbl.b}</button>
@@ -1355,7 +1379,7 @@ function buildTopicExerciseCard(ex, index, total) {
             <div class="exercise-code-box">
                 <div class="exercise-code-header">
                     <span class="ex-code-lang">C / C++ Kod maydoni</span>
-                    <span class="ex-type-pill">⌨️ ${"Böş joyni töldiring"}</span>
+                    <span class="ex-type-pill">${"Böş joyni töldiring"}</span>
                 </div>
                 <div class="exercise-code-editor">
                     <pre class="hljs"><code class="nohighlight hljs-fill-code">${codeBefore}<input type="text" id="exInput_${ex.id}" class="ex-fill-input ${isSolved ? 'is-correct' : ''}" value="${escapeHtml(preVal)}" placeholder="${escapeHtml(t.fillPlaceholder || '?')}" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkTopicExercise('${ex.id}')">${codeAfter}</code></pre>
@@ -1372,7 +1396,7 @@ function buildTopicExerciseCard(ex, index, total) {
                     ${t.showAnswerBtn}
                 </button>
                 <button class="btn-ex-secondary" onclick="resetTopicExercise('${ex.id}')" title="${'Maşqni qaytadan yeçiş'}">
-                    ${t.retryBtn || ("🔄 Qayta uriniş")}
+                    ${t.retryBtn || ("Qayta uriniş")}
                 </button>
             </div>
         `;
@@ -1401,7 +1425,7 @@ function buildTopicExerciseCard(ex, index, total) {
                 <div class="exercise-code-box">
                     <div class="exercise-code-header">
                         <span class="ex-code-lang">Kod tahlili</span>
-                        <span class="ex-type-pill">${ex.type === 'predict_output' ? ("🖥️ Kod natijasini toping") : ("❓ Töğri javobni tanlang")}</span>
+                        <span class="ex-type-pill">${ex.type === 'predict_output' ? ("Kod natijasini toping") : ("Töğri javobni tanlang")}</span>
                     </div>
                     <div class="exercise-code-editor">
                         <pre><code class="language-cpp">${escapeHtml(ex.codeSnippet)}</code></pre>
@@ -1422,7 +1446,7 @@ function buildTopicExerciseCard(ex, index, total) {
                     ${t.showAnswerBtn}
                 </button>
                 <button class="btn-ex-secondary" onclick="resetTopicExercise('${ex.id}')" title="${'Maşqni qaytadan yeçiş'}">
-                    ${t.retryBtn || ("🔄 Qayta uriniş")}
+                    ${t.retryBtn || ("Qayta uriniş")}
                 </button>
             </div>
         `;
@@ -1432,7 +1456,7 @@ function buildTopicExerciseCard(ex, index, total) {
         <div class="w3-exercise-card ${isSolved ? 'solved-card' : ''}" id="card_${ex.id}">
             <div class="exercise-card-topbar">
                 <div class="ex-header-title-wrap">
-                    <span class="ex-header-icon">🎯</span>
+                    <span class="ex-header-icon">${Ikon("test", 22)}</span>
                     <div>
                         <h3 class="exercise-card-title">${t.exerciseHeaderTitle}</h3>
                         <p class="exercise-card-sub">${t.exerciseSubtitle}</p>
@@ -1453,7 +1477,7 @@ function buildTopicExerciseCard(ex, index, total) {
 
             <!-- Maslahat qutisi (Hint) -->
             <div class="ex-hint-drawer" id="hintDrawer_${ex.id}" style="display:none;">
-                <span class="hint-icon">💡</span>
+                
                 <span class="hint-text">${formatExplanation(ex.hint || "Uşbu mavzu nazariyasi va misollariga diqqat qiling.")}</span>
             </div>
 
@@ -1658,7 +1682,7 @@ function handleExerciseWrong(ex, feedbackEl, inputEl) {
             <span class="fb-icon">✕</span>
             <div class="fb-body">
                 <strong>${"Notöğri javob."}</strong>
-                <p>${"Kodni yana bir bor tekşirib köring yoki quyidagi <strong>💡 Maslahat</strong> tugmasidan foydalaning!"}</p>
+                <p>${"Kodni yana bir bor tekşirib köring yoki quyidagi <strong>Maslahat</strong> tugmasidan foydalaning!"}</p>
             </div>
         </div>
     `;
@@ -1805,7 +1829,7 @@ function renderQuizArenaDashboard() {
     const container = document.getElementById("quizArenaView");
     if (!container) return;
 
-    if (typeof QUIZ_ARENA_DATA === "undefined") {
+    if (!quizReady(renderQuizArenaDashboard)) {
         container.innerHTML = `<div class="arena-empty-state"><p>Quiz ma'lumotlari yuklanmoqda...</p></div>`;
         return;
     }
@@ -1850,8 +1874,8 @@ function renderQuizArenaDashboard() {
             ? lvl.questions[currentArenaTrack].length 
             : (isFinal ? 50 : 20);
         const levelCounterText = isFinal 
-            ? `${lvl.icon || '🏆'} ${qCount} ta final savol (4..${LAST_MODULE_LEVEL})` 
-            : `🎯 ${qCount} ta test savoli`;
+            ? `${qCount} ta final savol (4..${LAST_MODULE_LEVEL})` 
+            : `${qCount} ta test savoli`;
         const playBtnText = isCompleted 
             ? t.btnRetakeQuiz 
             : (isFinal ? t.btnStartFinal : t.btnStartQuiz);
@@ -1863,7 +1887,7 @@ function renderQuizArenaDashboard() {
                     <span class="level-track-tag ${trackClass}">${trackBadgeText}</span>
                     <span class="level-stars">${starsDisplay}</span>
                 </div>
-                <div class="level-icon-wrap">${lvl.icon}</div>
+                <div class="level-icon-wrap">${Ikon.cube(modIcon(lvl.id), 24)}</div>
                 <h4 class="level-title">${levelTitleText}</h4>
                 <p class="level-desc">${levelDescText}</p>
                 <div class="level-q-counter">
@@ -1915,22 +1939,22 @@ function renderQuizArenaDashboard() {
                 <!-- STATISTIKA CHIPLARI -->
                 <div class="arena-stats-strip">
                     <div class="stat-pill">
-                        <span class="stat-pill-icon">🔥</span>
+                        <span class="stat-pill-icon">${Ikon("bolt", 22)}</span>
                         <div class="stat-pill-val">${USER_GAME_STATE.streak}</div>
                         <div class="stat-pill-lbl">${t.arenaStreak}</div>
                     </div>
                     <div class="stat-pill">
-                        <span class="stat-pill-icon">🎯</span>
+                        <span class="stat-pill-icon">${Ikon("test", 22)}</span>
                         <div class="stat-pill-val">${USER_GAME_STATE.correctCount}</div>
                         <div class="stat-pill-lbl">${t.arenaCorrect}</div>
                     </div>
                     <div class="stat-pill">
-                        <span class="stat-pill-icon">🏆</span>
+                        <span class="stat-pill-icon">${Ikon("trophy", 22)}</span>
                         <div class="stat-pill-val">${badgesCount}/${totalBadges}</div>
                         <div class="stat-pill-lbl">${t.arenaBadges}</div>
                     </div>
                     <div class="stat-pill">
-                        <span class="stat-pill-icon">🗺️</span>
+                        <span class="stat-pill-icon">${Ikon("path", 22)}</span>
                         <div class="stat-pill-val">${completedLevelsCount}/${(QUIZ_ARENA_DATA.levels || []).length}</div>
                         <div class="stat-pill-lbl">${t.arenaCompletedLevels}</div>
                     </div>
@@ -1954,7 +1978,7 @@ function renderQuizArenaDashboard() {
             <div class="arena-track-section">
                 <div class="arena-track-header">
                     <div class="track-header-left">
-                        <span class="arena-section-icon">🎯</span>
+                        <span class="arena-section-icon">${Ikon("compass", 24)}</span>
                         <div>
                             <h3 class="arena-section-title">${t.arenaTrackTitle}</h3>
                             <p class="arena-section-desc">${t.arenaTrackDesc}</p>
@@ -1995,7 +2019,7 @@ function renderQuizArenaDashboard() {
             <!-- MODULLAR VA YAKUNIY IMTIHON XARITASI -->
             <div class="arena-section-header">
                 <div class="arena-section-title-wrap">
-                    <span class="arena-section-icon">🗺️</span>
+                    <span class="arena-section-icon">${Ikon("path", 24)}</span>
                     <div>
                         <h3 class="arena-section-title">${t.arenaMapTitle}</h3>
                         <p class="arena-section-desc">${t.arenaMapDesc}</p>
@@ -2101,6 +2125,7 @@ function shuffleQuestionOptions(list) {
 }
 
 function startQuizLevel(levelId, track) {
+    if (!quizReady(() => startQuizLevel(levelId, track))) return;
     if (track) currentArenaTrack = track;
     if (typeof QUIZ_ARENA_DATA === "undefined") return;
     const lvl = QUIZ_ARENA_DATA.levels.find(l => l.id === levelId);
@@ -2141,6 +2166,7 @@ function startQuizLevel(levelId, track) {
 }
 
 function startSurvivalMode(track) {
+    if (!quizReady(() => startSurvivalMode(track))) return;
     if (track) currentArenaTrack = track;
     if (typeof QUIZ_ARENA_DATA === "undefined") return;
     // Tanlangan yo'nalish bo'yicha barcha bosqichlardan savollarni yig'ib tasodifiy 10 ta tanlash
@@ -2203,8 +2229,8 @@ function renderActiveQuizQuestion() {
         ? `<span class="final-lives-pill" title="${t.ingameLivesTitle} ${currentArenaGame.lives}">❤️ <strong>${currentArenaGame.lives}</strong> / ${maxLives}</span>`
         : ("❤️".repeat(Math.max(0, currentArenaGame.lives)) + "🖤".repeat(Math.max(0, 3 - currentArenaGame.lives)));
     let trackLabel = currentArenaGame.track === 'c'
-        ? '🟦 C tili (C99)'
-        : (currentArenaGame.track === 'cpp' ? '🟨 C++ tili (C++20)' : '🟣 C & C++ Kombinatsiyasi');
+        ? 'C tili (C99)'
+        : (currentArenaGame.track === 'cpp' ? 'C++ tili (C++20)' : 'C & C++ Kombinatsiyasi');
     if (currentArenaGame.isFinalExam) {
         trackLabel = `${t.finalBadgeText} | ${trackLabel}`;
     }
@@ -2282,7 +2308,7 @@ function renderActiveQuizQuestion() {
             <!-- SAVOL VA KOD KARTASI -->
             <div class="in-game-question-card">
                 <div class="in-game-q-badge">
-                    ${q.type === 'fill_blank' ? ("⌨️ Böş joyni töldiring") : (q.type === 'predict_output' ? ("🖥️ Kod natijasini toping") : ("❓ Töğri javob"))}
+                    ${q.type === 'fill_blank' ? ("Böş joyni töldiring") : (q.type === 'predict_output' ? ("Kod natijasini toping") : ("Töğri javob"))}
                 </div>
                 <h3 class="in-game-question-title">${escapeHtml(q.q)}</h3>
 
@@ -2436,8 +2462,8 @@ function finishQuizRun(isWin) {
     const isLevelPassed = (correct >= Math.ceil(totalQ * 0.6)) && (currentArenaGame.lives > 0);
     const isFinal = (currentArenaGame.isFinalExam || currentArenaGame.levelId === FINAL_EXAM_ID);
     let trackLabel = currentArenaGame.track === 'c'
-        ? '🟦 C tili (C99)'
-        : (currentArenaGame.track === 'cpp' ? '🟨 C++ tili (C++20)' : '🟣 C & C++ Kombinatsiyasi');
+        ? 'C tili (C99)'
+        : (currentArenaGame.track === 'cpp' ? 'C++ tili (C++20)' : 'C & C++ Kombinatsiyasi');
     if (isFinal) {
         trackLabel = `${t.finalBadgeText} | ${trackLabel}`;
     }
@@ -2479,7 +2505,7 @@ function finishQuizRun(isWin) {
         }
 
         const xpAward = isFinal ? 60 : 30;
-        addXP(xpAward, isFinal ? ("🎓 Yakuniy Imtihon a'lo darajada topşirildi!") : ("Bosqiç muvaffaqiyatli yakunlandi!"));
+        addXP(xpAward, isFinal ? ("Yakuniy Imtihon a'lo darajada topşirildi!") : ("Bosqiç muvaffaqiyatli yakunlandi!"));
         triggerConfetti();
         playSound("badge");
     } else if (currentArenaGame.mode === "survival" && correct >= 5) {
@@ -2557,6 +2583,7 @@ function finishQuizRun(isWin) {
 // =============================================================================
 
 function openBadgesModal() {
+    if (!quizReady(openBadgesModal)) return;
     let modal = document.getElementById("badgesModalOverlay");
     if (!modal) {
         modal = document.createElement("div");
@@ -2575,7 +2602,7 @@ function openBadgesModal() {
         const isUnlocked = USER_GAME_STATE.unlockedBadges.includes(b.id);
         return `
             <div class="badge-item-card ${isUnlocked ? 'badge-unlocked' : 'badge-locked'}">
-                <div class="badge-card-icon">${isUnlocked ? b.icon : '🔒'}</div>
+                <div class="badge-card-icon">${Ikon.cube(BADGE_ICONS[b.id] || 'trophy', 28)}</div>
                 <div class="badge-card-info">
                     <div class="badge-card-title-row">
                         <h4 class="badge-card-title">${b.title}</h4>
@@ -2591,7 +2618,7 @@ function openBadgesModal() {
         <div class="game-modal-dialog animate-pop-in">
             <div class="modal-dialog-header">
                 <div class="modal-title-group">
-                    <span class="modal-header-icon">🏆</span>
+                    <span class="modal-header-icon">${Ikon("trophy", 24)}</span>
                     <div>
                         <h3 class="modal-title">${t.badgesModalTitle}</h3>
                         <p class="modal-subtitle">${t.badgesModalSub}</p>
