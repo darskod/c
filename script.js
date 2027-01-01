@@ -436,8 +436,8 @@ function selectSubtopic(moduleId, subId) {
     if (document.body.classList.contains("in-quiz-arena")) {
         toggleQuizArena(false);
     }
-    // Kichik yoki snapped ekranlarda (<= 850px) mavzu tanlangach sidebarni yopish
-    if (window.innerWidth <= 850) {
+    // Mundarija sahifa ustida turgan bölsa, mavzu tanlangaç yopiladi
+    if (sidebarUstida()) {
         toggleSidebar(false);
     }
     const sidebar = document.getElementById("leftSidebar");
@@ -646,6 +646,17 @@ function clearSidebarSearch() {
 }
 
 // ==================== SIDEBAR TOGGLE (MOBIL & DESKTOP - ASOSIY OYNANI O'NGGA SURISH) ====================
+// Mundarija joy olmay, sahifa ustida oçiladigan holat: xarita sahifasi yoki tor ekran (metro.css bilan bir xil çegara)
+function sidebarUstida() {
+    return window.innerWidth < 1100 || document.body.classList.contains("in-map");
+}
+document.addEventListener("keydown", e => {
+    const s = document.getElementById("leftSidebar");
+    if (e.key !== "Escape" || !s || s.classList.contains("collapsed") || !sidebarUstida()) return;
+    toggleSidebar(false);
+    document.getElementById("sidebarToggleBtn")?.focus();
+});
+
 function toggleSidebar(forcedState) {
     const sidebar = document.getElementById("leftSidebar");
     const backdrop = document.getElementById("sidebarBackdrop");
@@ -658,7 +669,7 @@ function toggleSidebar(forcedState) {
         toggleQuizArena(false);
         sidebar.classList.remove("collapsed");
         if (toggleBtn) toggleBtn.classList.add("active");
-        if (backdrop && window.innerWidth <= 580) backdrop.classList.add("active");
+        if (backdrop && sidebarUstida()) backdrop.classList.add("active");
         return;
     }
 
@@ -668,7 +679,7 @@ function toggleSidebar(forcedState) {
     if (willOpen) {
         sidebar.classList.remove("collapsed");
         if (toggleBtn) toggleBtn.classList.add("active");
-        if (backdrop && window.innerWidth <= 580) backdrop.classList.add("active");
+        if (backdrop && sidebarUstida()) backdrop.classList.add("active");
     } else {
         sidebar.classList.add("collapsed");
         if (toggleBtn) toggleBtn.classList.remove("active");
