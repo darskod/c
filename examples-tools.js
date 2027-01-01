@@ -101,13 +101,13 @@
         const toggle = document.createElement("button");
         toggle.type = "button";
         toggle.className = "btn-editor";
-        toggle.textContent = "👣 Qadamma-qadam";
+        toggle.textContent = "Qadamma-qadam";
         toggle.setAttribute("aria-pressed", "false");
         toggle.addEventListener("click", () => {
             const on = panel.hidden;
             panel.hidden = !on;
             box.querySelector(".code-editor-body").style.display = on ? "none" : "";
-            toggle.textContent = on ? "📄 Oddiy kod" : "👣 Qadamma-qadam";
+            toggle.textContent = on ? "Oddiy kod" : "Qadamma-qadam";
             toggle.setAttribute("aria-pressed", String(on));
             if (on) go(pos);
         });
@@ -166,6 +166,7 @@
                 else delete data[`${sub.id}#${i}`];
                 save(data);
                 refresh();
+                if (typeof Metro !== "undefined") Metro.chiz();
             });
             label.append(check, " Bu misolni örgandim");
             card.appendChild(label);

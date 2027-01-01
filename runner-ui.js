@@ -18,9 +18,9 @@
                   result: "Natija", ok: "✓ Bajarildi", compileErr: "✕ Kompilyatsiya xatosi", runtimeErr: "⚠ Dastur xato bilan tugadi", timeout: "⏱ Vaqt tugadi",
                   noOutput: "(dastur heç narsa çiqarmadi)", offline: "Kompilyator bilan boğlanib bölmadi. Internetni tekşirib, qaytadan bosing.",
                   timeoutMsg: "Dastur 20 soniyada tugamadi — ehtimol çeksiz sikl yoki kiritiş kutilmoqda.",
-                  stdin: "KIRITIŞ (stdin) — dastur öqiydigan qiymatlar, probel yoki yangi qator bilan", exit: "Çiqiş kodi", warn: "Kompilyator ogohlantirişi",
-                  pgTitle: "🧪 Kod maydoni — C / C++ ni sinab köring", pgHint: "Istalgan kodni yozing va ▶ Işga tuşiriş tugmasini bosing (Ctrl + Enter). Kod bepul onlayn GCC kompilyatorida bajariladi, internet kerak.",
-                  close: "✕ Yopiş", btn: "🧪 Kod maydoni", via: "orqali" }
+                  stdin: "Kiritiş (stdin) — dastur öqiydigan qiymatlar, probel yoki yangi qator bilan", exit: "Çiqiş kodi", warn: "Kompilyator ogohlantirişi",
+                  pgTitle: "Kod maydoni — C / C++ ni sinab köring", pgHint: "Istalgan kodni yozing va ▶ Işga tuşiriş tugmasini bosing (Ctrl + Enter). Kod bepul onlayn GCC kompilyatorida bajariladi, internet kerak.",
+                  close: "✕ Yopiş", btn: "Kod maydoni", via: "orqali" }
         };
         return D[lang] || D.uz;
     }

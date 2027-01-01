@@ -94,7 +94,7 @@ const TRANSLATIONS = {
         "prevTopic": "Oldingi mavzu",
         "nextTopic": "Keyingi mavzu",
         "noSearchResults": "Mavzu topilmadi",
-        "exerciseHeaderTitle": "Öz bilimingizni sinab köring (W3Schools Exercise)",
+        "exerciseHeaderTitle": "Özingizni sinang",
         "exerciseSubtitle": "Mavzuni mustahkamlaş uçun interaktiv maşq",
         "checkAnswerBtn": "✓ Javobni tekşiriş",
         "hintBtn": "Maslahat",
@@ -202,17 +202,21 @@ document.addEventListener("DOMContentLoaded", () => {
         currentModuleId = hashMod.id;
         currentSubtopicId = hashSub;
     }
-    selectModule(currentModuleId, false);
+    // Manzil böş yoki #/xarita bölsa: yöl xaritasi, "davom etiş" oxirgi oçilgan mavzuga olib boradi
+    const xaritaBilan = !hashMod && location.hash !== "#/kod";
+    const oxirgiMod = !hashMod && PROGRAMMING_COURSE.find(md => md.subtopics.some(s => s.id === Metro.oxirgi()));
+    if (oxirgiMod) { currentModuleId = oxirgiMod.id; currentSubtopicId = Metro.oxirgi(); }
+    initGamification();
+    applyingHash = xaritaBilan;
+    updateSidebarActiveStates();
+    renderContent();
+    applyingHash = false;
+    if (xaritaBilan) Metro.xarita(false); else Metro.mavzu();
     if (location.hash === "#/kod" && typeof openPlayground === "function") setTimeout(openPlayground, 0);
 
     // 5. Highlight.js sozlash
     if (window.hljs) {
         hljs.configure({ ignoreUnescapedHTML: true });
-    }
-
-    // 6. Gamifikatsiya va mashqlar tizimini initsializatsiya qilish
-    if (typeof initGamification === "function") {
-        initGamification();
     }
 
     // 7. Talabalar tizimi (Auth & Profil)
@@ -224,13 +228,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const initSidebar = document.getElementById("leftSidebar");
     const initToggleBtn = document.getElementById("sidebarToggleBtn");
     if (initSidebar && initToggleBtn) {
-        if (window.innerWidth <= 850) {
-            initSidebar.classList.add("collapsed");
-            initToggleBtn.classList.remove("active");
-        } else {
-            initSidebar.classList.remove("collapsed");
-            initToggleBtn.classList.add("active");
-        }
+        initSidebar.classList.add("collapsed");
+        initToggleBtn.classList.remove("active");
     }
 });
 
@@ -428,7 +427,8 @@ function selectModule(moduleId, autoSelectFirstSub = true) {
 
     updateSidebarActiveStates();
     renderContent();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    Metro.mavzu();
+    window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function selectSubtopic(moduleId, subId) {
@@ -450,7 +450,8 @@ function selectSubtopic(moduleId, subId) {
 
     updateSidebarActiveStates();
     renderContent();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    Metro.mavzu();
+    window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function updateSidebarActiveStates() {
@@ -758,12 +759,13 @@ function applyLocationHash() {
         return true;
     }
     if (typeof closePlayground === "function") closePlayground();
+    if (h === "xarita" || h === "") { Metro.xarita(false); return true; }
     const m = h.match(/^(\d+)-(\d+)$/);
     if (!m) return false;
     const subId = `sub_${m[1]}_${m[2]}`;
     const mod = PROGRAMMING_COURSE.find(md => md.subtopics.some(s => s.id === subId));
     if (!mod) return false;
-    if (subId !== currentSubtopicId || document.body.classList.contains("in-quiz-arena")) {
+    if (subId !== currentSubtopicId || document.body.matches(".in-quiz-arena, .in-map")) {
         applyingHash = true;
         try { selectSubtopic(mod.id, subId); } finally { applyingHash = false; }
     }
@@ -1684,7 +1686,7 @@ function handleExerciseSuccess(ex, feedbackEl, inputEl) {
             <span class="fb-icon">✓</span>
             <div class="fb-body">
                 <strong>${`Töğri! ${!wasAlreadySolved ? `+${ex.xp || 15} XP qöşildi!` : 'Qayta töğri yeçildi!'}`}</strong>
-                <span class="fb-streak-chip">🔥 Streak: ${USER_GAME_STATE.streak}</span>
+                <span class="fb-streak-chip">Streak: ${USER_GAME_STATE.streak}</span>
                 <p class="fb-explanation">${formatExplanation(ex.explanation || "")}</p>
             </div>
         </div>
@@ -1754,7 +1756,7 @@ function revealExerciseAnswer(exId) {
         feedback.style.display = "block";
         feedback.innerHTML = `
             <div class="feedback-inner revealed-feedback animate-fade-in">
-                <span class="fb-icon">👁️</span>
+                
                 <div class="fb-body">
                     <strong>${"Töğri javob körsatildi:"}</strong> <code>${escapeHtml(ex.type === 'fill_blank' ? ex.answers.join(" yoki ") : String(ex.options[ex.correctIndex]))}</code>
                     <p>${formatExplanation(ex.explanation || "")}</p>
@@ -1797,7 +1799,6 @@ function toggleQuizArena(forceState) {
         if (btn) {
             btn.classList.add("return-mode");
             btn.innerHTML = `
-                <span class="arena-icon">📖</span>
                 <span class="arena-label">${(t.backToCourseLabel || 'Darslarga qaytiş').replace(/^📖\s*/, '')}</span>
             `;
             btn.setAttribute("title", t.backToCourseLabel || "Nazariyaga qaytiş");
@@ -1813,20 +1814,11 @@ function toggleQuizArena(forceState) {
         mainContent.style.display = "block";
         if (leftSidebar) {
             leftSidebar.classList.remove("sidebar-hidden-arena", "drawer-focus-mode", "open");
-            if (window.innerWidth > 850) {
-                leftSidebar.classList.remove("collapsed");
-                sidebarCollapsedDesktop = false;
-            } else {
-                leftSidebar.classList.add("collapsed");
-            }
+            leftSidebar.classList.add("collapsed");
         }
         if (backdrop) backdrop.classList.remove("active");
         if (sidebarToggleBtn) {
-            if (window.innerWidth > 850) {
-                sidebarToggleBtn.classList.add("active");
-            } else {
-                sidebarToggleBtn.classList.remove("active");
-            }
+            sidebarToggleBtn.classList.remove("active");
         }
 
         // Nazariyaga qaytganda tugma qayta "Quiz Arena" ga aylanadi:
@@ -1834,13 +1826,13 @@ function toggleQuizArena(forceState) {
             btn.classList.remove("return-mode");
             const xpVal = USER_GAME_STATE.xp || 0;
             btn.innerHTML = `
-                <span class="arena-icon">🎮</span>
                 <span class="arena-label" id="headerArenaLabel">${t.quizArenaLabel || 'Quiz Arena'}</span>
-                <span class="header-xp-chip">⭐ <span id="headerXpDisplay">${xpVal}</span> XP</span>
+                <span class="header-xp-chip"><span id="headerXpDisplay">${xpVal}</span> XP</span>
             `;
             btn.setAttribute("title", `C & C++ ${t.quizArenaLabel || 'Quiz Arena'}`);
         }
 
+        Metro.chiz();
         if (langSelector) langSelector.style.display = "flex";
         if (arenaCallout) arenaCallout.style.display = "inline-flex";
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1887,7 +1879,7 @@ function renderQuizArenaDashboard() {
         const scoreData = (USER_GAME_STATE.trackScores && USER_GAME_STATE.trackScores[trackKey]) || USER_GAME_STATE.levelScores[lvl.id];
         const isCompleted = !!scoreData;
         const stars = isCompleted ? (scoreData.stars || 3) : 0;
-        const starsDisplay = isCompleted ? "⭐".repeat(stars) : "☆☆☆";
+        const starsDisplay = isCompleted ? "★".repeat(stars) + "☆".repeat(3 - stars) : "☆☆☆";
 
         const trackBadgeText = currentArenaTrack === 'c' ? 'C tili' : (currentArenaTrack === 'cpp' ? 'C++' : 'C & C++');
         const trackClass = `level-track-${currentArenaTrack}`;
@@ -2258,8 +2250,8 @@ function renderActiveQuizQuestion() {
     const t = TRANSLATIONS[currentLang] || TRANSLATIONS.uz;
     const maxLives = currentArenaGame.isFinalExam ? 15 : 3;
     const livesHearts = currentArenaGame.isFinalExam
-        ? `<span class="final-lives-pill" title="${t.ingameLivesTitle} ${currentArenaGame.lives}">❤️ <strong>${currentArenaGame.lives}</strong> / ${maxLives}</span>`
-        : ("❤️".repeat(Math.max(0, currentArenaGame.lives)) + "🖤".repeat(Math.max(0, 3 - currentArenaGame.lives)));
+        ? `<span class="final-lives-pill" title="${t.ingameLivesTitle} ${currentArenaGame.lives}">♥ <strong>${currentArenaGame.lives}</strong> / ${maxLives}</span>`
+        : ('<span class="jon">♥</span>'.repeat(Math.max(0, currentArenaGame.lives)) + "♡".repeat(Math.max(0, 3 - currentArenaGame.lives)));
     let trackLabel = currentArenaGame.track === 'c'
         ? 'C tili (C99)'
         : (currentArenaGame.track === 'cpp' ? 'C++ tili (C++20)' : 'C & C++ Kombinatsiyasi');
@@ -2457,7 +2449,7 @@ function evaluateInGameAnswer(isCorrect, q, customMsg) {
         feedbackArea.style.display = "block";
         feedbackArea.innerHTML = `
             <div class="ingame-fb-card ingame-fb-wrong animate-fade-in">
-                <div class="fb-heading">✕ ${customMsg || t.ingameWrongHeading}</div>
+                <div class="fb-heading">✕ ${(customMsg || t.ingameWrongHeading).replace(/^✕\s*/, "")}</div>
                 <p class="fb-desc"><strong>${t.ingameCorrectAnsLabel}</strong> ${q.type === 'fill_blank' ? q.answers.join(" yoki ") : escapeHtml(q.options[q.answer])}</p>
                 <p class="fb-desc">${formatExplanation(q.explanation)}</p>
                 ${currentArenaGame.lives <= 0 ? `
@@ -2559,13 +2551,13 @@ function finishQuizRun(isWin) {
     container.innerHTML = `
         <div class="run-summary-card animate-fade-in">
             <div class="summary-icon-big">
-                ${isLevelPassed ? (isFinal ? '🎓' : '🏆') : '💔'}
+                ${isLevelPassed ? '★' : '☆'}
             </div>
             <h2 class="summary-title">
                 ${isLevelPassed ? winTitle : t.summaryFailTitle}
             </h2>
             <div class="summary-stars">
-                ${isLevelPassed ? "⭐".repeat(stars) : "☆☆☆"}
+                ${isLevelPassed ? "★".repeat(stars) + "☆".repeat(3 - stars) : "☆☆☆"}
             </div>
             <p class="summary-subtitle">
                 ${isLevelPassed ? winSubtitle : t.summaryFailSub}
@@ -2586,7 +2578,7 @@ function finishQuizRun(isWin) {
                 </div>
                 <div class="sum-stat">
                     <span class="sum-lbl">${t.summaryLivesLabel}</span>
-                    <span class="sum-val">${currentArenaGame.isFinalExam ? `❤️ ${currentArenaGame.lives} / 15` : "❤️".repeat(Math.max(0, currentArenaGame.lives))}</span>
+                    <span class="sum-val">${currentArenaGame.isFinalExam ? `♥ ${currentArenaGame.lives} / 15` : ('<span class="jon">♥</span>'.repeat(Math.max(0, currentArenaGame.lives)) || '0')}</span>
                 </div>
             </div>
 

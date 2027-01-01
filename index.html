@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232346b0'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='25' font-weight='800' text-anchor='middle' fill='%236fdcea'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230067b1'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='25' font-weight='800' text-anchor='middle' fill='%23ffc20e'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
     
     <!-- Highlight.js Themes (Atom One Dark & Atom One Light) -->
     <link id="hljsDark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" media="print" onload="this.media='all'">
@@ -26,10 +26,11 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Caveat:wght@500..700&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Caveat:wght@500..700&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
-    <link rel="stylesheet" href="style.css?v=202701012108">
-    <link rel="stylesheet" href="jonli.css?v=202701012108">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..800&family=Sofia+Sans+Condensed:wght@500..800&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..800&family=Sofia+Sans+Condensed:wght@500..800&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+    <link rel="stylesheet" href="style.css?v=202701012254">
+    <link rel="stylesheet" href="jonli.css?v=202701012254">
+    <link rel="stylesheet" href="metro.css?v=202701012254">
 </head>
 <body>
     <!-- W3SCHOOLS USLUBIDAGI TOZA VA IXÇAM HEADER -->
@@ -37,31 +38,30 @@
         <div class="header-inner">
             <div class="header-left">
                 <button class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" aria-label="Mavzularni oçiş/yopiş" title="Mavzular menyusi">
-                    <span class="hamburger-icon">☰</span>
+                    <span class="hamburger-icon" aria-hidden="true">☰</span>
                     <span class="sidebar-btn-label" id="sidebarBtnLabel" data-i18n="sidebarTopicsBtn">Mavzular</span>
                 </button>
-                <div class="nav-brand">
+                <a class="nav-brand" href="#/xarita" data-xarita title="Yöl xaritasi">
                     <img src="kiut-logo.png" alt="KIUT" class="brand-logo">
                     <div class="brand-title-group">
-                        <span class="brand-text" data-i18n="platformTitle">Programming I va II (C &amp; C++)</span>
-                        <span class="brand-subtext">Kimyo International University in Tashkent</span>
+                        <span class="brand-text">C va C++ darsligi</span>
                     </div>
-                </div>
+                </a>
             </div>
 
             <!-- Markaziy til tanlaş: C va C++ körinişi -->
             <div class="lang-view-selector">
                 <button class="lang-tab-btn active" id="btnModeC" onclick="setLanguageMode('c')">
                     <span class="lang-badge c-badge">C</span>
-                    <span class="lang-label" id="lblModeC" data-i18n="modeCLabel">C tili (C99)</span>
+                    <span class="lang-label" id="lblModeC">C</span>
                 </button>
                 <button class="lang-tab-btn" id="btnModeCpp" onclick="setLanguageMode('cpp')">
                     <span class="lang-badge cpp-badge">C++</span>
-                    <span class="lang-label" id="lblModeCpp" data-i18n="modeCppLabel">C++ tili (C++20)</span>
+                    <span class="lang-label" id="lblModeCpp">C++</span>
                 </button>
                 <button class="lang-tab-btn" id="btnModeDual" onclick="setLanguageMode('dual')">
                     <span class="lang-badge dual-badge">VS</span>
-                    <span class="lang-label" id="lblModeDual" data-i18n="compareBoth">Yonma-yon taqqoslaş</span>
+                    <span class="lang-label" id="lblModeDual">Yonma-yon</span>
                 </button>
             </div>
 
@@ -71,10 +71,6 @@
                     <svg class="pg-open-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <span class="pg-open-label">Kod maydoni</span>
                 </button>
-                <div class="arena-callout-hint" id="arenaCalloutHint" onclick="toggleQuizArena(true)" title="Quiz Arena öyiniga ötiş">
-                    <span class="callout-arrow">👉</span>
-                    <span class="callout-text" data-i18n="arenaCalloutText">Öyin şu yerda!</span>
-                </div>
                 <button class="quiz-arena-toggle-btn" id="quizArenaToggleBtn" onclick="toggleQuizArena()" title="C &amp; C++ Quiz Arena (Öyin rejimi)">
                     <svg class="arena-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4.5a2.5 2.5 0 0 0 2.6 3.5M17 6h2.5a2.5 2.5 0 0 1-2.6 3.5M12 13v4M8.5 20h7M9.5 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     <span class="arena-label" id="headerArenaLabel" data-i18n="quizArenaLabel">Quiz Arena</span>
@@ -91,13 +87,14 @@
     </header>
 
     <!-- W3SCHOOLS USLUBIDAGI 2-USTUNLI ASOSIY TUZILMA: ÇAPDA SIDEBAR, ÖNGDA ASOSIY MATN -->
+    <div id="metroBosh"></div>
+    <section id="metroXarita" class="xarita" aria-label="Yöl xaritasi"></section>
     <div class="app-layout">
         
         <!-- ÇAP SIDEBAR (15 TA MODUL VA KIÇIK MAVZULAR NAVIGATSIYASI) -->
         <aside class="left-sidebar" id="leftSidebar" aria-label="Mavzular navigatsiyasi">
             <div class="sidebar-header">
                 <div class="sidebar-search-box">
-                    <span class="search-icon">🔍</span>
                     <input type="text" id="sidebarSearch" class="sidebar-search-input" placeholder="Mavzulardan qidiriş..." oninput="filterSidebarTopics(this.value)">
                     <button id="clearSearchBtn" class="clear-search-btn" onclick="clearSidebarSearch()" style="display:none;" title="Tozalaş">✕</button>
                 </div>
@@ -116,43 +113,20 @@
         <!-- Mobil qurilmalar uçun fon pardasi -->
         <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
 
+        <!-- Mavzu qismlari va bölimlari (metro.js) -->
+        <aside class="metro-bolim" id="metroBolim"></aside>
+
         <!-- ASOSIY ÖQIŞ VA TAHLIL MAYDONI (MAIN READING STAGE) -->
         <main class="main-content" id="mainContent">
 
-            <!-- W3SCHOOLS YUQORI NAVIGATSIYA (OLDINGI / KEYINGI) -->
-            <div class="topic-navigation-bar top-nav-bar">
-                <button class="nav-step-btn prev-btn" id="topPrevBtn" onclick="goToPrevTopic()" title="Oldingi mavzuga ötiş">
-                    <span class="nav-arrow">◄</span>
-                    <span class="nav-label" id="topPrevLabel">Oldingi mavzu</span>
-                </button>
-                <div class="topic-breadcrumb" id="topicBreadcrumb">
-                    <span class="breadcrumb-module" id="breadcrumbModule">Modul 1</span>
-                    <span class="breadcrumb-sep">/</span>
-                    <span class="breadcrumb-sub" id="breadcrumbSub">Sanoq sistemalari</span>
-                </div>
-                <button class="nav-step-btn next-btn" id="topNextBtn" onclick="goToNextTopic()" title="Keyingi mavzuga ötiş">
-                    <span class="nav-label" id="topNextLabel">Keyingi mavzu</span>
-                    <span class="nav-arrow">►</span>
-                </button>
-            </div>
-
             <!-- Mavzu haqida ma'lumot kartasi -->
             <div class="topic-info-card" id="topicInfoCard">
-                <div class="topic-info-header">
-                    <div class="topic-title-area">
-                        <span id="topicIcon" aria-hidden="true"></span><span class="topic-badge" id="topicModuleBadge">Modul 1</span><span class="topic-sem" id="topicSemBadge">1-semestr</span>
-                        <h2 id="currentTopicTitle">Yuklanmoqda...</h2>
-                    </div>
-                    <div class="nav-breadcrumb-sub" id="currentSubtopicPill"></div>
-                </div>
                 <p id="currentTopicDesc" class="topic-description"></p>
 
                 <!-- Maxsus "Nima uçun kerak?" tuşuntiriş bloki -->
                 <div class="why-needed-box" id="whyNeededBox">
                     <div class="why-needed-header">
-                        <span class="why-icon">💡</span>
-                        <span class="why-badge" id="whyBadge" data-i18n="whyBadge">Mohiyat</span>
-                        <strong data-i18n="whyTitle">Nima uçun kerak? Real dunyodagi mohiyati:</strong>
+                        <h2>Nima uçun kerak</h2>
                     </div>
                     <p id="currentWhyNeeded" class="why-needed-text"></p>
                 </div>
@@ -161,11 +135,7 @@
             <!-- ASOSIY NAZARIYA VA SINTAKSIS QOIDALARI (BITTA SAHIFADA TÖLIQ) -->
             <div class="theory-main-card" id="theoryMainCard">
                 <div class="theory-card-header">
-                    <div class="theory-title-group">
-                        <span class="theory-icon">📖</span>
-                        <h3 class="theory-card-title" id="theoryCardTitle" data-i18n="theoryTitle">Nazariya &amp; Sintaksis qoidalari</h3>
-                    </div>
-                    <span class="theory-badge" id="theoryBadge" data-i18n="theoryBadge">Mohiyat &amp; Qoidalar</span>
+                    <h2 class="theory-card-title" id="theoryCardTitle">Qoidalar</h2>
                 </div>
                 <div class="theory-card-body" id="theoryCardBody">
                     <!-- JavaScript orqali formula şabloni va qoidalar töldiriladi -->
@@ -179,7 +149,7 @@
                         <span id="asciiBannerTitleText" data-i18n="asciiBannerTitle">Standart ASCII Jadvali (Standard ASCII Table - KIUT Computer Science)</span>
                     </div>
                     <button class="btn-zoom-ascii" onclick="openImageZoom('ascii-table.png', 'Standart ASCII Jadvali (0 - 127)')" title="Kattalaştiriş va töliq köriş">
-                        🔍 Kattalaştiriş
+                        Kattalaştiriş
                     </button>
                 </div>
                 <div class="ascii-img-wrapper" onclick="openImageZoom('ascii-table.png', 'Standart ASCII Jadvali (0 - 127)')" title="Kattalaştiriş uçun bosing">
@@ -198,16 +168,11 @@
             <!-- Keng tarqalgan xatolar va eslatmalar (Common Pitfalls) -->
             <div class="pitfalls-card" id="pitfallsCard">
                 <div class="pitfalls-header">
-                    <span class="pitfalls-icon">⚠️</span>
-                    <span class="pitfalls-badge" id="pitfallsBadge" data-i18n="pitfallsBadge">Ehtiyot böling</span>
-                    <h3 data-i18n="pitfallsTitle">Keng tarqalgan xatolar va Eslatmalar (Common Pitfalls)</h3>
+                    <h2>Köp uçraydigan xatolar</h2>
                 </div>
                 <ul class="pitfalls-list" id="pitfallsList">
                     <!-- JS dinamik joylaydi -->
                 </ul>
-                <div class="pitfalls-note-footer" id="pitfallsNoteFooter" data-i18n="pitfallsFooter">
-                    💡 Uşbu qoidalarga amal qiliş kodingizdagi xotira xatolari, çeksiz sikllar va noaniq xatti-harakatlarning (Undefined Behavior) oldini oladi.
-                </div>
             </div>
 
             <!-- W3SCHOOLS INTERAKTIV MAŞQLAR (EXERCISES) BLOKI -->
@@ -215,17 +180,8 @@
                 <!-- Dinamik generatsiya qilinadi (script.js -> renderTopicExercise) -->
             </div>
 
-            <!-- W3SCHOOLS QUYI NAVIGATSIYA (OLDINGI / KEYINGI) -->
-            <div class="topic-navigation-bar bottom-nav-bar">
-                <button class="nav-step-btn prev-btn" id="bottomPrevBtn" onclick="goToPrevTopic()" title="Oldingi mavzuga ötiş">
-                    <span class="nav-arrow">◄</span>
-                    <span class="nav-label" id="bottomPrevLabel">Oldingi mavzu</span>
-                </button>
-                <button class="nav-step-btn next-btn" id="bottomNextBtn" onclick="goToNextTopic()" title="Keyingi mavzuga ötiş">
-                    <span class="nav-label" id="bottomNextLabel">Keyingi mavzu</span>
-                    <span class="nav-arrow">►</span>
-                </button>
-            </div>
+            <!-- "Bekatni ötdim" va oldingi / keyingi bekat (metro.js) -->
+            <div id="metroYakun"></div>
 
         </main>
 
@@ -269,32 +225,32 @@
 
             <!-- 2-ustun: Kurs böğlimlari -->
             <div class="footer-col footer-links-col">
-                <h4 class="footer-title" id="footerQuickTitle">Kurs böğlimlari</h4>
+                <h4 class="footer-title" id="footerQuickTitle"><a href="#/xarita" data-xarita>Yöl xaritasi</a></h4>
                 <ul class="footer-links-list">
-                    <li class="ft-group">1-semestr: asoslar</li>
+                    <li class="ft-group y1">1-semestr: asoslar</li>
                     <li><a href="#" onclick="selectModule('module_01'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Sanoq sistemalari va ASCII</a></li>
                     <li><a href="#" onclick="selectModule('module_03'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Algoritmlar va blok-sxemalar</a></li>
-                    <li class="ft-group">1-semestr: C va C++ asoslari</li>
+                    <li class="ft-group y1">1-semestr: C va C++ asoslari</li>
                     <li><a href="#" onclick="selectModule('module_04'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Dasturlaşga kiriş</a></li>
                     <li><a href="#" onclick="selectModule('module_07'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Şartlar va sikllar</a></li>
                     <li><a href="#" onclick="selectModule('module_10'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Massivlar va matritsalar</a></li>
                     <li><a href="#" onclick="selectModule('module_12'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Körsatkiçlar va funksiyalar</a></li>
-                    <li class="ft-group">2-semestr: 1-7-mavzular</li>
+                    <li class="ft-group y2">2-semestr: 1-7-mavzular</li>
                     <li><a href="#" onclick="selectModule('module_22'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Satrlar</a></li>
                     <li><a href="#" onclick="selectModule('module_17'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Dinamik massivlar</a></li>
                     <li><a href="#" onclick="selectModule('module_16'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Strukturalar</a></li>
                     <li><a href="#" onclick="selectModule('module_24'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Boğlangan röyxat</a></li>
-                    <li class="ft-group">2-semestr: 8-15-mavzular</li>
+                    <li class="ft-group y2">2-semestr: 8-15-mavzular</li>
                     <li><a href="#" onclick="selectModule('module_18'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Fayllar</a></li>
                     <li><a href="#" onclick="selectModule('module_26'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Xatolar va istisnolar</a></li>
                     <li><a href="#" onclick="selectModule('module_21'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Qoliplar va STL</a></li>
                     <li><a href="#" onclick="selectModule('module_27'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Grafika</a></li>
                     <li><a href="#" onclick="selectModule('module_28'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Preprotsessor va kutubxona</a></li>
-                    <li class="ft-group">Qöşimça</li>
+                    <li class="ft-group y3">Qöşimça</li>
                     <li><a href="#" onclick="selectModule('module_19'); window.scrollTo({top:0, behavior:'smooth'}); return false;">OOP: klass va obyekt</a></li>
                     <li><a href="#" onclick="selectModule('module_20'); window.scrollTo({top:0, behavior:'smooth'}); return false;">OOP: meros va polimorfizm</a></li>
                     <li class="ft-group">Vositalar</li>
-                    <li><a href="#/kod">🧪 Kod maydoni (onlayn kompilyator)</a></li>
+                    <li><a href="#/kod">Kod maydoni (onlayn kompilyator)</a></li>
                     <li><a href="#" onclick="toggleQuizArena(true); return false;">Quiz Arena va yakuniy imtihon</a></li>
                 </ul>
             </div>
@@ -354,7 +310,7 @@
                 <span class="image-zoom-title" id="imageZoomTitle">Standart ASCII Jadvali</span>
                 <div class="image-zoom-actions">
                     <a href="ascii-table.png" download="KIUT_Standard_ASCII_Table.png" class="btn-zoom-action" title="Rasmni yuklab oliş">
-                        📥 Yuklab oliş
+                        Yuklab oliş
                     </a>
                     <button class="btn-zoom-action" onclick="closeImageZoom()" title="Yopiş">
                         ✕ Yopiş
@@ -367,15 +323,16 @@
         </div>
     </div>
 
-    <script defer fetchpriority="high" src="course-data.js?v=202701012108"></script>
-    <script defer fetchpriority="high" src="examples-tools.js?v=202701012108"></script>
-    <script defer fetchpriority="high" src="exercises-data.js?v=202701012108"></script>
-    <script defer fetchpriority="high" src="compiler.js?v=202701012108"></script>
-    <script defer fetchpriority="high" src="runner-ui.js?v=202701012108"></script>
-    <script defer fetchpriority="high" src="ikon.js?v=202701012108"></script>
-    <script defer fetchpriority="high" src="jonli.js?v=202701012108"></script>
-    <script defer fetchpriority="high" src="jonli-data.js?v=202701012108"></script>
-    <script defer fetchpriority="high" src="til-farq.js?v=202701012108"></script>
-    <script defer fetchpriority="high" src="script.js?v=202701012108"></script>
+    <script defer fetchpriority="high" src="course-data.js?v=202701012254"></script>
+    <script defer fetchpriority="high" src="examples-tools.js?v=202701012254"></script>
+    <script defer fetchpriority="high" src="exercises-data.js?v=202701012254"></script>
+    <script defer fetchpriority="high" src="compiler.js?v=202701012254"></script>
+    <script defer fetchpriority="high" src="runner-ui.js?v=202701012254"></script>
+    <script defer fetchpriority="high" src="ikon.js?v=202701012254"></script>
+    <script defer fetchpriority="high" src="jonli.js?v=202701012254"></script>
+    <script defer fetchpriority="high" src="jonli-data.js?v=202701012254"></script>
+    <script defer fetchpriority="high" src="til-farq.js?v=202701012254"></script>
+    <script defer fetchpriority="high" src="script.js?v=202701012254"></script>
+    <script defer fetchpriority="high" src="metro.js?v=202701012254"></script>
 </body>
 </html>
