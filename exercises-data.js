@@ -1659,5 +1659,544 @@ const EXERCISES_DATA = {
       "hint": "`<numeric>` kutubxonasida.",
       "explanation": "`accumulate(boshi, oxiri, 0)` — boşlanğiç 0 ga barça elementlarni qöşadi: 16."
     }
+  ],
+  "sub_22_1": [
+    {
+      "id": "ex_22_1_a",
+      "type": "predict_output",
+      "xp": 15,
+      "title": "substr",
+      "question": "Kod ekranga nima çiqaradi?",
+      "codeSnippet": "string s = \"dasturlash\";\ncout << s.substr(0, 6) << \" \" << s.size();",
+      "options": [
+        "dasturl 10",
+        "dastur 9",
+        "dastur 10",
+        "asturl 10"
+      ],
+      "correctIndex": 2,
+      "hint": "Ikkinçi parametr - belgilar soni.",
+      "explanation": "`substr(0, 6)` 6 ta belgi oladi: dastur. Sözda jami 10 ta harf bor."
+    },
+    {
+      "id": "ex_22_1_b",
+      "type": "fill_blank",
+      "xp": 20,
+      "title": "Davomini oliş",
+      "question": "Ikkinçi bölakni oliş uçun birinçi parametrga nima yoziladi?",
+      "codeSnippet": "char *a = strtok(satr, \",\");\nchar *b = strtok(___, \",\");",
+      "answers": [
+        "NULL"
+      ],
+      "hint": "Satrning özi emas, \"davom et\" degan belgi.",
+      "explanation": "`strtok(NULL, \",\")` - avvalgi satrni davom ettiriş buyruği."
+    },
+    {
+      "id": "ex_22_1_c",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "Topilmasa",
+      "question": "`s.find(\"abc\")` söz topilmasa nima qaytaradi?",
+      "codeSnippet": "size_t i = s.find(\"abc\");",
+      "options": [
+        "string::npos",
+        "-1 (int)",
+        "0",
+        "Böş satr"
+      ],
+      "correctIndex": 0,
+      "hint": "Maxsus nomlangan özgarmas.",
+      "explanation": "`npos` - `size_t` ning eng katta qiymati, \"topilmadi\" degani."
+    }
+  ],
+  "sub_23_1": [
+    {
+      "id": "ex_23_1_a",
+      "type": "predict_output",
+      "xp": 15,
+      "title": "Maydonlar yiğindisi",
+      "question": "Kod ekranga nima çiqaradi?",
+      "codeSnippet": "struct N { int x, y; } a[] = {{1, 2}, {3, 4}, {5, 6}};\nint s = 0;\nfor (int i = 0; i < 3; i++) s += a[i].y;\nprintf(\"%d\", s);",
+      "options": [
+        "9",
+        "21",
+        "6",
+        "12"
+      ],
+      "correctIndex": 3,
+      "hint": "Faqat ikkinçi maydonlar qöşiladi.",
+      "explanation": "2 + 4 + 6 = 12."
+    },
+    {
+      "id": "ex_23_1_b",
+      "type": "fill_blank",
+      "xp": 20,
+      "title": "Saralaş",
+      "question": "C dagi tayyor saralaş funksiyasi nomini yozing.",
+      "codeSnippet": "___(g, n, sizeof(Talaba), solishtir);",
+      "answers": [
+        "qsort"
+      ],
+      "hint": "`stdlib.h` da, nomi q harfidan boşlanadi.",
+      "explanation": "`qsort` massiv, soni, element hajmi va soliştiruvçi funksiyani oladi."
+    },
+    {
+      "id": "ex_23_1_c",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "Nusxa",
+      "question": "Funksiya çaqirilgaç, `t.ball` neçaga teng?",
+      "codeSnippet": "void f(Talaba x) { x.ball = 100; }\n/* main içida: t.ball = 50; f(t); */",
+      "options": [
+        "100",
+        "50",
+        "0",
+        "Kompilyatsiya xatosi"
+      ],
+      "correctIndex": 1,
+      "hint": "Parametr qanday uzatildi?",
+      "explanation": "Struktura nusxalanadi, funksiya nusxani özgartirdi. Asli 50 ligiça qoldi."
+    }
+  ],
+  "sub_24_1": [
+    {
+      "id": "ex_24_1_a",
+      "type": "predict_output",
+      "xp": 15,
+      "title": "Ok operatori",
+      "question": "Kod ekranga nima çiqaradi?",
+      "codeSnippet": "struct N { int x, y; } n = {3, 4}, *p = &n;\np->x += 2;\nprintf(\"%d\", n.x * p->y);",
+      "options": [
+        "20",
+        "12",
+        "24",
+        "8"
+      ],
+      "correctIndex": 0,
+      "hint": "`p` va `n` bitta obyekt.",
+      "explanation": "x = 3 + 2 = 5, y = 4, köpaytma 20."
+    },
+    {
+      "id": "ex_24_1_b",
+      "type": "fill_blank",
+      "xp": 20,
+      "title": "Belgini yozing",
+      "question": "Körsatkiç orqali maydonga murojaat belgisini yozing.",
+      "codeSnippet": "Talaba *p = &t;\nprintf(\"%d\", p___yosh);",
+      "answers": [
+        "->"
+      ],
+      "hint": "Minus va katta belgisidan iborat.",
+      "explanation": "`p->yosh` = `(*p).yosh`."
+    },
+    {
+      "id": "ex_24_1_c",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "Zanjir",
+      "question": "`a.keyingi->keyingi` nimaga teng?",
+      "codeSnippet": "struct Tugun c = {30, NULL};\nstruct Tugun b = {20, &c};\nstruct Tugun a = {10, &b};",
+      "options": [
+        "b ning manzili",
+        "30",
+        "c ning manzili",
+        "NULL"
+      ],
+      "correctIndex": 2,
+      "hint": "a dan b ga, b dan qayerga?",
+      "explanation": "`a.keyingi` = &b, `b.keyingi` = &c."
+    }
+  ],
+  "sub_24_2": [
+    {
+      "id": "ex_24_2_a",
+      "type": "predict_output",
+      "xp": 15,
+      "title": "Röyxat yiğindisi",
+      "question": "Kod ekranga nima çiqaradi?",
+      "codeSnippet": "struct T { int q; struct T *k; };\nstruct T c = {5, NULL}, b = {3, &c}, a = {2, &b};\nint s = 0;\nfor (struct T *p = a.k; p; p = p->k) s += p->q;\nprintf(\"%d\", s);",
+      "options": [
+        "10",
+        "5",
+        "8",
+        "3"
+      ],
+      "correctIndex": 2,
+      "hint": "Sikl `a` dan emas, `a.k` dan boşlanadi.",
+      "explanation": "`a.k` = b, şuning uçun 3 + 5 = 8."
+    },
+    {
+      "id": "ex_24_2_b",
+      "type": "fill_blank",
+      "xp": 20,
+      "title": "Keyingi tugun",
+      "question": "Keyingi tugunga ötiş uçun nima yoziladi?",
+      "codeSnippet": "for (Tugun *p = bosh; p != NULL; p = ___)\n    printf(\"%d \", p->qiymat);",
+      "answers": [
+        "p->keyingi"
+      ],
+      "hint": "Tugundagi manzil maydoni.",
+      "explanation": "`p = p->keyingi` - zanjirda bir qadam."
+    },
+    {
+      "id": "ex_24_2_c",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "Boşiga qöşiş",
+      "question": "Töğri tartibni tanlang.",
+      "codeSnippet": "// yangi tugunni boşiga qöşiş",
+      "options": [
+        "yangi->k = bosh; bosh = yangi;",
+        "bosh = yangi; yangi->k = bosh;",
+        "yangi = bosh; bosh->k = yangi;",
+        "bosh->k = yangi;"
+      ],
+      "correctIndex": 0,
+      "hint": "Eski boş manzilini yöqotib qöymang.",
+      "explanation": "Ikkinçi variantda tugun öziga ulanib, çeksiz sikl hosil böladi."
+    }
+  ],
+  "sub_25_1": [
+    {
+      "id": "ex_25_1_a",
+      "type": "predict_output",
+      "xp": 15,
+      "title": "Oqimdan öqiş",
+      "question": "Kod ekranga nima çiqaradi?",
+      "codeSnippet": "stringstream f(\"4 6 x 8\");\nint a, s = 0;\nwhile (f >> a) s += a;\ncout << s;",
+      "options": [
+        "18",
+        "10",
+        "4",
+        "0"
+      ],
+      "correctIndex": 1,
+      "hint": "Son bölmagan belgi uçrasa nima böladi?",
+      "explanation": "`x` ni son qilib öqib bölmaydi, sikl töxtaydi: 4 + 6 = 10."
+    },
+    {
+      "id": "ex_25_1_b",
+      "type": "fill_blank",
+      "xp": 20,
+      "title": "Qator öqiş",
+      "question": "Fayldan butun qatorni öqiydigan funksiya nomini yozing.",
+      "codeSnippet": "while (___(q, sizeof q, f)) printf(\"%s\", q);",
+      "answers": [
+        "fgets"
+      ],
+      "hint": "f harfi bilan boşlanadi, gets ning xavfsiz varianti.",
+      "explanation": "`fgets` oxirida `NULL` qaytaradi, sikl töxtaydi."
+    },
+    {
+      "id": "ex_25_1_c",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "feof xatosi",
+      "question": "Bu sikl nima uçun oxirgi sonni ikki marta qöşişi mumkin?",
+      "codeSnippet": "while (!feof(f)) {\n    fscanf(f, \"%d\", &x);\n    s += x;\n}",
+      "options": [
+        "fscanf ikki marta öqiydi",
+        "s boşlanmagan",
+        "Fayl yopilmagan",
+        "feof faqat muvaffaqiyatsiz öqişdan keyin rost böladi"
+      ],
+      "correctIndex": 3,
+      "hint": "feof qaçon özgaradi?",
+      "explanation": "Oxirgi öqiş muvaffaqiyatsiz, `x` da esa eski qiymat qolgan. Töğrisi: `while (fscanf(f, \"%d\", &x) == 1)`."
+    }
+  ],
+  "sub_25_2": [
+    {
+      "id": "ex_25_2_a",
+      "type": "predict_output",
+      "xp": 15,
+      "title": "Örnini hisoblaş",
+      "question": "12 baytli yozuvlar faylida 5-indeksdagi yozuv neçançi baytdan boşlanadi?",
+      "codeSnippet": "printf(\"%d\", 5 * 12);",
+      "options": [
+        "48",
+        "72",
+        "5",
+        "60"
+      ],
+      "correctIndex": 3,
+      "hint": "Indeks 0 dan boşlanadi.",
+      "explanation": "Oldida 5 ta yozuv bor: 5 * 12 = 60."
+    },
+    {
+      "id": "ex_25_2_b",
+      "type": "fill_blank",
+      "xp": 20,
+      "title": "Oxiriga ötiş",
+      "question": "Kursorni fayl oxiriga köçiradigan özgarmasni yozing.",
+      "codeSnippet": "fseek(f, 0, ___);\nlong hajm = ftell(f);",
+      "answers": [
+        "SEEK_END"
+      ],
+      "hint": "SEEK_ bilan boşlanadi.",
+      "explanation": "Oxiridan 0 bayt siljiş - aynan oxiri."
+    },
+    {
+      "id": "ex_25_2_c",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "Rejim tanlaş",
+      "question": "Bor faylning bitta yozuvini özgartiriş uçun qaysi rejim kerak?",
+      "codeSnippet": "FILE *f = fopen(\"baza.bin\", ___);",
+      "options": [
+        "\"wb\"",
+        "\"rb+\"",
+        "\"ab\"",
+        "\"rb\""
+      ],
+      "correctIndex": 1,
+      "hint": "Mazmuni saqlansin va yozişga ruxsat bölsin.",
+      "explanation": "`\"wb\"` faylni tozalaydi, `\"ab\"` faqat oxiriga yozadi, `\"rb\"` yozişga ruxsat bermaydi."
+    }
+  ],
+  "sub_26_1": [
+    {
+      "id": "ex_26_1_a",
+      "type": "predict_output",
+      "xp": 15,
+      "title": "throw dan keyin",
+      "question": "Kod ekranga nima çiqaradi?",
+      "codeSnippet": "try {\n    cout << \"A\";\n    throw 5;\n    cout << \"B\";\n} catch (int x) {\n    cout << x;\n}\ncout << \"C\";",
+      "options": [
+        "AB5C",
+        "A5",
+        "A5C",
+        "AC"
+      ],
+      "correctIndex": 2,
+      "hint": "`throw` dan keyingi qator bajariladimi?",
+      "explanation": "`throw` darhol `catch` ga ötkazadi, B çiqmaydi. Keyin dastur davom etadi."
+    },
+    {
+      "id": "ex_26_1_b",
+      "type": "fill_blank",
+      "xp": 20,
+      "title": "Istisno otiş",
+      "question": "Xatoni bildiruvçi kalit sözni yozing.",
+      "codeSnippet": "if (b == 0) ___ runtime_error(\"nolga bo'lish\");",
+      "answers": [
+        "throw"
+      ],
+      "hint": "\"Otmoq\" ma'nosidagi söz.",
+      "explanation": "`throw` istisno obyektini otadi."
+    },
+    {
+      "id": "ex_26_1_c",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "C usuli",
+      "question": "C da funksiya ham javob, ham xato holatini qanday qaytaradi?",
+      "codeSnippet": "int bol(int a, int b, int *natija);",
+      "options": [
+        "Holatni return, javobni körsatkiç orqali",
+        "Ikkita return bilan",
+        "throw bilan",
+        "Iloji yöq"
+      ],
+      "correctIndex": 0,
+      "hint": "Uçinçi parametrga qarang.",
+      "explanation": "`return` - holat, `*natija` - javob."
+    }
+  ],
+  "sub_26_2": [
+    {
+      "id": "ex_26_2_a",
+      "type": "predict_output",
+      "xp": 15,
+      "title": "Qaysi catch?",
+      "question": "Kod ekranga nima çiqaradi?",
+      "codeSnippet": "vector<int> v = {1, 2};\ntry {\n    v.at(5) = 0;\n    cout << \"A\";\n} catch (const out_of_range &) {\n    cout << \"B\";\n} catch (...) {\n    cout << \"C\";\n}",
+      "options": [
+        "B",
+        "A",
+        "C",
+        "BC"
+      ],
+      "correctIndex": 0,
+      "hint": "`at` qanday istisno otadi?",
+      "explanation": "`out_of_range` birinçi `catch` ga mos keldi, faqat u bajariladi."
+    },
+    {
+      "id": "ex_26_2_b",
+      "type": "fill_blank",
+      "xp": 20,
+      "title": "Xabar matni",
+      "question": "Istisno xabarini qaytaradigan metod nomini yozing.",
+      "codeSnippet": "catch (const exception &e) {\n    cout << e.___();\n}",
+      "answers": [
+        "what"
+      ],
+      "hint": "Inglizça \"nima\" sözi.",
+      "explanation": "`what()` xabar matnini qaytaradi."
+    },
+    {
+      "id": "ex_26_2_c",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "Tartib",
+      "question": "Bu kodda nima notöğri?",
+      "codeSnippet": "try { ... }\ncatch (const exception &e)     { ... }\ncatch (const runtime_error &e) { ... }",
+      "options": [
+        "Ikkita catch mumkin emas",
+        "exception turi yöq",
+        "Ikkinçi catch ga navbat heç qaçon yetmaydi",
+        "Hammasi töğri"
+      ],
+      "correctIndex": 2,
+      "hint": "runtime_error kimdan meros oladi?",
+      "explanation": "`runtime_error` ham `exception`, uni birinçi blok uşlab qoladi. Aniq tur oldin yoziladi."
+    }
+  ],
+  "sub_27_1": [
+    {
+      "id": "ex_27_1_a",
+      "type": "predict_output",
+      "xp": 15,
+      "title": "Masştab",
+      "question": "Eng katta qiymat 80, ekran kengligi 40 belgi. 30 uçun neçta belgi çiziladi?",
+      "codeSnippet": "int qiymat = 30, eng = 80;\nprintf(\"%d\", qiymat * 40 / eng);",
+      "options": [
+        "0",
+        "30",
+        "12",
+        "15"
+      ],
+      "correctIndex": 3,
+      "hint": "Avval köpaytiriş bajariladi.",
+      "explanation": "30 * 40 = 1200, 1200 / 80 = 15."
+    },
+    {
+      "id": "ex_27_1_b",
+      "type": "fill_blank",
+      "xp": 20,
+      "title": "Teskari y",
+      "question": "Ekran balandligi H. Matematik y ni ekran qatoriga ötkazing.",
+      "codeSnippet": "int qator = ___ - y;",
+      "answers": [
+        "H"
+      ],
+      "hint": "Ekranda y pastga ösadi.",
+      "explanation": "`H - y`: y qança katta bölsa, nuqta şunça tepada."
+    },
+    {
+      "id": "ex_27_1_c",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "Koordinatalar",
+      "question": "Ekranda (0, 0) nuqtasi odatda qayerda?",
+      "codeSnippet": "nuqta(0, 0);",
+      "options": [
+        "Çap pastki burçakda",
+        "Çap yuqori burçakda",
+        "Örtada",
+        "Öng yuqori burçakda"
+      ],
+      "correctIndex": 1,
+      "hint": "Matn ham şu yerdan boşlanadi.",
+      "explanation": "x öngga, y esa pastga ösadi."
+    }
+  ],
+  "sub_28_1": [
+    {
+      "id": "ex_28_1_a",
+      "type": "predict_output",
+      "xp": 15,
+      "title": "Qavssiz makros",
+      "question": "Kod ekranga nima çiqaradi?",
+      "codeSnippet": "#define IKKI(x) x * 2\nint main() {\n    printf(\"%d\", IKKI(3 + 1));\n}",
+      "options": [
+        "5",
+        "8",
+        "7",
+        "6"
+      ],
+      "correctIndex": 0,
+      "hint": "Matn qanday almaşadi?",
+      "explanation": "`3 + 1 * 2` hosil böladi: 3 + 2 = 5. Töğrisi `((x) * 2)`."
+    },
+    {
+      "id": "ex_28_1_b",
+      "type": "fill_blank",
+      "xp": 20,
+      "title": "Şartni yopiş",
+      "question": "Şartli kompilyatsiya blokini nima tugatadi?",
+      "codeSnippet": "#if DEBUG\n    printf(\"sinov\");\n___",
+      "answers": [
+        "#endif"
+      ],
+      "hint": "end va if sözlaridan iborat.",
+      "explanation": "Har bir `#if`, `#ifdef`, `#ifndef` uçun bitta `#endif`."
+    },
+    {
+      "id": "ex_28_1_c",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "Nom tekşiruvi",
+      "question": "`#ifndef A` qaçon rost böladi?",
+      "codeSnippet": "#ifndef A\n    #define A 5\n#endif",
+      "options": [
+        "A nolga teng bölsa",
+        "A aniqlangan bölsa",
+        "A hali aniqlanmagan bölsa",
+        "Doim"
+      ],
+      "correctIndex": 2,
+      "hint": "n - not.",
+      "explanation": "if not defined: faqat birinçi marta ötadi."
+    }
+  ],
+  "sub_28_2": [
+    {
+      "id": "ex_28_2_a",
+      "type": "fill_blank",
+      "xp": 15,
+      "title": "Himoya",
+      "question": "Header himoyasining birinçi qatorini tugating.",
+      "codeSnippet": "#___ GEOM_H\n#define GEOM_H\n...\n#endif",
+      "answers": [
+        "ifndef"
+      ],
+      "hint": "\"Agar aniqlanmagan bölsa\".",
+      "explanation": "Ikkinçi marta qöşilganda `GEOM_H` bor böladi va mazmun taşlab ketiladi."
+    },
+    {
+      "id": "ex_28_2_b",
+      "type": "multiple_choice",
+      "xp": 20,
+      "title": "Nima qayerda?",
+      "question": "Funksiya tanasi qaysi faylda turişi kerak?",
+      "codeSnippet": "double yuza(double r) { return 3.14 * r * r; }",
+      "options": [
+        "geom.h",
+        "geom.c",
+        "stdio.h",
+        "Farqi yöq"
+      ],
+      "correctIndex": 1,
+      "hint": "Header da faqat e'lon böladi.",
+      "explanation": "Tana `.h` da bölsa, bir neçta fayl qöşganda ikki marta aniqlanadi."
+    },
+    {
+      "id": "ex_28_2_c",
+      "type": "predict_output",
+      "xp": 20,
+      "title": "Ikki marta qöşiş",
+      "question": "Kod ekranga nima çiqaradi?",
+      "codeSnippet": "#ifndef A\n#define A 1\n#endif\n#ifndef A\n#define A 2\n#endif\nint main() {\n    printf(\"%d\", A);\n}",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "Kompilyatsiya xatosi"
+      ],
+      "correctIndex": 0,
+      "hint": "Ikkinçi blok işlaydimi?",
+      "explanation": "A allaqaçon aniqlangan, ikkinçi blok ötkazib yuboriladi."
+    }
   ]
 };

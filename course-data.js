@@ -3719,5 +3719,911 @@ const PROGRAMMING_COURSE = [
                 }
             }
         ]
+    },
+    {
+        "id": "module_22",
+        "num": 22,
+        "title": {
+            "uz": "22. Satrlar bilan çuqur işlaş (string.h va std::string)"
+        },
+        "shortTitle": {
+            "uz": "22. Satrlar: çuqurroq"
+        },
+        "icon": "",
+        "subtopics": [
+            {
+                "id": "sub_22_1",
+                "title": {
+                    "uz": "Satrni ajratiş, qidiriş va yiğiş: string.h va std::string"
+                },
+                "desc": {
+                    "uz": "15-modulda satr nima ekanini kördik. Endi haqiqiy vazifalar: `;` bilan ajratilgan qatorni bölaklaş, matndan söz qidiriş, sonni satrga aylantiriş. C da bu işlar `string.h` funksiyalari bilan, C++ da `string` sinfi metodlari bilan bajariladi."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? Deyarli har bir dastur matn bilan işlaydi: CSV fayldagi qatorni ustunlarga ajratiş, kiritilgan ismni tekşiriş, fayl nomini yasaş. Şu amallarni bilgan dasturçi istalgan matnli ma'lumotni tahlil qila oladi."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Qatorni ustunlarga ajratiş",
+                        "desc": "CSV qatori `;` belgisi böyiça uç qismga bölinadi.",
+                        "codeC": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char satr[] = \"Aziza;19;91.5\";\n    int n = 0;\n\n    char *qism = strtok(satr, \";\");\n    while (qism != NULL) {\n        printf(\"%d: %s\\n\", ++n, qism);\n        qism = strtok(NULL, \";\");    // davomi\n    }\n    printf(\"Endi satr: %s\\n\", satr);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <sstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string satr = \"Aziza;19;91.5\";\n    stringstream oqim(satr);      // satrdan öqiydigan oqim\n    string qism;\n    int n = 0;\n\n    while (getline(oqim, qism, ';'))\n        cout << ++n << \": \" << qism << \"\\n\";\n\n    cout << \"Yig'indi: \" << stoi(\"19\") + stod(\"91.5\") << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "C da `strtok(satr, \";\")` birinçi bölakni, keyingi `strtok(NULL, \";\")` çaqiruvlari davomini beradi.",
+                            "`strtok` ajratgiç örniga `\\0` yozadi, şuning uçun asl satr buziladi: oxirida faqat \"Aziza\" qoldi. Asli kerak bölsa, avval nusxa oling.",
+                            "C++ da `stringstream` satrni oqimga aylantiradi, `getline(oqim, qism, ';')` esa keyingi bölakni beradi. Asl satr özgarmaydi.",
+                            "`stoi` va `stod` satrni songa aylantiradi."
+                        ],
+                        "terminalOutput": "1: Aziza\n2: 19\n3: 91.5\nEndi satr: Aziza",
+                        "terminalOutputCpp": "1: Aziza\n2: 19\n3: 91.5\nYig'indi: 110.5"
+                    },
+                    {
+                        "name": "2-Misol: Satr ustida amallar: nusxa, ulaş, kesiş",
+                        "desc": "Ism va familiyani birlaştiriş hamda satrning bir qismini oliş.",
+                        "codeC": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char ism[30] = \"Jasur\";\n    char familiya[] = \"Karimov\";\n    char toliq[30];\n\n    strcpy(toliq, ism);          // nusxa\n    strcat(toliq, \" \");          // böş joy\n    strcat(toliq, familiya);     // ulaş\n\n    printf(\"%s\\n\", toliq);\n    printf(\"Uzunlik: %zu\\n\", strlen(toliq));\n    printf(\"Bosh harflar: %c.%c.\\n\", ism[0], familiya[0]);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s = \"Programming II\";\n\n    cout << s.substr(0, 7) << \"\\n\";     // Program\n    cout << s.substr(12) << \"\\n\";       // oxirigaça\n\n    s.insert(11, \" course\");            // örtaga qöyiş\n    cout << s << \"\\n\";\n    s.erase(11, 7);                     // 7 ta belgi öçdi\n    cout << s << \"\\n\";\n    s.replace(12, 2, \"2\");              // almaştiriş\n    cout << s << \", \" << s.size() << \" belgi\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "C da joyni özimiz höjalaymiz: `toliq[30]` ikkala satr va `\\0` uçun yetarli bölişi şart.",
+                            "`strcpy` nusxalaydi, `strcat` oxiriga ulaydi. Ikkalasi ham joyni tekşirmaydi.",
+                            "C++ da `substr(0, 7)` 0-indeksdan 7 ta belgi oladi, `substr(12)` esa 12-indeksdan oxirigaça.",
+                            "`insert`, `erase`, `replace` satrni joyida özgartiradi, uzunlik özi yangilanadi."
+                        ],
+                        "terminalOutput": "Jasur Karimov\nUzunlik: 13\nBosh harflar: J.K.",
+                        "terminalOutputCpp": "Program\nII\nProgramming course II\nProgramming II\nProgramming 2, 13 belgi"
+                    },
+                    {
+                        "name": "3-Misol: Gapdagi eng uzun söz",
+                        "desc": "Gapni sözlarga ajratib, soni va eng uzunini topamiz.",
+                        "codeC": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char gap[] = \"Har kuni ozgina kod yozing\";\n    char nusxa[50], uzun[20] = \"\";\n    int soni = 0;\n\n    strcpy(nusxa, gap);                // strtok uçun nusxa\n    for (char *s = strtok(nusxa, \" \"); s; s = strtok(NULL, \" \")) {\n        soni++;\n        if (strlen(s) > strlen(uzun)) strcpy(uzun, s);\n    }\n    printf(\"So'zlar: %d\\n\", soni);\n    printf(\"Eng uzuni: %s (%zu)\\n\", uzun, strlen(uzun));\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <sstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string gap = \"Har kuni ozgina kod yozing\";\n    stringstream oqim(gap);\n    string soz, uzun;\n    int soni = 0;\n\n    while (oqim >> soz) {              // böş joy böyiça\n        soni++;\n        if (soz.size() > uzun.size()) uzun = soz;\n    }\n    cout << \"So'zlar: \" << soni << \"\\n\";\n    cout << \"Eng uzuni: \" << uzun << \" (\" << uzun.size() << \")\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "C variantida `strtok` uçun alohida `nusxa` olindi, çünki u satrni buzadi.",
+                            "`for (char *s = strtok(...); s; s = strtok(NULL, \" \"))` sikli söz qolmaguniça aylanadi.",
+                            "C++ da `oqim >> soz` böş joylarni özi taşlab ketadi, ketma-ket kelgan böş joylar ham xalaqit bermaydi."
+                        ],
+                        "terminalOutput": "So'zlar: 5\nEng uzuni: ozgina (6)",
+                        "terminalOutputCpp": "So'zlar: 5\nEng uzuni: ozgina (6)"
+                    },
+                    {
+                        "name": "4-Misol: Satr yasaş va matndan qidiriş",
+                        "desc": "Fayl nomini yasaymiz hamda sözning neça marta uçraşini sanaymiz.",
+                        "codeC": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char fayl[20];\n    int guruh = 21, hafta = 3;\n\n    snprintf(fayl, sizeof(fayl), \"ISE-%d_%02d.txt\", guruh, hafta);\n    printf(\"%s (%zu belgi)\\n\", fayl, strlen(fayl));\n\n    int kerak = snprintf(fayl, sizeof(fayl), \"%s-%s\",\n                         \"International\", \"University\");\n    printf(\"%s\\n\", fayl);\n    if (kerak >= (int)sizeof(fayl))\n        printf(\"Sig'madi: %d belgi kerak edi\\n\", kerak);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string matn = \"C++ tili tez, C++ tili kuchli\";\n\n    cout << \"'t' indeksi: \" << matn.find('t') << \"\\n\";\n\n    size_t j = matn.find(\"kuchli\");\n    if (j != string::npos)\n        cout << \"Topildi: \" << matn.substr(j) << \"\\n\";\n\n    int soni = 0;                       // neça marta uçraydi?\n    for (size_t i = matn.find(\"C++\"); i != string::npos;\n         i = matn.find(\"C++\", i + 1))\n        soni++;\n    cout << \"\\\"C++\\\" \" << soni << \" marta\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`snprintf` natijani ekranga emas, massivga yozadi va ikkinçi parametrdagi hajmdan oşmaydi.",
+                            "Qaytgan qiymat - töliq matn uçun kerak bölgan belgilar soni. U hajmdan katta bölsa, matn kesilgan.",
+                            "C++ da `find` topilgan joyning indeksini qaytaradi, topilmasa `string::npos`.",
+                            "`find(\"C++\", i + 1)` qidiruvni keyingi belgidan davom ettiradi."
+                        ],
+                        "terminalOutput": "ISE-21_03.txt (13 belgi)\nInternational-Unive\nSig'madi: 24 belgi kerak edi",
+                        "terminalOutputCpp": "'t' indeksi: 4\nTopildi: kuchli\n\"C++\" 2 marta"
+                    }
+                ],
+                "pitfalls": [
+                    "`strtok` asl satrni özgartiradi va qöştirnoqdagi özgarmas satrga (`char *s = \"a;b\"`) qöllansa, dastur qulaydi.",
+                    "`strcpy` va `strcat` çegarani tekşirmaydi. Uzunligi noma'lum matn uçun `snprintf` işlating.",
+                    "`s.find(x)` natijasini `if (s.find(x))` deb tekşirmang: 0-indeksda topilsa, şart yolğon böladi. Töğrisi `!= string::npos`."
+                ],
+                "theory": {
+                    "formula": "/* C */   char *q = strtok(satr, \";\");   q = strtok(NULL, \";\");\n          snprintf(buf, sizeof buf, \"%d-%02d\", a, b);\n// C++    s.substr(joy, soni);   s.find(\"matn\");   s.replace(joy, soni, \"yangi\");\n          getline(oqim, qism, ';');   stoi(s);   to_string(n);",
+                    "points": [
+                        "`strlen`, `strcpy`, `strcat`, `strcmp`, `strchr`, `strstr`, `strtok` - `string.h` ning asosiy funksiyalari.",
+                        "`std::string` joyni özi kengaytiradi, `=`, `+`, `==`, `<` operatorlari bilan işlaydi.",
+                        "`string` dan C uslubidagi satr kerak bölsa: `s.c_str()`.",
+                        "Satrdan son: C da `atoi`, `strtol`, `sscanf`; C++ da `stoi`, `stod`.",
+                        "Sondan satr: C da `snprintf`; C++ da `to_string`."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "id": "module_23",
+        "num": 23,
+        "title": {
+            "uz": "23. Strukturalar massivi va funksiyalar"
+        },
+        "shortTitle": {
+            "uz": "23. Strukturalar massivi"
+        },
+        "icon": "",
+        "subtopics": [
+            {
+                "id": "sub_23_1",
+                "title": {
+                    "uz": "Strukturalar massivi, saralaş, qidiriş va funksiyaga uzatiş"
+                },
+                "desc": {
+                    "uz": "Bitta talaba - bitta struktura, guruh esa strukturalar massivi. Şu körinişda ma'lumot jadvalga öxşaydi: har bir element satr, har bir maydon ustun. Jadvalni funksiyaga beramiz, saralaymiz va undan qidiramiz."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? Talabalar röyxati, mahsulotlar katalogi, bank mijozlari - hammasi bir xil tuzilişdagi yozuvlar töplami. Ma'lumotlar bazasidagi jadval ham aynan şu ğoyaga asoslanadi."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Guruh jadvali",
+                        "desc": "Strukturalar massivini yaratamiz, bitta maydonni özgartiramiz va jadval qilib çiqaramiz.",
+                        "codeC": "#include <stdio.h>\n\ntypedef struct {\n    char ism[20];\n    int yosh;\n    int ball;\n} Talaba;\n\nint main(void) {\n    Talaba guruh[] = {\n        {\"Aziza\", 19, 87}, {\"Bobur\", 20, 92}, {\"Dilnoza\", 19, 78}\n    };\n    int n = sizeof(guruh) / sizeof(guruh[0]);\n\n    guruh[2].ball += 5;                  // bitta maydon\n    for (int i = 0; i < n; i++)\n        printf(\"%d. %-10s %d yosh %4d ball\\n\",\n               i + 1, guruh[i].ism, guruh[i].yosh, guruh[i].ball);\n    printf(\"Jami: %d ta talaba\\n\", n);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <iomanip>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstruct Talaba {\n    string ism;\n    int yosh, ball;\n};\n\nint main() {\n    vector<Talaba> guruh = {\n        {\"Aziza\", 19, 87}, {\"Bobur\", 20, 92}, {\"Dilnoza\", 19, 78}\n    };\n    guruh[2].ball += 5;                  // bitta maydon\n    guruh.push_back({\"Jasur\", 21, 95});  // yangi talaba\n\n    for (const Talaba &t : guruh)\n        cout << left << setw(10) << t.ism << t.yosh << \" yosh \"\n             << t.ball << \" ball\\n\";\n    cout << \"Jami: \" << guruh.size() << \" ta talaba\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`guruh[2].ball` - 2-indeksdagi talabaning `ball` maydoni. Avval element, keyin nuqta va maydon.",
+                            "C da elementlar soni `sizeof(guruh) / sizeof(guruh[0])` bilan topiladi.",
+                            "C++ da `vector<Talaba>` ga `push_back` bilan yangi yozuv qöşsa böladi.",
+                            "`const Talaba &t` - har bir yozuvni nusxalamasdan öqiş."
+                        ],
+                        "terminalOutput": "1. Aziza      19 yosh   87 ball\n2. Bobur      20 yosh   92 ball\n3. Dilnoza    19 yosh   83 ball\nJami: 3 ta talaba",
+                        "terminalOutputCpp": "Aziza     19 yosh 87 ball\nBobur     20 yosh 92 ball\nDilnoza   19 yosh 83 ball\nJasur     21 yosh 95 ball\nJami: 4 ta talaba"
+                    },
+                    {
+                        "name": "2-Misol: Ball böyiça saralaş",
+                        "desc": "Eng yuqori balldan boşlab reyting tuzamiz.",
+                        "codeC": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct { char ism[12]; int ball; } Talaba;\n\nint solishtir(const void *a, const void *b) {\n    const Talaba *x = a, *y = b;\n    return y->ball - x->ball;            // kamayiş tartibi\n}\n\nint main(void) {\n    Talaba g[] = {{\"Aziza\", 87}, {\"Bobur\", 92},\n                  {\"Dilnoza\", 78}, {\"Jasur\", 95}};\n\n    qsort(g, 4, sizeof(Talaba), solishtir);\n\n    for (int i = 0; i < 4; i++)\n        printf(\"%d-o'rin: %-8s %d\\n\", i + 1, g[i].ism, g[i].ball);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <algorithm>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstruct Talaba { string ism; int ball; };\n\nint main() {\n    vector<Talaba> g = {{\"Aziza\", 87}, {\"Bobur\", 92},\n                        {\"Dilnoza\", 78}, {\"Jasur\", 95}};\n\n    sort(g.begin(), g.end(), [](const Talaba &a, const Talaba &b) {\n        return a.ball > b.ball;          // kamayiş tartibi\n    });\n\n    int orin = 1;\n    for (const Talaba &t : g)\n        cout << orin++ << \"-o'rin: \" << t.ism << \" \" << t.ball << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "C da `qsort` ga soliştiruvçi funksiya beriladi. `y->ball - x->ball` - kamayiş tartibi.",
+                            "C++ da `sort` uçun lambda: `a.ball > b.ball` bölsa, a oldin turadi.",
+                            "Saralaşda butun struktura köçadi, şuning uçun ism öz bali bilan birga qoladi."
+                        ],
+                        "terminalOutput": "1-o'rin: Jasur    95\n2-o'rin: Bobur    92\n3-o'rin: Aziza    87\n4-o'rin: Dilnoza  78",
+                        "terminalOutputCpp": "1-o'rin: Jasur 95\n2-o'rin: Bobur 92\n3-o'rin: Aziza 87\n4-o'rin: Dilnoza 78"
+                    },
+                    {
+                        "name": "3-Misol: Ism böyiça qidiriş",
+                        "desc": "Topilsa indeks, topilmasa -1 qaytaradigan funksiya.",
+                        "codeC": "#include <stdio.h>\n#include <string.h>\n\ntypedef struct { char ism[12]; int ball; } Talaba;\n\nint topish(const Talaba g[], int n, const char *ism) {\n    for (int i = 0; i < n; i++)\n        if (strcmp(g[i].ism, ism) == 0) return i;\n    return -1;                       // topilmadi\n}\n\nint main(void) {\n    Talaba g[] = {{\"Aziza\", 87}, {\"Bobur\", 92}, {\"Jasur\", 95}};\n    const char *kim[] = {\"Bobur\", \"Malika\"};\n\n    for (int k = 0; k < 2; k++) {\n        int i = topish(g, 3, kim[k]);\n        if (i >= 0) printf(\"%s: %d ball\\n\", g[i].ism, g[i].ball);\n        else        printf(\"%s: topilmadi\\n\", kim[k]);\n    }\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstruct Talaba { string ism; int ball; };\n\nint topish(const vector<Talaba> &g, const string &ism) {\n    for (size_t i = 0; i < g.size(); i++)\n        if (g[i].ism == ism) return i;\n    return -1;                       // topilmadi\n}\n\nint main() {\n    vector<Talaba> g = {{\"Aziza\", 87}, {\"Bobur\", 92}, {\"Jasur\", 95}};\n\n    for (string kim : {\"Bobur\", \"Malika\"}) {\n        int i = topish(g, kim);\n        if (i >= 0) cout << kim << \": \" << g[i].ball << \" ball\\n\";\n        else        cout << kim << \": topilmadi\\n\";\n    }\n    return 0;\n}",
+                        "explanation": [
+                            "`const Talaba g[]` - funksiya massivni faqat öqiydi.",
+                            "C da ismlar `strcmp` bilan, C++ da `==` bilan soliştiriladi.",
+                            "-1 - \"topilmadi\" degan kelişuv. Çaqirgan joyda uni tekşiriş şart."
+                        ],
+                        "terminalOutput": "Bobur: 92 ball\nMalika: topilmadi",
+                        "terminalOutputCpp": "Bobur: 92 ball\nMalika: topilmadi"
+                    },
+                    {
+                        "name": "4-Misol: Strukturani funksiyadan qaytariş",
+                        "desc": "Bitta funksiya uçta natijani birdan qaytaradi.",
+                        "codeC": "#include <stdio.h>\n\ntypedef struct { int min, max; double ort; } Natija;\n\nNatija tahlil(const int a[], int n) {\n    Natija r = {a[0], a[0], 0};\n    for (int i = 0; i < n; i++) {\n        if (a[i] < r.min) r.min = a[i];\n        if (a[i] > r.max) r.max = a[i];\n        r.ort += a[i];\n    }\n    r.ort /= n;\n    return r;                 // struktura töliq qaytadi\n}\n\nint main(void) {\n    int b[] = {78, 95, 61, 88, 73};\n    Natija r = tahlil(b, 5);\n    printf(\"min=%d max=%d ort=%.1f\\n\", r.min, r.max, r.ort);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nstruct Natija { int min, max; double ort; };\n\nNatija tahlil(const vector<int> &a) {\n    Natija r{a[0], a[0], 0};\n    for (int x : a) {\n        if (x < r.min) r.min = x;\n        if (x > r.max) r.max = x;\n        r.ort += x;\n    }\n    r.ort /= a.size();\n    return r;                 // struktura töliq qaytadi\n}\n\nint main() {\n    auto [kichik, katta, ort] = tahlil({78, 95, 61, 88, 73});\n    cout << \"min=\" << kichik << \" max=\" << katta\n         << \" ort=\" << ort << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`return` bitta qiymat qaytaradi, lekin u qiymat struktura bölsa, içida istalgança maydon böladi.",
+                            "C++17 dagi `auto [kichik, katta, ort] = ...` maydonlarni darhol alohida özgaruvçilarga ajratadi."
+                        ],
+                        "terminalOutput": "min=61 max=95 ort=79.0",
+                        "terminalOutputCpp": "min=61 max=95 ort=79"
+                    }
+                ],
+                "pitfalls": [
+                    "Katta strukturani nusxa qilib uzatiş sekin. Faqat öqisangiz `const Talaba *t` (C) yoki `const Talaba &t` (C++) işlating.",
+                    "`a.ball - b.ball` haqiqiy sonlarda notöğri natija beradi: 0.4 butun songa aylanganda 0 böladi. `(a > b) - (a < b)` yozing.",
+                    "Massiv funksiyaga ölçamsiz boradi. C da `n` ni alohida uzatiş şart."
+                ],
+                "theory": {
+                    "formula": "typedef struct { char ism[20]; int ball; } Talaba;\nTalaba g[30];                 // massiv\ng[i].ball = 95;               // bitta maydon\nvoid f(Talaba t);             // nusxa\nvoid f(Talaba *t);            // aslini özgartiradi\nvoid f(const Talaba g[], int n);   // massiv, faqat öqiş",
+                    "points": [
+                        "`g[i]` - butun yozuv, `g[i].ball` - uning bitta maydoni.",
+                        "Strukturani `=` bilan nusxalaş mumkin, massiv maydonlar ham birga köçadi.",
+                        "Struktura funksiyaga oddiy özgaruvçi kabi nusxalanadi, massiv esa manzil bilan uzatiladi.",
+                        "Saralaş: C da `qsort`, C++ da `sort`.",
+                        "Bir neçta natija kerak bölsa, ularni strukturaga yiğib qaytaring."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "id": "module_24",
+        "num": 24,
+        "title": {
+            "uz": "24. Körsatkiç va struktura. Boğlangan röyxat"
+        },
+        "shortTitle": {
+            "uz": "24. Boğlangan röyxat"
+        },
+        "icon": "",
+        "subtopics": [
+            {
+                "id": "sub_24_1",
+                "title": {
+                    "uz": "Strukturaga körsatkiç va -> operatori"
+                },
+                "desc": {
+                    "uz": "Strukturaning manzilini bilsak, uning maydonlariga `->` orqali murojaat qilamiz. `p->yosh` aslida `(*p).yosh` ning qisqa yozuvi. Struktura içida öz turiga körsatkiç saqlasak, obyektlarni zanjirga ulaş mumkin."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? Katta strukturani funksiyaga nusxalamasdan beriş, massivdagi kerakli yozuvni topib joyida özgartiriş va röyxat, daraxt kabi tuzilmalarni quriş uçun kerak."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Nuqta va ok",
+                        "desc": "Bitta obyektga uç xil yozuv bilan murojaat.",
+                        "codeC": "#include <stdio.h>\n\ntypedef struct { char ism[20]; int yosh; double gpa; } Talaba;\n\nint main(void) {\n    Talaba t = {\"Aziza\", 19, 3.8};\n    Talaba *p = &t;               // obyekt manzili\n\n    printf(\"%s\\n\", t.ism);        // obyekt orqali\n    printf(\"%d\\n\", (*p).yosh);    // körsatkiç, uzun yozuv\n    printf(\"%.1f\\n\", p->gpa);     // körsatkiç, qisqa yozuv\n\n    p->yosh++;                    // t.yosh ham özgaradi\n    printf(\"Endi %d yosh\\n\", t.yosh);\n    printf(\"sizeof: t=%zu, p=%zu\\n\", sizeof t, sizeof p);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstruct Talaba { string ism; int yosh; double gpa; };\n\nint main() {\n    Talaba t{\"Aziza\", 19, 3.8};\n    Talaba *p = &t;               // obyekt manzili\n\n    cout << t.ism << \"\\n\";        // obyekt orqali\n    cout << (*p).yosh << \"\\n\";    // körsatkiç, uzun yozuv\n    cout << p->gpa << \"\\n\";       // körsatkiç, qisqa yozuv\n\n    p->yosh++;                    // t.yosh ham özgaradi\n    cout << \"Endi \" << t.yosh << \" yosh\\n\";\n    cout << \"sizeof(p) = \" << sizeof p << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`t.ism` - obyekt bölsa nuqta, `p->gpa` - körsatkiç bölsa ok.",
+                            "`(*p).yosh` da qavs şart: nuqtaning ustunligi yulduzçadan yuqori.",
+                            "`p->yosh++` asl `t` ni özgartirdi, çünki `p` da uning manzili turibdi.",
+                            "Struktura qança katta bölmasin, körsatkiç 8 bayt."
+                        ],
+                        "terminalOutput": "Aziza\n19\n3.8\nEndi 20 yosh\nsizeof: t=32, p=8",
+                        "terminalOutputCpp": "Aziza\n19\n3.8\nEndi 20 yosh\nsizeof(p) = 8"
+                    },
+                    {
+                        "name": "2-Misol: Eng yaxşi xodimni topib, bonus beriş",
+                        "desc": "Funksiya massiv içidagi yozuvning manzilini qaytaradi.",
+                        "codeC": "#include <stdio.h>\n\ntypedef struct { char ism[12]; int sotuv; double bonus; } Xodim;\n\nXodim *eng_yaxshi(Xodim x[], int n) {\n    if (n == 0) return NULL;\n    Xodim *m = &x[0];\n    for (int i = 1; i < n; i++)\n        if (x[i].sotuv > m->sotuv) m = &x[i];\n    return m;                    // massiv içidagi manzil\n}\n\nint main(void) {\n    Xodim x[] = {{\"Laylo\", 42, 0}, {\"Sanjar\", 57, 0}, {\"Umida\", 51, 0}};\n    Xodim *p = eng_yaxshi(x, 3);\n    if (p != NULL) p->bonus = 500000;     // aslini özgartiradi\n\n    for (int i = 0; i < 3; i++)\n        printf(\"%-7s %d ta, bonus %.0f\\n\",\n               x[i].ism, x[i].sotuv, x[i].bonus);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstruct Xodim { string ism; int sotuv; int bonus = 0; };\n\nXodim *eng_yaxshi(vector<Xodim> &x) {\n    if (x.empty()) return nullptr;\n    Xodim *m = &x[0];\n    for (Xodim &h : x)\n        if (h.sotuv > m->sotuv) m = &h;\n    return m;                    // massiv içidagi manzil\n}\n\nint main() {\n    vector<Xodim> x = {{\"Laylo\", 42}, {\"Sanjar\", 57}, {\"Umida\", 51}};\n\n    if (Xodim *p = eng_yaxshi(x)) p->bonus = 500000;\n\n    for (const Xodim &h : x)\n        cout << h.ism << \": \" << h.sotuv << \" ta, bonus \"\n             << h.bonus << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "Nusxa emas, manzil qaytgani uçun `p->bonus = 500000` massivning özini özgartiradi.",
+                            "Massiv böş bölsa `NULL` qaytadi, şuning uçun çaqirgan joyda tekşirildi.",
+                            "Mahalliy özgaruvçi manzilini qaytariş mumkin emas: funksiya tugagaç u yöq böladi. Bu yerda esa massiv `main` da yaşaydi."
+                        ],
+                        "terminalOutput": "Laylo   42 ta, bonus 0\nSanjar  57 ta, bonus 500000\nUmida   51 ta, bonus 0",
+                        "terminalOutputCpp": "Laylo: 42 ta, bonus 0\nSanjar: 57 ta, bonus 500000\nUmida: 51 ta, bonus 0"
+                    },
+                    {
+                        "name": "3-Misol: Obyektlarni zanjirga ulaş",
+                        "desc": "Uçta tugun bir-birini körsatadi.",
+                        "codeC": "#include <stdio.h>\n\nstruct Tugun {\n    int qiymat;\n    struct Tugun *keyingi;        // öz turiga körsatkiç\n};\n\nint main(void) {\n    struct Tugun c = {30, NULL};\n    struct Tugun b = {20, &c};\n    struct Tugun a = {10, &b};\n\n    for (struct Tugun *p = &a; p != NULL; p = p->keyingi)\n        printf(\"%d -> \", p->qiymat);\n    printf(\"NULL\\n\");\n\n    printf(\"%d\\n\", a.keyingi->keyingi->qiymat);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\nusing namespace std;\n\nstruct Tugun {\n    int qiymat;\n    Tugun *keyingi;               // öz turiga körsatkiç\n};\n\nint main() {\n    Tugun c{30, nullptr};\n    Tugun b{20, &c};\n    Tugun a{10, &b};\n\n    for (Tugun *p = &a; p != nullptr; p = p->keyingi)\n        cout << p->qiymat << \" -> \";\n    cout << \"nullptr\\n\";\n\n    cout << a.keyingi->keyingi->qiymat << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`struct Tugun *keyingi` - öz turiga körsatkiç. Obyektning özini içiga joylab bölmaydi, manzilini esa böladi.",
+                            "`a` dan `b` ga, `b` dan `c` ga ötamiz, `c` da `NULL` - zanjir oxiri.",
+                            "`a.keyingi->keyingi->qiymat`: a dan ikki qadam nari, ya'ni `c` ning qiymati."
+                        ],
+                        "terminalOutput": "10 -> 20 -> 30 -> NULL\n30",
+                        "terminalOutputCpp": "10 -> 20 -> 30 -> nullptr\n30"
+                    }
+                ],
+                "pitfalls": [
+                    "`*p.yosh` - xato. Töğrisi `(*p).yosh` yoki `p->yosh`.",
+                    "`NULL` körsatkiç orqali `p->maydon` ga murojaat dasturni qulatadi. Avval `if (p)`.",
+                    "Funksiya içidagi mahalliy strukturaning manzilini qaytarmang: u funksiya bilan birga yöqoladi."
+                ],
+                "theory": {
+                    "formula": "Talaba t, *p = &t;\np->yosh = 20;          // (*p).yosh = 20 bilan bir xil\n\nstruct Tugun {\n    int qiymat;\n    struct Tugun *keyingi;   // öz turiga körsatkiç\n};",
+                    "points": [
+                        "Obyekt: `t.maydon`. Körsatkiç: `p->maydon`.",
+                        "`p->a.b` - körsatkiçdan maydonga, undan içki strukturaga.",
+                        "Struktura körsatkiçi bilan uzatilsa, 8 bayt nusxalanadi, yozuv qança katta bölişidan qat'i nazar.",
+                        "Oziga körsatkiçli struktura - röyxat va daraxtlarning asosi."
+                    ]
+                }
+            },
+            {
+                "id": "sub_24_2",
+                "title": {
+                    "uz": "Boğlangan röyxat: qöşiş, aylaniş va öçiriş"
+                },
+                "desc": {
+                    "uz": "Boğlangan röyxat - xotiraning har joyida turgan, bir-birini manzil orqali körsatadigan tugunlar zanjiri. Massivdan farqi: örtadan öçiriş yoki boşiga qöşiş uçun qolganlarini suriş şart emas, faqat körsatkiç almaştiriladi."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? Navbat, musiqa pleyeri röyxati, brauzerdagi \"orqaga\" tugmasi, operatsion tizimdagi jarayonlar röyxati şu tuzilmaga tayanadi."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Aylanib çiqiş va qidiriş",
+                        "desc": "Uzunlik, yiğindi va elementni topiş.",
+                        "codeC": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Tugun { int q; struct Tugun *k; } Tugun;\n\nint uzunlik(const Tugun *p) {\n    int n = 0;\n    for (; p; p = p->k) n++;\n    return n;\n}\n\nconst Tugun *topish(const Tugun *p, int x) {\n    while (p && p->q != x) p = p->k;\n    return p;                        // topilmasa NULL\n}\n\nint main(void) {\n    Tugun c = {30, NULL}, b = {20, &c}, a = {10, &b};\n    int s = 0;\n    for (Tugun *p = &a; p; p = p->k) s += p->q;\n\n    printf(\"n=%d, yig'indi=%d\\n\", uzunlik(&a), s);\n    printf(\"20: %s\\n\", topish(&a, 20) ? \"bor\" : \"yo'q\");\n    printf(\"99: %s\\n\", topish(&a, 99) ? \"bor\" : \"yo'q\");\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\nusing namespace std;\n\nstruct Tugun { int q; Tugun *k; };\n\nint uzunlik(const Tugun *p) {\n    int n = 0;\n    for (; p; p = p->k) n++;\n    return n;\n}\n\nconst Tugun *topish(const Tugun *p, int x) {\n    while (p && p->q != x) p = p->k;\n    return p;                        // topilmasa nullptr\n}\n\nint main() {\n    Tugun c{30, nullptr}, b{20, &c}, a{10, &b};\n    int s = 0;\n    for (Tugun *p = &a; p; p = p->k) s += p->q;\n\n    cout << \"n=\" << uzunlik(&a) << \", yig'indi=\" << s << \"\\n\";\n    cout << \"20: \" << (topish(&a, 20) ? \"bor\" : \"yo'q\") << \"\\n\";\n    cout << \"99: \" << (topish(&a, 99) ? \"bor\" : \"yo'q\") << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`for (; p; p = p->k)` - röyxat böylab yurişning standart körinişi. `p` `NULL` bölganda töxtaydi.",
+                            "Indeks yöq: 100-elementga yetiş uçun 99 ta tugundan ötiş kerak.",
+                            "`while (p && p->q != x)` da avval `p` tekşiriladi, aks holda röyxat oxirida dastur qulaydi."
+                        ],
+                        "terminalOutput": "n=3, yig'indi=60\n20: bor\n99: yo'q",
+                        "terminalOutputCpp": "n=3, yig'indi=60\n20: bor\n99: yo'q"
+                    },
+                    {
+                        "name": "2-Misol: Tugunni öçiriş",
+                        "desc": "Oldingi tugunni keyingisiga ulab, kerakmasini xotiradan çiqaramiz.",
+                        "codeC": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Tugun { int q; struct Tugun *k; } Tugun;\n\nvoid qosh(Tugun **p, int x) {\n    Tugun *t = malloc(sizeof(Tugun));\n    if (t) { t->q = x; t->k = *p; *p = t; }\n}\n\nint ochir(Tugun **p, int x) {\n    while (*p && (*p)->q != x) p = &(*p)->k;\n    if (!*p) return 0;              // topilmadi\n    Tugun *eski = *p;\n    *p = eski->k;                   // çetlab ulaş\n    free(eski);\n    return 1;\n}\n\nint main(void) {\n    Tugun *r = NULL;\n    for (int x = 40; x >= 10; x -= 10) qosh(&r, x);\n    printf(\"%d %d\\n\", ochir(&r, 20), ochir(&r, 99));\n    for (Tugun *p = r; p; p = p->k) printf(\"%d \", p->q);\n    printf(\"\\n\");\n    while (r) ochir(&r, r->q);      // hammasini öçiriş\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\nusing namespace std;\n\nstruct Tugun { int q; Tugun *k; };\n\nbool ochir(Tugun *&bosh, int x) {\n    Tugun **p = &bosh;\n    while (*p && (*p)->q != x) p = &(*p)->k;\n    if (!*p) return false;          // topilmadi\n    Tugun *eski = *p;\n    *p = eski->k;                   // çetlab ulaş\n    delete eski;\n    return true;\n}\n\nint main() {\n    Tugun *r = nullptr;\n    for (int x = 40; x >= 10; x -= 10) r = new Tugun{x, r};\n\n    cout << ochir(r, 20) << \" \";\n    cout << ochir(r, 99) << \"\\n\";\n    for (Tugun *p = r; p; p = p->k) cout << p->q << \" \";\n    cout << \"\\n\";\n    while (r) ochir(r, r->q);       // hammasini öçiriş\n    return 0;\n}",
+                        "explanation": [
+                            "`Tugun **p` - \"qaysi körsatkiçni özgartiriş kerak\" degan savolga javob. Boş ham, örtadagi körsatkiç ham bir xil qayta işlanadi.",
+                            "`*p = eski->k` zanjirni tugundan çetlab ulaydi, keyin xotira qaytariladi.",
+                            "Topilmasa funksiya 0 (`false`) qaytaradi.",
+                            "Dastur oxirida hamma tugun öçirildi, xotira oqişi yöq."
+                        ],
+                        "terminalOutput": "1 0\n10 30 40",
+                        "terminalOutputCpp": "1 0\n10 30 40"
+                    },
+                    {
+                        "name": "3-Misol: Navbat (queue)",
+                        "desc": "Mijozlar oxiriga qöşiladi, boşidan çaqiriladi.",
+                        "codeC": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Mijoz { int raqam; struct Mijoz *k; } Mijoz;\ntypedef struct { Mijoz *bosh, *oxir; } Navbat;\n\nvoid qosh(Navbat *n, int r) {            // oxiriga\n    Mijoz *m = calloc(1, sizeof(Mijoz));\n    if (!m) exit(1);\n    m->raqam = r;\n    if (n->oxir) n->oxir->k = m; else n->bosh = m;\n    n->oxir = m;\n}\n\nint ol(Navbat *n) {                      // boşidan\n    Mijoz *m = n->bosh;\n    int r = m->raqam;\n    n->bosh = m->k;\n    if (!n->bosh) n->oxir = NULL;\n    free(m);\n    return r;\n}\n\nint main(void) {\n    Navbat n = {NULL, NULL};\n    for (int r = 101; r <= 103; r++) qosh(&n, r);\n    printf(\"Xizmat: %d\\n\", ol(&n));\n    qosh(&n, 104);\n    while (n.bosh) printf(\"Xizmat: %d\\n\", ol(&n));\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\nusing namespace std;\n\nstruct Mijoz { int raqam; Mijoz *k; };\n\nstruct Navbat {\n    Mijoz *bosh = nullptr, *oxir = nullptr;\n\n    void qosh(int r) {                   // oxiriga\n        Mijoz *m = new Mijoz{r, nullptr};\n        if (oxir) oxir->k = m; else bosh = m;\n        oxir = m;\n    }\n    int ol() {                           // boşidan\n        Mijoz *m = bosh;\n        int r = m->raqam;\n        bosh = m->k;\n        if (!bosh) oxir = nullptr;\n        delete m;\n        return r;\n    }\n};\n\nint main() {\n    Navbat n;\n    for (int r = 101; r <= 103; r++) n.qosh(r);\n    cout << \"Xizmat: \" << n.ol() << \"\\n\";\n    n.qosh(104);\n    while (n.bosh) cout << \"Xizmat: \" << n.ol() << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "Ikki körsatkiç saqlanadi: `bosh` va `oxir`. Şu tufayli oxiriga qöşişda butun röyxatni aylaniş kerak emas.",
+                            "Birinçi kelgan birinçi xizmat oladi: FIFO.",
+                            "Oxirgi mijoz ketganda `oxir` ham `NULL` qilinadi, aks holda u öçirilgan joyga körsatib qoladi."
+                        ],
+                        "terminalOutput": "Xizmat: 101\nXizmat: 102\nXizmat: 103\nXizmat: 104",
+                        "terminalOutputCpp": "Xizmat: 101\nXizmat: 102\nXizmat: 103\nXizmat: 104"
+                    },
+                    {
+                        "name": "4-Misol: Tayyor yeçim: std::list",
+                        "desc": "C da boşiga qöşiş funksiyasi, C++ da kutubxona sinfi.",
+                        "codeC": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Tugun { int q; struct Tugun *k; } Tugun;\n\nTugun *boshiga(Tugun *bosh, int x) {\n    Tugun *t = malloc(sizeof *t);\n    if (!t) exit(1);\n    t->q = x;\n    t->k = bosh;        // avval eski boşga ulaymiz\n    return t;           // yangi boş\n}\n\nint main(void) {\n    Tugun *r = NULL;\n    for (int i = 4; i >= 1; i--) r = boshiga(r, i * 10);\n    for (Tugun *p = r; p; p = p->k) printf(\"%d \", p->q);\n    printf(\"\\n\");\n    while (r) { Tugun *t = r->k; free(r); r = t; }\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <list>\nusing namespace std;\n\nint main() {\n    list<int> r = {20, 30, 40};      // ikki tomonlama röyxat\n\n    r.push_front(10);\n    r.push_back(20);\n    r.remove(20);                    // barça 20 larni öçiradi\n\n    auto it = r.begin();\n    ++it;                            // 2-elementga ötiş\n    r.insert(it, 15);                // undan oldin qöyiş\n\n    for (int x : r) cout << x << \" \";\n    cout << \"(\" << r.size() << \" ta)\\n\";\n\n    r.reverse();\n    cout << \"Boshi \" << r.front() << \", oxiri \" << r.back() << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "C da har bir amalni özimiz yozamiz: yangi tugun eski boşga ulanadi va özi boş böladi.",
+                            "Öçirişda keyingi manzil `t` ga olib qöyiladi, çünki `free` dan keyin `r->k` ni öqib bölmaydi.",
+                            "C++ da `std::list` - tayyor ikki tomonlama röyxat: `push_front`, `push_back`, `insert`, `remove`, `reverse`.",
+                            "Amalda köpinça `vector` tezroq, `list` esa örtasiga köp qöşilsa foydali."
+                        ],
+                        "terminalOutput": "10 20 30 40",
+                        "terminalOutputCpp": "10 15 30 40 (4 ta)\nBoshi 40, oxiri 10"
+                    }
+                ],
+                "pitfalls": [
+                    "Öçirişda avval `free(p)`, keyin `p = p->k` yozilsa, öçirilgan xotiraga murojaat böladi. Keyingi manzilni oldin saqlang.",
+                    "Yangi tugunda `keyingi` ni `NULL` qilişni unutsangiz, sikl tasodifiy manzilga boradi.",
+                    "Ulaş tartibi muhim: avval yangi tugunni zanjirga, keyin zanjirni yangi tugunga ulang. Teskari bölsa, röyxatning qolgan qismi yöqoladi."
+                ],
+                "theory": {
+                    "formula": "yangi->keyingi = bosh;   bosh = yangi;              // boşiga qöşiş\nyangi->keyingi = p->keyingi;   p->keyingi = yangi;  // p dan keyin\np->keyingi = p->keyingi->keyingi;                   // p dan keyingisini çetlaş\nfor (Tugun *p = bosh; p; p = p->keyingi) ...        // aylaniş",
+                    "points": [
+                        "Tugun = qiymat + keyingi tugun manzili. Oxirgi tugunda `NULL`.",
+                        "Boşiga qöşiş va öçiriş - bir neçta qadam, uzunlikka boğliq emas.",
+                        "Indeks böyiça murojaat sekin: boşidan sanab boriladi.",
+                        "Ikki tomonlama röyxatda `oldingi` körsatkiçi ham bor, orqaga yuriş mumkin.",
+                        "Har bir `malloc` / `new` uçun bitta `free` / `delete`."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "id": "module_25",
+        "num": 25,
+        "title": {
+            "uz": "25. Fayllar: tahlil qiliş va kursorni boşqariş"
+        },
+        "shortTitle": {
+            "uz": "25. Fayllar: qöşimça"
+        },
+        "icon": "",
+        "subtopics": [
+            {
+                "id": "sub_25_1",
+                "title": {
+                    "uz": "Fayldagi ma'lumotni tahlil qiliş: CSV va massivga yuklaş"
+                },
+                "desc": {
+                    "uz": "18-modulda faylga yoziş va undan öqişni kördik. Endi fayldagi ma'lumotdan foyda olamiz: jadval körinişidagi CSV faylni ustunlarga ajratamiz, sonlarni ösuvçi massivga yuklab, hisob-kitob qilamiz."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? Excel jadvali, bank köçirmasi, sensor körsatkiçlari - köpinça CSV yoki oddiy matnli fayl bölib keladi. Ularni öqib, xulosa çiqaradigan dastur yoziş eng köp uçraydigan amaliy vazifalardan biri."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Sotuv hisoboti: CSV tahlili",
+                        "desc": "Avval faylni özimiz yaratamiz, keyin uni öqib, har bir mahsulot summasini hisoblaymiz.",
+                        "codeC": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    FILE *f = fopen(\"sotuv.csv\", \"w\");            // namuna fayl\n    if (!f) return 1;\n    fputs(\"nom;soni;narx\\nNon;120;4000\\nSut;45;14000\\nChoy;10;30000\\n\", f);\n    fclose(f);\n\n    char q[100];\n    f = fopen(\"sotuv.csv\", \"r\");\n    if (!f || !fgets(q, sizeof q, f)) return 1;   // sarlavha qatori\n    double jami = 0;\n    while (fgets(q, sizeof q, f)) {\n        char *nom = strtok(q, \";\"), *soni = strtok(NULL, \";\");\n        char *narx = strtok(NULL, \";\");\n        if (!nom || !soni || !narx) continue;     // buzuq qator\n        double s = atoi(soni) * atof(narx);\n        printf(\"%-6s %8.0f\\n\", nom, s);\n        jami += s;\n    }\n    fclose(f);\n    printf(\"Jami   %8.0f\\n\", jami);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <fstream>\n#include <iomanip>\n#include <sstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream y(\"sotuv.csv\");                      // namuna fayl\n    y << \"nom;soni;narx\\nNon;120;4000\\nSut;45;14000\\nChoy;10;30000\\n\";\n    y.close();\n\n    ifstream f(\"sotuv.csv\");\n    string q, nom, soni, narx;\n    if (!getline(f, q)) return 1;                 // sarlavha qatori\n    long jami = 0;\n    while (getline(f, q)) {\n        stringstream s(q);\n        getline(s, nom, ';');\n        getline(s, soni, ';');\n        if (!getline(s, narx)) continue;          // buzuq qator\n        long summa = stol(soni) * stol(narx);\n        cout << left << setw(7) << nom << right << setw(8) << summa << \"\\n\";\n        jami += summa;\n    }\n    cout << \"Jami   \" << setw(8) << jami << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "Birinçi qator - sarlavha, u alohida öqib taşlanadi.",
+                            "Har bir qator avval butunliça öqiladi, keyin `;` böyiça ajratiladi.",
+                            "Ustun yetişmasa `continue` bilan ötib ketamiz: bitta buzuq qator butun dasturni töxtatmasin.",
+                            "Matnli ustunlar songa aylantiriladi: `atoi`/`atof` yoki `stol`."
+                        ],
+                        "terminalOutput": "Non      480000\nSut      630000\nChoy     300000\nJami    1410000",
+                        "terminalOutputCpp": "Non      480000\nSut      630000\nChoy     300000\nJami    1410000"
+                    },
+                    {
+                        "name": "2-Misol: Sonlarni ösuvçi massivga yuklaş",
+                        "desc": "Faylda neçta son borligini oldindan bilmaymiz.",
+                        "codeC": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    FILE *f = fopen(\"harorat.txt\", \"w\");\n    if (!f) return 1;\n    fputs(\"21.5 19.0 24.5 27.0 18.0\", f);\n    fclose(f);\n\n    f = fopen(\"harorat.txt\", \"r\");\n    if (!f) return 1;\n    int n = 0, sigim = 2;\n    double x, s = 0, *a = malloc(sigim * sizeof *a);\n    while (a && fscanf(f, \"%lf\", &x) == 1) {\n        if (n == sigim) {                       // joy tugadi\n            double *b = realloc(a, (sigim *= 2) * sizeof *a);\n            if (!b) break;\n            a = b;\n        }\n        a[n++] = x;\n        s += x;\n    }\n    fclose(f);\n    int issiq = 0;\n    for (int i = 0; i < n; i++) issiq += a[i] > s / n;\n    printf(\"%d kun, o'rtacha %.1f\\n\", n, s / n);\n    printf(\"O'rtachadan issiq: %d kun\\n\", issiq);\n    free(a);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <fstream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ofstream(\"harorat.txt\") << \"21.5 19.0 24.5 27.0 18.0\";\n\n    ifstream f(\"harorat.txt\");\n    vector<double> a;\n    double x, s = 0;\n    while (f >> x) {                 // son qolmaguniça\n        a.push_back(x);\n        s += x;\n    }\n    double ort = s / a.size();\n    int issiq = 0;\n    for (double t : a) issiq += t > ort;\n    cout << a.size() << \" kun, o'rtacha \" << ort << \"\\n\";\n    cout << \"O'rtachadan issiq: \" << issiq << \" kun\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "Nega massiv kerak? Örtaça faqat hamma son öqilgaç ma'lum böladi, keyin esa har bir kunni u bilan soliştiriş kerak.",
+                            "C da joy tugasa, siğim ikki barobar oşiriladi: 2, 4, 8.",
+                            "C++ da `vector` bu işni özi bajaradi.",
+                            "`while (f >> x)` - öqiş muvaffaqiyatli bölgunça aylanadi, fayl oxirida özi töxtaydi."
+                        ],
+                        "terminalOutput": "5 kun, o'rtacha 22.0\nO'rtachadan issiq: 2 kun",
+                        "terminalOutputCpp": "5 kun, o'rtacha 22\nO'rtachadan issiq: 2 kun"
+                    },
+                    {
+                        "name": "3-Misol: Matnli fayl statistikasi",
+                        "desc": "Faylda neçta qator, söz va belgi bor?",
+                        "codeC": "#include <stdio.h>\n#include <ctype.h>\n\nint main(void) {\n    FILE *f = fopen(\"matn.txt\", \"w\");\n    if (!f) return 1;\n    fputs(\"Bilim - kuch\\nKitob - bilim bulog'i\\n\", f);\n    fclose(f);\n\n    f = fopen(\"matn.txt\", \"r\");\n    if (!f) return 1;\n    int c, qator = 0, soz = 0, belgi = 0, ichida = 0;\n    while ((c = fgetc(f)) != EOF) {       // bittadan belgi\n        belgi++;\n        if (c == '\\n') qator++;\n        if (isspace(c)) ichida = 0;\n        else if (!ichida) { ichida = 1; soz++; }\n    }\n    fclose(f);\n    printf(\"%d qator, %d so'z, %d belgi\\n\", qator, soz, belgi);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <fstream>\n#include <sstream>\n#include <string>\nusing namespace std;\n\nint main() {\n    ofstream(\"matn.txt\") << \"Bilim - kuch\\nKitob - bilim bulog'i\\n\";\n\n    ifstream f(\"matn.txt\");\n    string q, s;\n    int qator = 0, soz = 0, belgi = 0;\n    while (getline(f, q)) {\n        qator++;\n        belgi += q.size() + 1;            // +1: qator oxiri\n        stringstream o(q);\n        while (o >> s) soz++;\n    }\n    cout << qator << \" qator, \" << soz << \" so'z, \"\n         << belgi << \" belgi\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`fgetc` natijasi `int` da saqlanadi: `EOF` (-1) oddiy belgidan farqlanişi kerak.",
+                            "`ichida` özgaruvçisi hozir söz içida ekanimizni eslab turadi: faqat söz boşlanganda sanaymiz.",
+                            "C++ da har bir qator `stringstream` ga solinib, `>>` bilan sözlarga ajratiladi.",
+                            "Çiziqça ham söz sifatida sanaldi, çünki ikki tomonida böş joy bor."
+                        ],
+                        "terminalOutput": "2 qator, 7 so'z, 35 belgi",
+                        "terminalOutputCpp": "2 qator, 7 so'z, 35 belgi"
+                    }
+                ],
+                "pitfalls": [
+                    "`while (!feof(f))` notöğri: oxirgi öqiş muvaffaqiyatsiz bölgaç ham sikl bir marta ortiqça aylanadi. Öqiş natijasini tekşiring.",
+                    "`fgets` qator oxiridagi `\\n` ni ham oladi. Ismlarni soliştirişdan oldin uni öçiring.",
+                    "`char c = fgetc(f)` yozilsa, `EOF` notöğri aniqlanişi mumkin. `int c` işlating."
+                ],
+                "theory": {
+                    "formula": "/* C */   while (fgets(q, sizeof q, f)) { ... }\n          while (fscanf(f, \"%lf\", &x) == 1) { ... }\n          while ((c = fgetc(f)) != EOF) { ... }\n// C++    while (getline(f, q)) { ... }\n          while (f >> x) { ... }",
+                    "points": [
+                        "Öqiş şarti siklning özida turadi: öqildi - işlaymiz, öqilmadi - töxtaymiz.",
+                        "CSV: qatorni öqi, ajratgiç böyiça böl, songa aylantir.",
+                        "Elementlar soni noma'lum bölsa: C da `realloc`, C++ da `vector`.",
+                        "Buzuq qatorlar uçraşiga tayyor böling: tekşiring va ötkazib yuboring."
+                    ]
+                }
+            },
+            {
+                "id": "sub_25_2",
+                "title": {
+                    "uz": "Fayl kursori: fseek, ftell, seekg va yozuvni joyida özgartiriş"
+                },
+                "desc": {
+                    "uz": "Oçilgan faylda körinmas kursor bor: navbatdagi öqiş yoki yoziş şu joydan boşlanadi. `fseek` uni istalgan baytga köçiradi, `ftell` esa hozirgi örnini aytadi. Şu tufayli minglab yozuvdan faqat bittasini öqib, öşa joyida özgartirsa böladi."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? Ma'lumotlar bazasi bitta mijoz balansini özgartirganda butun faylni qayta yozmaydi: kerakli yozuvga sakraydi va faqat şuni yangilaydi. Videoni örtasidan köriş ham xuddi şu amal."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Fayl hajmini aniqlaş",
+                        "desc": "Kursorni oxiriga olib borib, örnini söraymiz.",
+                        "codeC": "#include <stdio.h>\n\nlong hajm(const char *nom) {\n    FILE *f = fopen(nom, \"rb\");\n    if (!f) return -1;\n    fseek(f, 0, SEEK_END);       // oxiriga ötamiz\n    long n = ftell(f);           // neçançi bayt?\n    fclose(f);\n    return n;\n}\n\nint main(void) {\n    FILE *f = fopen(\"sonlar.bin\", \"wb\");\n    if (!f) return 1;\n    for (int i = 1; i <= 250; i++) fwrite(&i, sizeof i, 1, f);\n    fclose(f);\n\n    long n = hajm(\"sonlar.bin\");\n    printf(\"%ld bayt, %ld ta son\\n\", n, n / (long)sizeof(int));\n    printf(\"yoq.bin: %ld\\n\", hajm(\"yoq.bin\"));\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <fstream>\n#include <string>\nusing namespace std;\n\nlong hajm(const string &nom) {\n    ifstream f(nom, ios::binary | ios::ate);  // oxirida oçiş\n    if (!f) return -1;\n    return f.tellg();                         // neçançi bayt?\n}\n\nint main() {\n    ofstream f(\"sonlar.bin\", ios::binary);\n    for (int i = 1; i <= 250; i++)\n        f.write(reinterpret_cast<char *>(&i), sizeof i);\n    f.close();\n\n    long n = hajm(\"sonlar.bin\");\n    cout << n << \" bayt, \" << n / sizeof(int) << \" ta son\\n\";\n    cout << \"yoq.bin: \" << hajm(\"yoq.bin\") << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`fseek(f, 0, SEEK_END)` - oxiridan 0 bayt narida, ya'ni aynan oxirida.",
+                            "`ftell` boşidan neçançi baytda turganimizni aytadi. Oxirda bu son fayl hajmiga teng.",
+                            "C++ da `ios::ate` faylni darhol oxirida oçadi, `tellg()` esa örnini beradi.",
+                            "250 ta `int`, har biri 4 bayt: jami 1000 bayt."
+                        ],
+                        "terminalOutput": "1000 bayt, 250 ta son\nyoq.bin: -1",
+                        "terminalOutputCpp": "1000 bayt, 250 ta son\nyoq.bin: -1"
+                    },
+                    {
+                        "name": "2-Misol: Yozuvni joyida özgartiriş",
+                        "desc": "Beşta yozuvdan 3-indeksdagisining bali 100 ga almaşadi.",
+                        "codeC": "#include <stdio.h>\n\ntypedef struct { int id; int ball; } Yozuv;\n\nint main() {\n    FILE *f = fopen(\"natija.bin\", \"wb+\");          // yoziş + öqiş\n    for (int i = 0; i < 5; i++) {\n        Yozuv y = { 100 + i, 60 + i * 7 };\n        fwrite(&y, sizeof y, 1, f);\n    }\n\n    Yozuv y;\n    fseek(f, 3 * sizeof(Yozuv), SEEK_SET);         // 4-yozuvga (indeks 3) ötamiz\n    fread(&y, sizeof y, 1, f);\n    printf(\"3-indeks: id=%d, ball=%d\\n\", y.id, y.ball);\n\n    y.ball = 100;                                  // özgartirib, öşa joyga qayta yozamiz\n    fseek(f, 3 * sizeof(Yozuv), SEEK_SET);\n    fwrite(&y, sizeof y, 1, f);\n\n    rewind(f);                                     // boşiga qaytamiz\n    while (fread(&y, sizeof y, 1, f) == 1)\n        printf(\"id=%d ball=%d\\n\", y.id, y.ball);\n    fclose(f);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nstruct Yozuv { int id; int ball; };\n\nint main() {\n    fstream f(\"natija.bin\", ios::binary | ios::in | ios::out | ios::trunc);\n    for (int i = 0; i < 5; i++) {\n        Yozuv y{100 + i, 60 + i * 7};\n        f.write(reinterpret_cast<char*>(&y), sizeof y);\n    }\n\n    Yozuv y;\n    f.seekg(3 * sizeof(Yozuv));                    // öqiş joyini siljitamiz\n    f.read(reinterpret_cast<char*>(&y), sizeof y);\n    cout << \"3-indeks: id=\" << y.id << \", ball=\" << y.ball << endl;\n\n    y.ball = 100;\n    f.seekp(3 * sizeof(Yozuv));                    // yoziş joyini siljitamiz\n    f.write(reinterpret_cast<char*>(&y), sizeof y);\n\n    f.seekg(0);\n    while (f.read(reinterpret_cast<char*>(&y), sizeof y))\n        cout << \"id=\" << y.id << \" ball=\" << y.ball << endl;\n    return 0;\n}",
+                        "explanation": [
+                            "i-yozuvning örni: `i * sizeof(Yozuv)`. Hamma yozuv bir xil hajmda bölgani uçun hisob aniq.",
+                            "Öqişdan keyin kursor oldinga suriladi, şuning uçun yozişdan oldin qayta öşa joyga qaytamiz.",
+                            "`\"wb+\"` rejimi ham yoziş, ham öqişga ruxsat beradi, lekin eski faylni tozalaydi. Bor faylni özgartiriş uçun `\"rb+\"`.",
+                            "C++ da öqiş uçun `seekg`, yoziş uçun `seekp`."
+                        ],
+                        "terminalOutput": "3-indeks: id=103, ball=81\nid=100 ball=60\nid=101 ball=67\nid=102 ball=74\nid=103 ball=100\nid=104 ball=88",
+                        "terminalOutputCpp": "3-indeks: id=103, ball=81\nid=100 ball=60\nid=101 ball=67\nid=102 ball=74\nid=103 ball=100\nid=104 ball=88"
+                    },
+                    {
+                        "name": "3-Misol: Dastur neça marta işga tuşdi?",
+                        "desc": "Sanoqni faylda saqlaymiz.",
+                        "codeC": "#include <stdio.h>\n\nint hisobla(void) {\n    int n = 0;\n    FILE *f = fopen(\"soni.txt\", \"r+\");   // bor faylni oçiş\n    if (f) {\n        if (fscanf(f, \"%d\", &n) != 1) n = 0;\n        rewind(f);                       // boşiga qaytiş\n    } else {\n        f = fopen(\"soni.txt\", \"w\");      // birinçi marta\n        if (!f) return -1;\n    }\n    fprintf(f, \"%d\", ++n);               // ustidan yoziş\n    fclose(f);\n    return n;\n}\n\nint main(void) {\n    for (int i = 0; i < 3; i++)          // 3 marta işga tuşgandek\n        printf(\"Dastur %d-marta ishladi\\n\", hisobla());\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <fstream>\nusing namespace std;\n\nint hisobla() {\n    int n = 0;\n    ifstream k(\"soni.txt\");\n    if (k) k >> n;                       // bor bölsa öqiymiz\n    k.close();\n\n    ofstream y(\"soni.txt\");              // yangidan yozamiz\n    y << ++n;\n    return n;\n}\n\nint main() {\n    for (int i = 0; i < 3; i++)          // 3 marta işga tuşgandek\n        cout << \"Dastur \" << hisobla() << \"-marta ishladi\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "Özgaruvçilar dastur tugagaç yöqoladi, fayl esa qoladi.",
+                            "`\"r+\"` - bor faylni öqiş va yoziş uçun oçadi, mazmuni saqlanadi. Fayl bölmasa `NULL` qaytadi.",
+                            "`rewind(f)` - kursorni boşiga qaytaradi, yangi son eskisining ustidan yoziladi.",
+                            "Onlayn kompilyatorda har işga tuşiriş yangi papkada böladi, kompyuteringizda esa sanoq davom etadi."
+                        ],
+                        "terminalOutput": "Dastur 1-marta ishladi\nDastur 2-marta ishladi\nDastur 3-marta ishladi",
+                        "terminalOutputCpp": "Dastur 1-marta ishladi\nDastur 2-marta ishladi\nDastur 3-marta ishladi"
+                    }
+                ],
+                "pitfalls": [
+                    "`\"w\"` rejimi bor faylni oçişi bilan tozalaydi. Özgartiriş uçun `\"r+\"` yoki `\"rb+\"` işlating.",
+                    "Öqişdan yozişga (yoki aksinça) ötişda orada `fseek` yoki `rewind` bölişi şart.",
+                    "Matnli faylda yozuvlar uzunligi har xil, `i * hajm` formulasi işlamaydi. Joyida özgartiriş ikkilik fayllar uçun qulay."
+                ],
+                "theory": {
+                    "formula": "fseek(f, siljish, SEEK_SET | SEEK_CUR | SEEK_END);\nlong n = ftell(f);      rewind(f);\n\n// C++\nf.seekg(joy);  f.tellg();   // öqiş kursori\nf.seekp(joy);  f.tellp();   // yoziş kursori",
+                    "points": [
+                        "`SEEK_SET` - boşidan, `SEEK_CUR` - hozirgi joydan, `SEEK_END` - oxiridan.",
+                        "i-yozuv: `fseek(f, i * sizeof(T), SEEK_SET)`.",
+                        "Rejimlar: `r+` öqiş va yoziş, `w+` tozalab oçiş, `a+` oxiriga qöşiş va öqiş.",
+                        "`remove(\"fayl\")` öçiradi, `rename(\"eski\", \"yangi\")` nomini özgartiradi."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "id": "module_26",
+        "num": 26,
+        "title": {
+            "uz": "26. Xatolarni qayta işlaş: xato kodlari va istisnolar"
+        },
+        "shortTitle": {
+            "uz": "26. Xatolar va istisnolar"
+        },
+        "icon": "",
+        "subtopics": [
+            {
+                "id": "sub_26_1",
+                "title": {
+                    "uz": "Xato kodi (C) va try / throw / catch (C++)"
+                },
+                "desc": {
+                    "uz": "Dastur ideal şaroitda işlamaydi: fayl topilmaydi, foydalanuvçi nolga bölmoqçi böladi, harf kiritadi. C da funksiya xato kodini qaytaradi va uni çaqirgan tomon tekşiradi. C++ da esa funksiya istisno otadi (`throw`), uni `catch` bloki uşlab oladi."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? Bankomat notöğri summa kiritilganda öçib qolmaydi, tuşunarli xabar beradi. Xatoni oldindan öylagan dastur qulamaydi va ma'lumotni yöqotmaydi."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Nolga böliş",
+                        "desc": "Xavfli amalni tekşirib, dasturni davom ettiramiz.",
+                        "codeC": "#include <stdio.h>\n\ntypedef enum { OK, NOLGA_BOLISH, CHEGARADAN_CHIQDI } Holat;\n\nHolat bol(int a, int b, int *natija) {\n    if (b == 0) return NOLGA_BOLISH;\n    *natija = a / b;\n    return OK;\n}\n\nconst char *matn(Holat h) {\n    const char *m[] = {\"OK\", \"nolga bo'lish\", \"chegaradan chiqdi\"};\n    return m[h];\n}\n\nint main(void) {\n    int b[] = {2, 0, 5}, r;\n    for (int i = 0; i < 3; i++) {\n        Holat h = bol(10, b[i], &r);\n        if (h == OK) printf(\"10 / %d = %d\\n\", b[i], r);\n        else printf(\"10 / %d: xato - %s\\n\", b[i], matn(h));\n    }\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <stdexcept>\nusing namespace std;\n\nint bol(int a, int b) {\n    if (b == 0) throw runtime_error(\"nolga bo'lish mumkin emas\");\n    return a / b;\n}\n\nint main() {\n    for (int x : {2, 0, 5}) {\n        try {\n            cout << \"10 / \" << x << \" = \";\n            cout << bol(10, x) << \"\\n\";\n        } catch (const runtime_error &e) {\n            cout << \"xato: \" << e.what() << \"\\n\";\n        }\n    }\n    cout << \"Dastur davom etadi\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "C da javob `*natija` orqali, holat esa `return` orqali qaytadi.",
+                            "`enum` tufayli kod öqişga oson: `NOLGA_BOLISH` sonidan köra tuşunarliroq.",
+                            "C++ da `throw` bajarilgan zahoti funksiya töxtaydi, `try` içidagi qolgan qatorlar ham ötkazib yuboriladi.",
+                            "`catch (const runtime_error &e)` istisnoni uşlaydi, `e.what()` xabar matnini beradi."
+                        ],
+                        "terminalOutput": "10 / 2 = 5\n10 / 0: xato - nolga bo'lish\n10 / 5 = 2",
+                        "terminalOutputCpp": "10 / 2 = 5\n10 / 0 = xato: nolga bo'lish mumkin emas\n10 / 5 = 2\nDastur davom etadi"
+                    },
+                    {
+                        "name": "2-Misol: Xatoga çidamli kalkulyator",
+                        "desc": "Har bir qatordagi ifoda hisoblanadi, xatolar uçun tuşunarli xabar çiqadi.",
+                        "codeC": "#include <stdio.h>\n\ntypedef enum { OK, NOL, AMAL } Holat;\n\nHolat hisobla(double a, char am, double b, double *r) {\n    switch (am) {\n        case '+': *r = a + b; return OK;\n        case '-': *r = a - b; return OK;\n        case '*': *r = a * b; return OK;\n        case '/': if (b == 0) return NOL;\n                  *r = a / b; return OK;\n        default:  return AMAL;\n    }\n}\n\nint main(void) {\n    const char *xato[] = {\"\", \"nolga bo'lish\", \"noma'lum amal\"};\n    char q[50], am;\n    double a, b, r;\n\n    while (fgets(q, sizeof q, stdin)) {\n        if (sscanf(q, \"%lf %c %lf\", &a, &am, &b) != 3) {\n            printf(\"Xato: ifoda noto'g'ri\\n\");\n            continue;\n        }\n        Holat h = hisobla(a, am, b, &r);\n        if (h == OK) printf(\"= %g\\n\", r);\n        else printf(\"Xato: %s\\n\", xato[h]);\n    }\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <sstream>\n#include <stdexcept>\n#include <string>\nusing namespace std;\n\ndouble hisobla(const string &q) {\n    stringstream s(q);\n    double a, b;\n    char am;\n    if (!(s >> a >> am >> b)) throw invalid_argument(\"ifoda noto'g'ri\");\n    switch (am) {\n        case '+': return a + b;\n        case '-': return a - b;\n        case '*': return a * b;\n        case '/': if (b == 0) throw runtime_error(\"nolga bo'lish\");\n                  return a / b;\n    }\n    throw invalid_argument(\"noma'lum amal\");\n}\n\nint main() {\n    string q;\n    while (getline(cin, q)) {\n        try {\n            cout << \"= \" << hisobla(q) << \"\\n\";\n        } catch (const exception &e) {\n            cout << \"Xato: \" << e.what() << \"\\n\";\n        }\n    }\n    return 0;\n}",
+                        "explanation": [
+                            "C varianti: `hisobla` uç xil holat qaytaradi, xabar matnlari `xato[]` massivida.",
+                            "C++ varianti: uç xil xato uç xil `throw` bilan bildiriladi, lekin bitta `catch (const exception &e)` hammasini uşlaydi.",
+                            "Xato bölgan qatordan keyin ham dastur keyingi ifodani hisoblayveradi."
+                        ],
+                        "terminalOutput": "= 42\nXato: nolga bo'lish\nXato: ifoda noto'g'ri\n= 36",
+                        "terminalOutputCpp": "= 42\n= Xato: nolga bo'lish\n= Xato: ifoda noto'g'ri\n= 36",
+                        "stdin": "12 + 30\n7 / 0\nsalom\n9 * 4\n"
+                    },
+                    {
+                        "name": "3-Misol: Resurslarni tozalaş",
+                        "desc": "Xato yuz bersa ham xotira qaytarilişi kerak.",
+                        "codeC": "#include <stdio.h>\n#include <stdlib.h>\n\nint ishla(int xato_bolsin) {\n    int natija = -1;\n    int *a = NULL, *b = NULL;\n\n    a = malloc(10 * sizeof *a);\n    if (!a) goto tamom;\n    b = malloc(20 * sizeof *b);\n    if (!b) goto tamom;\n    if (xato_bolsin) { printf(\"Xato yuz berdi\\n\"); goto tamom; }\n\n    printf(\"Ish bajarildi\\n\");\n    natija = 0;\ntamom:                          // har qanday yöl şu yerga keladi\n    free(b);\n    free(a);\n    printf(\"Xotira tozalandi\\n\");\n    return natija;\n}\n\nint main(void) {\n    printf(\"kod: %d\\n\", ishla(0));\n    printf(\"kod: %d\\n\", ishla(1));\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <stdexcept>\n#include <vector>\nusing namespace std;\n\nstruct Kuzatuvchi {             // qaçon tozalanişini körsatadi\n    ~Kuzatuvchi() { cout << \"Xotira tozalandi\\n\"; }\n};\n\nvoid ishla(bool xato_bolsin) {\n    Kuzatuvchi k;\n    vector<int> a(10), b(20);   // özi tozalanadi\n    if (xato_bolsin) throw runtime_error(\"Xato yuz berdi\");\n    cout << \"Ish bajarildi\\n\";\n}\n\nint main() {\n    for (bool x : {false, true}) {\n        try {\n            ishla(x);\n        } catch (const exception &e) {\n            cout << e.what() << \"\\n\";\n        }\n    }\n    return 0;\n}",
+                        "explanation": [
+                            "C da bir neçta resurs olinsa, hamma çiqiş yölini bitta `tamom:` belgisiga olib keliş - keng tarqalgan usul.",
+                            "`free(NULL)` xavfsiz, şuning uçun qaysi biri olinganini alohida tekşiriş şart emas.",
+                            "C++ da istisno otilganda mahalliy obyektlarning destruktorlari özi çaqiriladi. Bu ğoya RAII deyiladi.",
+                            "E'tibor bering: \"Xotira tozalandi\" xabari `catch` dan oldin çiqadi."
+                        ],
+                        "terminalOutput": "Ish bajarildi\nXotira tozalandi\nkod: 0\nXato yuz berdi\nXotira tozalandi\nkod: -1",
+                        "terminalOutputCpp": "Ish bajarildi\nXotira tozalandi\nXotira tozalandi\nXato yuz berdi"
+                    }
+                ],
+                "pitfalls": [
+                    "Xato kodini qaytarib, uni tekşirmaslik - heç narsa qilmaslik bilan barobar.",
+                    "`throw` uşlanmasa, dastur darhol töxtaydi (`terminate`).",
+                    "`catch (exception e)` emas, `catch (const exception &e)` yozing: nusxada asl xabar yöqolişi mumkin."
+                ],
+                "theory": {
+                    "formula": "/* C */   Holat h = bol(a, b, &r);\n          if (h != OK) { ... }\n\n// C++    try {\n              if (b == 0) throw runtime_error(\"xabar\");\n          } catch (const runtime_error &e) {\n              cout << e.what();\n          }",
+                    "points": [
+                        "C: natija parametr orqali, xato kodi `return` orqali. 0 köpinça \"hammasi joyida\".",
+                        "C++: `throw` xatoni bildiradi, `try` xavfli kodni öraydi, `catch` uşlaydi.",
+                        "Istisno çaqiruvlar zanjiri böylab yuqoriga kötariladi, toki mos `catch` topilmaguniça.",
+                        "Istisno - kutilmagan holat uçun. Oddiy tekşiruvga (`if`) almaştirmang."
+                    ]
+                }
+            },
+            {
+                "id": "sub_26_2",
+                "title": {
+                    "uz": "Tayyor va öz istisno turlari, setjmp, assert"
+                },
+                "desc": {
+                    "uz": "C++ kutubxonasi kutilmagan holatlarda tayyor istisnolar otadi: `at()` çegaradan çiqsa `out_of_range`, `stoi(\"abc\")` bölsa `invalid_argument`. Öz turimizni ham yaratib, qöşimça ma'lumot beriş mumkin. C da uzoqdan qaytiş uçun `setjmp` / `longjmp`, dasturçi xatosini tutiş uçun `assert` bor."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? Xato turi aniq bölsa, unga mos çora köriladi: balans yetmasa foydalanuvçiga summa aytiladi, tarmoq uzilsa qayta urinib köriladi. Hammasiga bitta \"Xato!\" yoziş yetarli emas."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Uzoqdan qaytiş: setjmp va istisno",
+                        "desc": "Xato içki funksiyada yuz beradi, `main` da uşlanadi.",
+                        "codeC": "#include <stdio.h>\n#include <setjmp.h>\n\njmp_buf joy;                          // qaytiş nuqtasi\n\nint bol(int a, int b) {\n    if (b == 0) longjmp(joy, 1);      // «throw»\n    return a / b;\n}\nint hisobla(int x) { return bol(100, x) + 1; }\n\nint main(void) {\n    int kod = setjmp(joy);            // «try» boşlandi\n    if (kod == 0) {\n        printf(\"%d\\n\", hisobla(4));\n        printf(\"%d\\n\", hisobla(0));   // şu yerda sakraydi\n        printf(\"Bu qator chiqmaydi\\n\");\n    } else {                          // «catch»\n        printf(\"Xato ushlandi, kod %d\\n\", kod);\n    }\n    printf(\"Dastur davom etadi\\n\");\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <stdexcept>\nusing namespace std;\n\nint bol(int a, int b) {\n    if (b == 0) throw runtime_error(\"nolga bo'lish\");\n    return a / b;\n}\nint hisobla(int x) { return bol(100, x) + 1; }   // tekşirmaydi\n\nint main() {\n    try {\n        cout << hisobla(4) << \"\\n\";\n        cout << hisobla(0) << \"\\n\";              // şu yerda töxtaydi\n        cout << \"Bu qator chiqmaydi\\n\";\n    } catch (const runtime_error &e) {\n        cout << \"Xato ushlandi: \" << e.what() << \"\\n\";\n    }\n    cout << \"Dastur davom etadi\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`hisobla` funksiyasi xato haqida heç narsa bilmaydi: istisno uning ustidan ötib ketadi.",
+                            "C da `setjmp` joyni eslab qoladi va 0 qaytaradi, `longjmp` esa öşa joyga 1 bilan qaytaradi.",
+                            "`longjmp` destruktor çaqirmaydi va xotirani tozalamaydi, şuning uçun uni kam işlatişadi."
+                        ],
+                        "terminalOutput": "26\nXato ushlandi, kod 1\nDastur davom etadi",
+                        "terminalOutputCpp": "26\nXato ushlandi: nolga bo'lish\nDastur davom etadi"
+                    },
+                    {
+                        "name": "2-Misol: Tayyor xatolarni uşlaş",
+                        "desc": "Çegaradan çiqiş va satrni songa aylantiriş.",
+                        "codeC": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n\nint main(void) {\n    const char *s[] = {\"42\", \"abc\", \"99999999999999999999\"};\n    for (int i = 0; i < 3; i++) {\n        char *oxir;\n        errno = 0;                          // avval tozalaymiz\n        long x = strtol(s[i], &oxir, 10);\n        if (oxir == s[i])         printf(\"%s - son emas\\n\", s[i]);\n        else if (errno == ERANGE) printf(\"%s - juda katta\\n\", s[i]);\n        else                      printf(\"%ld\\n\", x + 1);\n    }\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> v = {10, 20, 30};\n    try {\n        cout << v.at(1) << \"\\n\";\n        cout << v.at(7) << \"\\n\";          // çegaradan çiqdi\n    } catch (const out_of_range &) {\n        cout << \"Bunday indeks yo'q\\n\";\n    }\n\n    for (string s : {\"42\", \"abc\", \"99999999999\"}) {\n        try {\n            cout << stoi(s) + 1 << \"\\n\";\n        } catch (const invalid_argument &) {\n            cout << s << \" - son emas\\n\";\n        } catch (const out_of_range &) {\n            cout << s << \" - juda katta\\n\";\n        }\n    }\n    return 0;\n}",
+                        "explanation": [
+                            "C da `atoi(\"abc\")` jimgina 0 qaytaradi. `strtol` esa qayerda töxtaganini (`oxir`) va toşib ketişni (`errno`) bildiradi.",
+                            "`errno` ni çaqiruvdan oldin 0 qiliş kerak, çünki eski xato qolib ketişi mumkin.",
+                            "C++ da `v[7]` tekşirmaydi, `v.at(7)` esa `out_of_range` otadi.",
+                            "Bitta `try` ga bir neçta `catch` yozsa böladi, birinçi mos kelgani işlaydi."
+                        ],
+                        "terminalOutput": "43\nabc - son emas\n99999999999999999999 - juda katta",
+                        "terminalOutputCpp": "20\nBunday indeks yo'q\n43\nabc - son emas\n99999999999 - juda katta"
+                    },
+                    {
+                        "name": "3-Misol: Öz xato turimiz",
+                        "desc": "Kartadan pul yeçiş: qança yetişmasligini ham aytamiz.",
+                        "codeC": "#include <stdio.h>\n\ntypedef enum { OK, NOTOGRI_SUMMA, MABLAG_YOQ } Kod;\ntypedef struct { Kod kod; int yetishmaydi; } Xato;\n\nXato yechish(int *balans, int summa) {\n    if (summa <= 0) return (Xato){NOTOGRI_SUMMA, 0};\n    if (summa > *balans) return (Xato){MABLAG_YOQ, summa - *balans};\n    *balans -= summa;\n    return (Xato){OK, 0};\n}\n\nint main(void) {\n    int balans = 100000, s[] = {30000, -5, 90000};\n    for (int i = 0; i < 3; i++) {\n        Xato x = yechish(&balans, s[i]);\n        if (x.kod == OK) printf(\"Qoldiq: %d\\n\", balans);\n        else if (x.kod == MABLAG_YOQ)\n            printf(\"Mablag' yetarli emas, yana %d kerak\\n\", x.yetishmaydi);\n        else printf(\"Xato: summa musbat bo'lsin\\n\");\n    }\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <stdexcept>\n#include <string>\nusing namespace std;\n\nclass BalansXatosi : public runtime_error {\npublic:\n    int yetishmaydi;\n    BalansXatosi(int y)\n        : runtime_error(\"mablag' yetarli emas\"), yetishmaydi(y) {}\n};\n\nint yechish(int balans, int summa) {\n    if (summa <= 0) throw invalid_argument(\"summa musbat bo'lsin\");\n    if (summa > balans) throw BalansXatosi(summa - balans);\n    return balans - summa;\n}\n\nint main() {\n    int balans = 100000;\n    for (int s : {30000, -5, 90000}) {\n        try {\n            balans = yechish(balans, s);\n            cout << \"Qoldiq: \" << balans << \"\\n\";\n        } catch (const BalansXatosi &e) {\n            cout << e.what() << \", yana \" << e.yetishmaydi << \" kerak\\n\";\n        } catch (const exception &e) {\n            cout << \"Xato: \" << e.what() << \"\\n\";\n        }\n    }\n    return 0;\n}",
+                        "explanation": [
+                            "C da xato haqida köproq ma'lumot kerak bölsa, kod örniga struktura qaytariladi.",
+                            "C++ da `BalansXatosi` sinfi `runtime_error` dan meros oladi: `what()` tayyor, `yetishmaydi` esa bizniki.",
+                            "Aniq tur (`BalansXatosi`) umumiy turdan (`exception`) oldin yoziladi, aks holda unga navbat yetmaydi."
+                        ],
+                        "terminalOutput": "Qoldiq: 70000\nXato: summa musbat bo'lsin\nMablag' yetarli emas, yana 20000 kerak",
+                        "terminalOutputCpp": "Qoldiq: 70000\nXato: summa musbat bo'lsin\nmablag' yetarli emas, yana 20000 kerak"
+                    }
+                ],
+                "pitfalls": [
+                    "`catch (const exception &)` birinçi yozilsa, undan keyingi aniqroq `catch` lar heç qaçon işlamaydi.",
+                    "`assert` foydalanuvçi kiritgan ma'lumotni tekşiriş uçun emas: `-DNDEBUG` bilan yiğilganda u butunlay öçadi.",
+                    "Destruktordan istisno otmang: dastur darhol töxtaydi."
+                ],
+                "theory": {
+                    "formula": "class Xatom : public runtime_error {\npublic:\n    int kod;\n    Xatom(int k) : runtime_error(\"matn\"), kod(k) {}\n};\ntry { ... }\ncatch (const Xatom &e)     { ... }   // avval aniq tur\ncatch (const exception &e) { ... }   // keyin umumiy\ncatch (...)                { ... }   // qolgan hammasi",
+                    "points": [
+                        "`exception` - asos. Undan `logic_error` (`invalid_argument`, `out_of_range`) va `runtime_error` kelib çiqadi.",
+                        "`throw;` (qiymatsiz) uşlangan istisnoni yuqoriga qayta uzatadi.",
+                        "`noexcept` - funksiya istisno otmasligi haqidagi va'da.",
+                        "C: `errno` va `strerror`, `assert`, `setjmp` / `longjmp`."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "id": "module_27",
+        "num": 27,
+        "title": {
+            "uz": "27. Dasturiy grafika: piksel, koordinata va diagramma"
+        },
+        "shortTitle": {
+            "uz": "27. Grafika"
+        },
+        "icon": "",
+        "subtopics": [
+            {
+                "id": "sub_27_1",
+                "title": {
+                    "uz": "Diagramma, funksiya grafigi va rasm yaratiş"
+                },
+                "desc": {
+                    "uz": "Ekrandagi har qanday rasm - ranglar jadvali, ya'ni ikki ölçovli massiv. Şu sahifada konsolda diagramma va sinus grafigini çizamiz, SVG formatida haqiqiy rasm yaratamiz va sakrayotgan töp harakatini hisoblaymiz. Ma'ruzada esa Windows oynasida çizişni ham köramiz."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? Sonlar qatoridan köra grafik ança tez öqiladi. Öyinlar, xaritalar, ob-havo va birja grafiklarining ortida şu sahifadagi ikki ğoya turadi: koordinatani hisoblaş va masştab."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Matnli ustunli diagramma",
+                        "desc": "Eng katta qiymat 20 ta belgiga teng, qolganlari unga nisbatan.",
+                        "codeC": "#include <stdio.h>\n\nint main(void) {\n    const char *kun[] = {\"Du\", \"Se\", \"Ch\", \"Pa\", \"Ju\"};\n    int talaba[] = {42, 55, 30, 48, 12};\n    int eng = 0;\n\n    for (int i = 0; i < 5; i++)\n        if (talaba[i] > eng) eng = talaba[i];\n\n    for (int i = 0; i < 5; i++) {\n        int uzun = talaba[i] * 20 / eng;    // masştab: 20 belgi\n        printf(\"%s |\", kun[i]);\n        for (int j = 0; j < uzun; j++) putchar('#');\n        printf(\" %d\\n\", talaba[i]);\n    }\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <algorithm>\n#include <string>\nusing namespace std;\n\nint main() {\n    string kun[] = {\"Du\", \"Se\", \"Ch\", \"Pa\", \"Ju\"};\n    int talaba[] = {42, 55, 30, 48, 12};\n    int eng = *max_element(talaba, talaba + 5);\n\n    for (int i = 0; i < 5; i++) {\n        int uzun = talaba[i] * 20 / eng;    // masştab: 20 belgi\n        cout << kun[i] << \" |\" << string(uzun, '#')\n             << \" \" << talaba[i] << \"\\n\";\n    }\n    return 0;\n}",
+                        "explanation": [
+                            "Masştab formulasi: `uzunlik = qiymat * 20 / eng_katta`. Eng katta ustun töliq 20 belgi böladi.",
+                            "Avval köpaytiriş, keyin böliş: butun sonlarda `qiymat / eng * 20` nol berib qöyardi.",
+                            "C++ da `string(uzun, '#')` bir xil belgidan iborat satr yasaydi."
+                        ],
+                        "terminalOutput": "Du |############### 42\nSe |#################### 55\nCh |########## 30\nPa |################# 48\nJu |#### 12",
+                        "terminalOutputCpp": "Du |############### 42\nSe |#################### 55\nCh |########## 30\nPa |################# 48\nJu |#### 12"
+                    },
+                    {
+                        "name": "2-Misol: Sinus grafigi",
+                        "desc": "9 qator va 41 ustunli \"ekran\" massivida nuqtalar qöyiladi.",
+                        "codeC": "#include <stdio.h>\n#include <string.h>\n#include <math.h>\n\nint main(void) {\n    char ekran[9][42];\n    for (int y = 0; y < 9; y++) {\n        memset(ekran[y], y == 4 ? '-' : ' ', 41);\n        ekran[y][41] = '\\0';\n    }\n    for (int x = 0; x < 41; x++) {\n        double burchak = x * 2 * 3.14159 / 40;\n        int y = (int)round(4 - 4 * sin(burchak));\n        ekran[y][x] = '*';\n    }\n    for (int y = 0; y < 9; y++) puts(ekran[y]);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <cmath>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<string> ekran(9, string(41, ' '));\n    ekran[4] = string(41, '-');\n\n    for (int x = 0; x < 41; x++) {\n        double burchak = x * 2 * 3.14159 / 40;\n        int y = lround(4 - 4 * sin(burchak));\n        ekran[y][x] = '*';\n    }\n    for (const string &q : ekran) cout << q << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "Avval butun ekran böş joy bilan töldiriladi, örtadagi qatorga öq çizilgan.",
+                            "Ekranda y pastga qarab ösadi, şuning uçun `4 - 4 * sin(...)`: katta qiymat tepada çiqadi.",
+                            "Har bir x ustun uçun bitta nuqta hisoblanadi: x burçakka, sinus esa qatorga aylantiriladi.",
+                            "Haqiqiy oynada ham aynan şu hisob, faqat belgi örniga piksel qöyiladi."
+                        ],
+                        "terminalOutput": "       *******                           \n     **       **                         \n   **           **                       \n **               **                     \n*-------------------*-------------------*\n                     **               ** \n                       **           **   \n                         **       **     \n                           *******",
+                        "terminalOutputCpp": "       *******                           \n     **       **                         \n   **           **                       \n **               **                     \n*-------------------*-------------------*\n                     **               ** \n                       **           **   \n                         **       **     \n                           *******"
+                    },
+                    {
+                        "name": "3-Misol: SVG rasm yaratiş",
+                        "desc": "SVG - oddiy matn. Natijani `diagramma.svg` nomli faylga saqlab, brauzerda oçing.",
+                        "codeC": "#include <stdio.h>\n\nint main(void) {\n    const char *nom[] = {\"C\", \"C++\", \"Python\"};\n    int soni[] = {45, 62, 88};\n\n    printf(\"<svg xmlns='http://www.w3.org/2000/svg' \"\n           \"width='200' height='130'>\\n\");\n    for (int i = 0; i < 3; i++) {\n        int h = soni[i] * 100 / 88, x = 15 + i * 62;\n        printf(\"<rect x='%d' y='%d' width='45' height='%d' \"\n               \"fill='#0072BC'/>\\n\", x, 110 - h, h);\n        printf(\"<text x='%d' y='126' font-size='13'>%s</text>\\n\",\n               x, nom[i]);\n    }\n    printf(\"</svg>\\n\");\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string nom[] = {\"C\", \"C++\", \"Python\"};\n    int soni[] = {45, 62, 88};\n\n    cout << \"<svg xmlns='http://www.w3.org/2000/svg' \"\n            \"width='200' height='130'>\\n\";\n    for (int i = 0; i < 3; i++) {\n        int h = soni[i] * 100 / 88, x = 15 + i * 62;\n        cout << \"<rect x='\" << x << \"' y='\" << 110 - h\n             << \"' width='45' height='\" << h << \"' fill='#0072BC'/>\\n\";\n        cout << \"<text x='\" << x << \"' y='126' font-size='13'>\"\n             << nom[i] << \"</text>\\n\";\n    }\n    cout << \"</svg>\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`<rect>` - törtburçak: çap yuqori burçagi (x, y), eni va böyi.",
+                            "Ustun pastdan kötarilişi uçun `y = 110 - h`: ekranda y pastga ösadi.",
+                            "Faylga yoziş uçun `printf` örniga `fprintf(f, ...)`, `cout` örniga `ofstream` işlatiladi.",
+                            "SVG kattalaştirilganda xiralaşmaydi, çünki u piksellarni emas, şakllarni saqlaydi."
+                        ],
+                        "terminalOutput": "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130'>\n<rect x='15' y='59' width='45' height='51' fill='#0072BC'/>\n<text x='15' y='126' font-size='13'>C</text>\n<rect x='77' y='40' width='45' height='70' fill='#0072BC'/>\n<text x='77' y='126' font-size='13'>C++</text>\n<rect x='139' y='10' width='45' height='100' fill='#0072BC'/>\n<text x='139' y='126' font-size='13'>Python</text>\n</svg>",
+                        "terminalOutputCpp": "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130'>\n<rect x='15' y='59' width='45' height='51' fill='#0072BC'/>\n<text x='15' y='126' font-size='13'>C</text>\n<rect x='77' y='40' width='45' height='70' fill='#0072BC'/>\n<text x='77' y='126' font-size='13'>C++</text>\n<rect x='139' y='10' width='45' height='100' fill='#0072BC'/>\n<text x='139' y='126' font-size='13'>Python</text>\n</svg>"
+                    },
+                    {
+                        "name": "4-Misol: Sakrayotgan töp: animatsiya kadrlari",
+                        "desc": "Har bir kadrda tezlik va balandlik qayta hisoblanadi.",
+                        "codeC": "#include <stdio.h>\n\nint main(void) {\n    double y = 0, tezlik = 0;            // balandlikdan tuşiş\n    const double g = 10, dt = 0.1, yer = 5;\n\n    for (int kadr = 0; kadr <= 20; kadr++) {\n        if (kadr % 2 == 0) {\n            printf(\"%4.1f s |%*c%*c\\n\", kadr * dt,\n                   (int)(y * 6) + 1, 'o', 31 - (int)(y * 6), '|');\n        }\n        tezlik += g * dt;                // fizika\n        y += tezlik * dt;\n        if (y > yer) {                   // yerga urildi\n            y = yer;\n            tezlik = -tezlik * 0.7;      // 30% kuç yöqoladi\n        }\n    }\n    return 0;\n}",
+                        "codeCpp": "#include <cstdio>\n\nstruct Top {\n    double y = 0, tezlik = 0;            // balandlikdan tuşiş\n\n    void qadam(double dt) {\n        tezlik += 10 * dt;               // oğirlik kuçi\n        y += tezlik * dt;\n        if (y > 5) {                     // yerga urildi\n            y = 5;\n            tezlik = -tezlik * 0.7;      // 30% kuç yöqoladi\n        }\n    }\n};\n\nint main() {\n    Top t;\n    for (int kadr = 0; kadr <= 20; kadr++) {\n        int x = int(t.y * 6);\n        if (kadr % 2 == 0)\n            printf(\"%4.1f s |%*c%*c\\n\", kadr * 0.1, x + 1, 'o', 31 - x, '|');\n        t.qadam(0.1);\n    }\n    return 0;\n}",
+                        "explanation": [
+                            "Animatsiya - tez almaşadigan kadrlar. Har kadrda: hisobla, öçir, çiz.",
+                            "`tezlik += g * dt; y += tezlik * dt;` - maktab fizikasidagi formulaning kiçik qadamlarga bölingan körinişi.",
+                            "Yerga urilganda tezlik işorasi almaşadi va 30% kamayadi: töp borgan sari past sakraydi.",
+                            "`%*c` dagi yulduzça kenglikni argumentdan oladi, töp kerakli ustunda çiqadi."
+                        ],
+                        "terminalOutput": " 0.0 s |o                              |\n 0.2 s | o                             |\n 0.4 s |      o                        |\n 0.6 s |            o                  |\n 0.8 s |                     o         |\n 1.0 s |                              o|\n 1.2 s |                       o       |\n 1.4 s |                   o           |\n 1.6 s |                 o             |\n 1.8 s |                  o            |\n 2.0 s |                     o         |",
+                        "terminalOutputCpp": " 0.0 s |o                              |\n 0.2 s | o                             |\n 0.4 s |      o                        |\n 0.6 s |            o                  |\n 0.8 s |                     o         |\n 1.0 s |                              o|\n 1.2 s |                       o       |\n 1.4 s |                   o           |\n 1.6 s |                 o             |\n 1.8 s |                  o            |\n 2.0 s |                     o         |"
+                    }
+                ],
+                "pitfalls": [
+                    "Ekranda (0, 0) çap yuqori burçakda, y pastga ösadi. Matematikadagi grafikni çizişda uni ağdariş kerak.",
+                    "Massiv çegarasidan taşqaridagi nuqtaga yozmang: avval `0 <= x < W` va `0 <= y < H` ni tekşiring.",
+                    "BMP faylida qatorlar pastdan yuqoriga va ranglar B, G, R tartibida turadi. Adaştirilsa rasm teskari yoki boşqa rangda çiqadi."
+                ],
+                "theory": {
+                    "formula": "px = (x - xmin) * W / (xmax - xmin);        // matematik x -> piksel\npy = H - (y - ymin) * H / (ymax - ymin);    // y teskari\n(x - cx)^2 + (y - cy)^2 <= r^2               // doira içidami?\n\nBMP hajmi = 54 + W * H * 3 bayt",
+                    "points": [
+                        "Piksel = qizil, yaşil, kök (0..255). Rasm - piksellarning ikki ölçovli massivi.",
+                        "Rastr (BMP, PNG) piksellarni, vektor (SVG) şakllarni saqlaydi.",
+                        "Masştab: qiymatni ekran ölçamiga proporsional ötkaziş.",
+                        "Windows da oynaga çiziş: `MoveToEx`, `LineTo`, `Rectangle`, `Ellipse` funksiyalari (`windows.h`)."
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "id": "module_28",
+        "num": 28,
+        "title": {
+            "uz": "28. Preprotsessor direktivalari va öz kutubxonamiz"
+        },
+        "shortTitle": {
+            "uz": "28. Preprotsessor, kutubxona"
+        },
+        "icon": "",
+        "subtopics": [
+            {
+                "id": "sub_28_1",
+                "title": {
+                    "uz": "#define, şartli kompilyatsiya va tayyor makrolar"
+                },
+                "desc": {
+                    "uz": "Kompilyator işga tuşişidan oldin kodni preprotsessor öqib çiqadi. `#` bilan boşlanadigan har bir qator unga buyruq: fayl qöş (`#include`), nomni almaştir (`#define`), şartga qarab kodni qoldir yoki olib taşla (`#if`). U C ni bilmaydi, faqat matn bilan işlaydi."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? Bitta koddan Windows va Linux uçun har xil dastur yiğiş, sinov paytidagi yordamçi xabarlarni yakuniy versiyada butunlay öçiriş, dastur sozlamalarini bir joyda saqlaş uçun."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Makrolar: qiymat, funksiya, # va ##",
+                        "desc": "Preprotsessor matnni qanday almaştirişini köramiz.",
+                        "codeC": "#include <stdio.h>\n\n#define PI 3.14159                     // ; qöyilmaydi\n#define YUZA(r) (PI * (r) * (r))\n#define MATN(x) #x                     // matnga aylantiriş\n#define ULASH(a, b) a##b               // ikki nomni ulaş\n\nint main(void) {\n    printf(\"%.2f\\n\", YUZA(2));\n    printf(\"%.2f\\n\", YUZA(1 + 1));      // qavslar tufayli töğri\n    printf(\"%s = %.1f\\n\", MATN(PI * 2), PI * 2);\n\n    int ULASH(son, 1) = 42;            // int son1 = 42;\n    printf(\"%d\\n\", son1);\n#undef PI\n#define PI 3                           // qayta aniqlaş\n    printf(\"%d\\n\", PI);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\nusing namespace std;\n\n#define PI 3.14159                     // ; qöyilmaydi\n#define YUZA(r) (PI * (r) * (r))\n#define MATN(x) #x                     // matnga aylantiriş\n#define ULASH(a, b) a##b               // ikki nomni ulaş\n\nint main() {\n    cout << YUZA(2) << \"\\n\";\n    cout << YUZA(1 + 1) << \"\\n\";        // qavslar tufayli töğri\n    cout << MATN(PI * 2) << \" = \" << PI * 2 << \"\\n\";\n\n    int ULASH(son, 1) = 42;            // int son1 = 42;\n    cout << son1 << \"\\n\";\n#undef PI\n#define PI 3                           // qayta aniqlaş\n    cout << PI << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`PI` uçragan joyga kompilyatsiyadan oldin 3.14159 matni qöyiladi.",
+                            "`YUZA(1 + 1)` töğri hisoblandi, çünki `r` qavsda. Qavssiz `1 + 1 * 1 + 1 = 3` bölardi.",
+                            "`#x` argumentni qöştirnoqqa oladi, `a##b` esa ikki nomni ulab bitta nom yasaydi.",
+                            "`#undef` makrosni bekor qiladi, keyin qayta aniqlaş mumkin."
+                        ],
+                        "terminalOutput": "12.57\n12.57\nPI * 2 = 6.3\n42\n3",
+                        "terminalOutputCpp": "12.5664\n12.5664\nPI * 2 = 6.28318\n42\n3"
+                    },
+                    {
+                        "name": "2-Misol: DEBUG rejimi",
+                        "desc": "Sinov xabarlari bitta son bilan yoqiladi va öçadi.",
+                        "codeC": "#include <stdio.h>\n\n#define DEBUG 1                   // yakuniy versiyada 0\n\n#if DEBUG\n    #define LOG(nom, x) printf(\"[debug] %s = %d\\n\", nom, x)\n#else\n    #define LOG(nom, x) ((void)0)\n#endif\n\nint faktorial(int n) {\n    int r = 1;\n    for (int i = 2; i <= n; i++) {\n        r *= i;\n        LOG(\"r\", r);\n    }\n    return r;\n}\n\nint main(void) {\n    printf(\"4! = %d\\n\", faktorial(4));\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\nusing namespace std;\n\n#define DEBUG 1                   // yakuniy versiyada 0\n\n#if DEBUG\n    #define LOG(x) cout << \"[debug] \" #x \" = \" << (x) << \"\\n\"\n#else\n    #define LOG(x) ((void)0)\n#endif\n\nint faktorial(int n) {\n    int r = 1;\n    for (int i = 2; i <= n; i++) {\n        r *= i;\n        LOG(r);\n    }\n    return r;\n}\n\nint main() {\n    cout << \"4! = \" << faktorial(4) << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "`DEBUG` 0 qilinsa, `LOG` qatorlari dasturga umuman kirmaydi: tezlikka ta'sir qilmaydi.",
+                            "Uni kodga tegmay ham özgartirsa böladi: kodda `#ifndef DEBUG` bölsa, `gcc -DDEBUG=0 main.c`.",
+                            "`((void)0)` - \"heç narsa qilma\". Böş makrosdan keyingi nuqta-vergul muammo tuğdirmaydi."
+                        ],
+                        "terminalOutput": "[debug] r = 2\n[debug] r = 6\n[debug] r = 24\n4! = 24",
+                        "terminalOutputCpp": "4! = [debug] r = 2\n[debug] r = 6\n[debug] r = 24\n24"
+                    },
+                    {
+                        "name": "3-Misol: Versiya tanlaş",
+                        "desc": "`#if`, `#elif`, `#else` bilan uç xil dasturdan bittasi yiğiladi.",
+                        "codeC": "#include <stdio.h>\n\n#define VERSIYA 2\n\n#if VERSIYA == 1\n    #define NOMI \"Oddiy\"\n    #define MAKS 10\n#elif VERSIYA == 2\n    #define NOMI \"Kengaytirilgan\"\n    #define MAKS 100\n#else\n    #error \"VERSIYA 1 yoki 2 bo'lishi kerak\"\n#endif\n\nint main(void) {\n    int baza[MAKS];\n    printf(\"%s versiya: %d ta yozuv\\n\", NOMI,\n           (int)(sizeof baza / sizeof baza[0]));\n#ifdef __STDC_VERSION__\n    printf(\"C11 yoki yangiroq: %s\\n\",\n           __STDC_VERSION__ >= 201112L ? \"ha\" : \"yo'q\");\n#endif\n    printf(\"Shu qator raqami: %d\\n\", __LINE__);\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\n#include <iterator>\nusing namespace std;\n\n#define VERSIYA 2\n\n#if VERSIYA == 1\n    #define NOMI \"Oddiy\"\n    #define MAKS 10\n#elif VERSIYA == 2\n    #define NOMI \"Kengaytirilgan\"\n    #define MAKS 100\n#else\n    #error \"VERSIYA 1 yoki 2 bo'lishi kerak\"\n#endif\n\nint main() {\n    int baza[MAKS] = {};\n    cout << NOMI << \" versiya: \" << size(baza) << \" ta yozuv\\n\";\n    cout << \"C++17 yoki yangiroq: \"\n         << (__cplusplus >= 201703L ? \"ha\" : \"yo'q\") << \"\\n\";\n    cout << \"Shu qator raqami: \" << __LINE__ << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "Oddiy `if` dan farqi: notöğri tarmoq dasturga umuman kirmaydi, hatto içida xato bölsa ham.",
+                            "`#error` kompilyatsiyani töxtatib, tuşunarli xabar beradi.",
+                            "`__LINE__`, `__FILE__`, `__DATE__` - tayyor makrolar. `__cplusplus` faqat C++ kompilyatorida bor.",
+                            "Makros qiymatini 3 ga almaştirib, `#error` qanday işlaşini sinab köring."
+                        ],
+                        "terminalOutput": "Kengaytirilgan versiya: 100 ta yozuv\nC11 yoki yangiroq: ha\nShu qator raqami: 23",
+                        "terminalOutputCpp": "Kengaytirilgan versiya: 100 ta yozuv\nC++17 yoki yangiroq: ha\nShu qator raqami: 22"
+                    }
+                ],
+                "pitfalls": [
+                    "`#define PI 3.14;` - oxiridagi nuqta-vergul ham almaştirişga qöşilib ketadi va ğalati xato beradi.",
+                    "Makros parametrlari va butun ifoda qavsda bölsin: `#define KV(x) ((x) * (x))`.",
+                    "`KV(i++)` da `i` ikki marta oşadi. Oddiy funksiya yoki C++ da `constexpr` işlatgan ma'qul."
+                ],
+                "theory": {
+                    "formula": "#define NOM qiymat\n#define F(x) ((x) * 2)\n#undef NOM\n\n#if şart  /  #ifdef NOM  /  #ifndef NOM\n#elif şart\n#else\n#endif\n\n#error \"xabar\"",
+                    "points": [
+                        "Yiğiş bosqiçlari: preprotsessor, kompilyator, boğlovçi (linker).",
+                        "`gcc -E main.c` preprotsessordan keyingi matnni körsatadi.",
+                        "`#ifdef _WIN32` - Windows uçun kod, `#ifdef __linux__` - Linux uçun.",
+                        "C++ da özgarmas uçun `constexpr double PI = 3.14159;` yaxşiroq: turi va köriniş sohasi bor."
+                    ]
+                }
+            },
+            {
+                "id": "sub_28_2",
+                "title": {
+                    "uz": "Header fayllar va öz kutubxonamizni yaratiş"
+                },
+                "desc": {
+                    "uz": "Dastur kattalaşsa, bitta faylda işlaş qiyinlaşadi. Funksiyalarning e'loni `.h` faylga, tanasi `.c` yoki `.cpp` faylga yoziladi, qolgan fayllar esa faqat `#include \"geom.h\"` deydi. Quyidagi misollarda onlayn işga tuşişi uçun hamma fayl bitta oynada, izohlar bilan ajratilgan."
+                },
+                "whyNeeded": {
+                    "uz": "Nima uçun kerak? `stdio.h` ham kimdir yozgan header fayl. Öz kutubxonangizni bir marta yozib, keyingi barça loyihalarda işlatasiz, jamoada esa har kim öz faylida işlaydi."
+                },
+                "examples": [
+                    {
+                        "name": "1-Misol: Header himoyasi (include guard)",
+                        "desc": "Bitta header ikki marta qöşilsa nima böladi?",
+                        "codeC": "#include <stdio.h>\n\n/* ---------- nuqta.h (birinçi marta qöşildi) ---------- */\n#ifndef NUQTA_H\n#define NUQTA_H\ntypedef struct { int x, y; } Nuqta;\n#endif\n\n/* ---------- nuqta.h (ikkinçi marta qöşildi) ---------- */\n#ifndef NUQTA_H\n#define NUQTA_H\ntypedef struct { int x, y; } Nuqta;    /* bu safar ötkazib yuboriladi */\n#endif\n\n/* ---------- main.c ---------- */\nint main(void) {\n    Nuqta a = {3, 4};\n    printf(\"(%d, %d)\\n\", a.x, a.y);\n#ifdef NUQTA_H\n    printf(\"Himoya ishladi\\n\");\n#endif\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\nusing namespace std;\n\n// ---------- nuqta.h (birinçi marta qöşildi) ----------\n#ifndef NUQTA_H\n#define NUQTA_H\nstruct Nuqta { int x, y; };\n#endif\n\n// ---------- nuqta.h (ikkinçi marta qöşildi) ----------\n#ifndef NUQTA_H\n#define NUQTA_H\nstruct Nuqta { int x, y; };            // bu safar ötkazib yuboriladi\n#endif\n\n// ---------- main.cpp ----------\nint main() {\n    Nuqta a{3, 4};\n    cout << \"(\" << a.x << \", \" << a.y << \")\\n\";\n#ifdef NUQTA_H\n    cout << \"Himoya ishladi\\n\";\n#endif\n    return 0;\n}",
+                        "explanation": [
+                            "`#include` - fayl matnini şu joyga köçirib qöyiş, boşqa sehr yöq.",
+                            "Himoya bölmasa `Nuqta` ikki marta aniqlanib, \"redefinition\" xatosi çiqardi.",
+                            "Birinçi safar `NUQTA_H` aniqlanadi, ikkinçi safar `#ifndef` şarti yolğon böladi.",
+                            "Zamonaviy kompilyatorlarda header boşiga `#pragma once` yozsa ham böladi."
+                        ],
+                        "terminalOutput": "(3, 4)\nHimoya ishladi",
+                        "terminalOutputCpp": "(3, 4)\nHimoya ishladi"
+                    },
+                    {
+                        "name": "2-Misol: Geometriya kutubxonasi",
+                        "desc": "E'lon, tana va asosiy dastur uçta faylga ajratiladi.",
+                        "codeC": "#include <stdio.h>\n#include <math.h>\n\n/* ---------- geom.h: faqat e'lonlar ---------- */\n#define PI 3.14159265\ndouble doira_yuza(double r);\nint uchburchakmi(double a, double b, double c);\ndouble uchburchak_yuza(double a, double b, double c);\n\n/* ---------- main.c: kutubxonadan foydalaniş ---------- */\nint main(void) {\n    printf(\"Doira: %.2f\\n\", doira_yuza(2));\n    printf(\"3-4-5: %.2f\\n\", uchburchak_yuza(3, 4, 5));\n    printf(\"1-2-9: %s\\n\", uchburchakmi(1, 2, 9) ? \"bor\" : \"yo'q\");\n    return 0;\n}\n\n/* ---------- geom.c: funksiyalar tanasi ---------- */\ndouble doira_yuza(double r) { return PI * r * r; }\n\nint uchburchakmi(double a, double b, double c) {\n    return a + b > c && a + c > b && b + c > a;\n}\ndouble uchburchak_yuza(double a, double b, double c) {\n    if (!uchburchakmi(a, b, c)) return 0;\n    double p = (a + b + c) / 2;          /* Geron formulasi */\n    return sqrt(p * (p - a) * (p - b) * (p - c));\n}",
+                        "codeCpp": "#include <iostream>\n#include <iomanip>\n#include <cmath>\nusing namespace std;\n\n// ---------- geom.h: faqat e'lonlar ----------\nnamespace geom {\n    constexpr double PI = 3.14159265;\n    double doira_yuza(double r);\n    bool uchburchakmi(double a, double b, double c);\n    double uchburchak_yuza(double a, double b, double c);\n}\n\n// ---------- main.cpp: kutubxonadan foydalaniş ----------\nint main() {\n    cout << fixed << setprecision(2);\n    cout << \"Doira: \" << geom::doira_yuza(2) << \"\\n\";\n    cout << \"3-4-5: \" << geom::uchburchak_yuza(3, 4, 5) << \"\\n\";\n    cout << \"1-2-9: \" << (geom::uchburchakmi(1, 2, 9) ? \"bor\" : \"yo'q\") << \"\\n\";\n    return 0;\n}\n\n// ---------- geom.cpp: funksiyalar tanasi ----------\ndouble geom::doira_yuza(double r) { return PI * r * r; }\n\nbool geom::uchburchakmi(double a, double b, double c) {\n    return a + b > c && a + c > b && b + c > a;\n}\ndouble geom::uchburchak_yuza(double a, double b, double c) {\n    if (!uchburchakmi(a, b, c)) return 0;\n    double p = (a + b + c) / 2;          // Geron formulasi\n    return sqrt(p * (p - a) * (p - b) * (p - c));\n}",
+                        "explanation": [
+                            "Kompyuterda uçta faylga böling: `geom.h`, `geom.c`, `main.c`. Ikkala `.c` faylda `#include \"geom.h\"` bölsin.",
+                            "Yiğiş: `gcc main.c geom.c -o dastur -lm` yoki `g++ main.cpp geom.cpp -o dastur`.",
+                            "Code::Blocks da fayllarni bitta loyihaga (Project) qöşsangiz, özi yiğadi.",
+                            "C++ da `namespace` nomlarni ajratadi: boşqa kutubxonada ham `doira_yuza` bölsa, aralaşib ketmaydi."
+                        ],
+                        "terminalOutput": "Doira: 12.57\n3-4-5: 6.00\n1-2-9: yo'q",
+                        "terminalOutputCpp": "Doira: 12.57\n3-4-5: 6.00\n1-2-9: yo'q"
+                    },
+                    {
+                        "name": "3-Misol: Yaşirin yordamçi: static",
+                        "desc": "Kutubxona içidagi hisoblagiçni taşqaridan özgartirib bölmaydi.",
+                        "codeC": "#include <stdio.h>\n\n/* ---------- hisob.h ---------- */\nvoid hisob_qosh(int summa);\nint  hisob_balans(void);\n\n/* ---------- hisob.c ---------- */\nstatic int balans = 0;                 /* faqat şu faylda körinadi */\nstatic int yaroqli(int s) { return s > 0; }\n\nvoid hisob_qosh(int summa) { if (yaroqli(summa)) balans += summa; }\nint  hisob_balans(void)    { return balans; }\n\n/* ---------- main.c ---------- */\nint main(void) {\n    hisob_qosh(500);\n    hisob_qosh(-900);                  /* rad etiladi */\n    hisob_qosh(250);\n    printf(\"Balans: %d\\n\", hisob_balans());\n    return 0;\n}",
+                        "codeCpp": "#include <iostream>\nusing namespace std;\n\n// ---------- hisob.h ----------\nclass Hisob {\n    int balans = 0;                    // taşqaridan körinmaydi\n    static bool yaroqli(int s) { return s > 0; }\npublic:\n    void qosh(int summa) { if (yaroqli(summa)) balans += summa; }\n    int qoldiq() const { return balans; }\n};\n\n// ---------- main.cpp ----------\nint main() {\n    Hisob h;\n    h.qosh(500);\n    h.qosh(-900);                      // rad etiladi\n    h.qosh(250);\n    cout << \"Balans: \" << h.qoldiq() << \"\\n\";\n    return 0;\n}",
+                        "explanation": [
+                            "C da fayl darajasidagi `static` nomni boşqa fayllardan yaşiradi: `main.c` da `balans = 1000000` deb bölmaydi.",
+                            "Header da faqat foydalanuvçiga kerakli funksiyalar e'lon qilinadi, qolgani `.c` içida qoladi.",
+                            "C++ da şu vazifani sinfning `private` qismi bajaradi."
+                        ],
+                        "terminalOutput": "Balans: 750",
+                        "terminalOutputCpp": "Balans: 750"
+                    }
+                ],
+                "pitfalls": [
+                    "Header faylga oddiy funksiya tanasini yozsangiz va uni ikki `.c` fayl qöşsa, \"multiple definition\" xatosi çiqadi. Headerda faqat e'lon bölsin.",
+                    "`#include \"geom.c\"` yozmang: `.c` fayllar qöşilmaydi, balki birga kompilyatsiya qilinadi.",
+                    "Header içida `using namespace std;` yozmang: uni qöşgan hamma faylga ta'sir qiladi."
+                ],
+                "theory": {
+                    "formula": "/* geom.h */              /* geom.c */            /* main.c */\n#ifndef GEOM_H            #include \"geom.h\"       #include \"geom.h\"\n#define GEOM_H            double yuza(double r) { int main(void) {\ndouble yuza(double r);        return PI * r * r;      yuza(2);\n#endif                    }                       }\n\ngcc main.c geom.c -o dastur",
+                    "points": [
+                        "`<stdio.h>` - tizim papkasidan, `\"geom.h\"` - avval loyiha papkasidan qidiriladi.",
+                        "`.h` da: e'lonlar, `typedef`, `struct`, `#define`. `.c` da: funksiya tanalari.",
+                        "Har bir `.c` alohida kompilyatsiya qilinadi, keyin boğlovçi ularni birlaştiradi.",
+                        "\"undefined reference\" - tana topilmadi, köpinça `.c` fayl buyruqqa yozilmagan."
+                    ]
+                }
+            }
+        ]
     }
 ];

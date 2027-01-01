@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">Programming I (C & C++) - KIUT</title>
+    <title id="pageTitle">Programming I va II (C & C++) - KIUT</title>
 <link rel="canonical" href="https://darskod.github.io/c/">
-<meta name="description" content="C va C++ dasturlaş tillarini özbek tilida noldan örganing: 21 modul, onlayn kompilyator, maşqlar va Quiz Arena.">
+<meta name="description" content="C va C++ dasturlaş tillarini özbek tilida noldan örganing: 28 modul, onlayn kompilyator, maşqlar va Quiz Arena.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="darskod">
 <meta property="og:title" content="C va C++ darslik">
-<meta property="og:description" content="21 modul, onlayn kompilyator va Quiz Arena">
+<meta property="og:description" content="28 modul, onlayn kompilyator va Quiz Arena">
 <meta property="og:url" content="https://darskod.github.io/c/">
 <meta property="og:image" content="https://darskod.github.io/c/og.png">
 <meta property="og:image:width" content="1200">
@@ -28,8 +28,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Caveat:wght@500..700&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Caveat:wght@500..700&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
-    <link rel="stylesheet" href="style.css?v=202612241521">
-    <link rel="stylesheet" href="jonli.css?v=202612241521">
+    <link rel="stylesheet" href="style.css?v=202701012014">
+    <link rel="stylesheet" href="jonli.css?v=202701012014">
 </head>
 <body>
     <!-- W3SCHOOLS USLUBIDAGI TOZA VA IXÇAM HEADER -->
@@ -43,7 +43,7 @@
                 <div class="nav-brand">
                     <img src="kiut-logo.png" alt="KIUT" class="brand-logo">
                     <div class="brand-title-group">
-                        <span class="brand-text" data-i18n="platformTitle">Programming I (C &amp; C++)</span>
+                        <span class="brand-text" data-i18n="platformTitle">Programming I va II (C &amp; C++)</span>
                         <span class="brand-subtext">Kimyo International University in Tashkent</span>
                     </div>
                 </div>
@@ -103,13 +103,13 @@
                 </div>
                 <div class="sidebar-title-row">
                     <span class="sidebar-section-title" id="sidebarSectionTitle" data-i18n="courseOutline">Kurs mundarijasi</span>
-                    <span class="sidebar-progress-badge" id="sidebarProgressBadge" data-i18n="modulesBadge">21 ta modul</span>
+                    <span class="sidebar-progress-badge" id="sidebarProgressBadge" data-i18n="modulesBadge">28 ta modul</span>
                 </div>
             </div>
 
             <!-- 15 ta Modul Akordeon Röyxati -->
             <div class="sidebar-modules-list" id="modulesAccordion">
-                <!-- JavaScript orqali 21 ta modul va kiçik darslar röyxati generatsiya qilinadi -->
+                <!-- JavaScript orqali 28 ta modul va kiçik darslar röyxati generatsiya qilinadi -->
             </div>
         </aside>
 
@@ -140,7 +140,7 @@
             <div class="topic-info-card" id="topicInfoCard">
                 <div class="topic-info-header">
                     <div class="topic-title-area">
-                        <span id="topicIcon" aria-hidden="true"></span><span class="topic-badge" id="topicModuleBadge">Modul 1</span>
+                        <span id="topicIcon" aria-hidden="true"></span><span class="topic-badge" id="topicModuleBadge">Modul 1</span><span class="topic-sem" id="topicSemBadge">1-semestr</span>
                         <h2 id="currentTopicTitle">Yuklanmoqda...</h2>
                     </div>
                     <div class="nav-breadcrumb-sub" id="currentSubtopicPill"></div>
@@ -242,11 +242,11 @@
             <div class="footer-col footer-author-info">
                 <div class="footer-brand">
                     <img src="kiut-logo.png" alt="KIUT" class="brand-logo footer-logo">
-                    <span class="brand-text">Programming I (C &amp; C++)</span>
+                    <span class="brand-text">Programming I va II (C &amp; C++)</span>
                 </div>
                 <h3 class="author-name">Khumoyun Saydullayev</h3>
                 <p class="author-bio" id="footerAuthorBio">
-                    Öqituvçi &amp; Dasturiy ta'minot muhandisi. C va C++ dasturlaş tillari, tizimli dasturlaş hamda algoritmlar böyiça töliq 1-semestr öquv qöllanmasi muallifi.
+                    Öqituvçi &amp; Dasturiy ta'minot muhandisi. C va C++ dasturlaş tillari, tizimli dasturlaş hamda algoritmlar böyiça 1- va 2-semestr öquv qöllanmasi muallifi.
                 </p>
                 <div class="author-org">
                     <span>Kimyo International University in Tashkent (KIUT)</span>
@@ -271,22 +271,28 @@
             <div class="footer-col footer-links-col">
                 <h4 class="footer-title" id="footerQuickTitle">Kurs böğlimlari</h4>
                 <ul class="footer-links-list">
-                    <li class="ft-group">Asoslar</li>
+                    <li class="ft-group">1-semestr: asoslar</li>
                     <li><a href="#" onclick="selectModule('module_01'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Sanoq sistemalari va ASCII</a></li>
                     <li><a href="#" onclick="selectModule('module_03'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Algoritmlar va blok-sxemalar</a></li>
-                    <li class="ft-group">C va C++ asoslari</li>
+                    <li class="ft-group">1-semestr: C va C++ asoslari</li>
                     <li><a href="#" onclick="selectModule('module_04'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Dasturlaşga kiriş</a></li>
                     <li><a href="#" onclick="selectModule('module_07'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Şartlar va sikllar</a></li>
                     <li><a href="#" onclick="selectModule('module_10'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Massivlar va matritsalar</a></li>
                     <li><a href="#" onclick="selectModule('module_12'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Körsatkiçlar va funksiyalar</a></li>
-                    <li class="ft-group">C tili: çuqurlaştirilgan</li>
+                    <li class="ft-group">2-semestr: C çuqurroq</li>
                     <li><a href="#" onclick="selectModule('module_16'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Strukturalar</a></li>
                     <li><a href="#" onclick="selectModule('module_17'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Dinamik xotira</a></li>
                     <li><a href="#" onclick="selectModule('module_18'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Fayllar</a></li>
-                    <li class="ft-group">C++ va OOP</li>
+                    <li class="ft-group">2-semestr: C++ va OOP</li>
                     <li><a href="#" onclick="selectModule('module_19'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Klass va obyekt</a></li>
                     <li><a href="#" onclick="selectModule('module_20'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Meros va polimorfizm</a></li>
                     <li><a href="#" onclick="selectModule('module_21'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Şablonlar va STL</a></li>
+                    <li class="ft-group">2-semestr: amaliy mavzular</li>
+                    <li><a href="#" onclick="selectModule('module_22'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Satrlar va string</a></li>
+                    <li><a href="#" onclick="selectModule('module_24'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Boğlangan röyxat</a></li>
+                    <li><a href="#" onclick="selectModule('module_26'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Xatolar va istisnolar</a></li>
+                    <li><a href="#" onclick="selectModule('module_27'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Grafika</a></li>
+                    <li><a href="#" onclick="selectModule('module_28'); window.scrollTo({top:0, behavior:'smooth'}); return false;">Preprotsessor va kutubxona</a></li>
                     <li class="ft-group">Vositalar</li>
                     <li><a href="#/kod">🧪 Kod maydoni (onlayn kompilyator)</a></li>
                     <li><a href="#" onclick="toggleQuizArena(true); return false;">Quiz Arena va yakuniy imtihon</a></li>
@@ -335,7 +341,7 @@
                     &copy; 2026 <strong>Khumoyun Saydullayev</strong>
                 </p>
                 <p class="footer-credit">
-                    Programming I (C &amp; C++) — interaktiv darslik · Kimyo International University in Tashkent · <a href="https://darskod.github.io/">darskod.github.io</a>
+                    Programming I va II (C &amp; C++) — interaktiv darslik · Kimyo International University in Tashkent · <a href="https://darskod.github.io/">darskod.github.io</a>
                 </p>
             </div>
         </div>
@@ -361,14 +367,14 @@
         </div>
     </div>
 
-    <script defer fetchpriority="high" src="course-data.js?v=202612241521"></script>
-    <script defer fetchpriority="high" src="examples-tools.js?v=202612241521"></script>
-    <script defer fetchpriority="high" src="exercises-data.js?v=202612241521"></script>
-    <script defer fetchpriority="high" src="compiler.js?v=202612241521"></script>
-    <script defer fetchpriority="high" src="runner-ui.js?v=202612241521"></script>
-    <script defer fetchpriority="high" src="ikon.js?v=202612241521"></script>
-    <script defer fetchpriority="high" src="jonli.js?v=202612241521"></script>
-    <script defer fetchpriority="high" src="jonli-data.js?v=202612241521"></script>
-    <script defer fetchpriority="high" src="script.js?v=202612241521"></script>
+    <script defer fetchpriority="high" src="course-data.js?v=202701012014"></script>
+    <script defer fetchpriority="high" src="examples-tools.js?v=202701012014"></script>
+    <script defer fetchpriority="high" src="exercises-data.js?v=202701012014"></script>
+    <script defer fetchpriority="high" src="compiler.js?v=202701012014"></script>
+    <script defer fetchpriority="high" src="runner-ui.js?v=202701012014"></script>
+    <script defer fetchpriority="high" src="ikon.js?v=202701012014"></script>
+    <script defer fetchpriority="high" src="jonli.js?v=202701012014"></script>
+    <script defer fetchpriority="high" src="jonli-data.js?v=202701012014"></script>
+    <script defer fetchpriority="high" src="script.js?v=202701012014"></script>
 </body>
 </html>

@@ -26,14 +26,24 @@ function quizReady(cb) {
     return false;
 }
 
+// Semestrlar: 1-15-modullar Programming I, 16-moduldan boşlab Programming II
+const SEMESTR2_DAN = 16;
+const modSemestr = num => num === FINAL_EXAM_ID ? 0 : num >= SEMESTR2_DAN ? 2 : 1;
+// 2-semestr modullari qaysi ma'ruzaga tegişli (1-semestrda modul raqami = ma'ruza raqami)
+const MARUZA2 = { 16: "3 va 6", 17: "2", 18: "8 va 9", 21: "11 va 13", 22: "1", 23: "4", 24: "5 va 7", 25: "9 va 10", 26: "12", 27: "14", 28: "15" };
+function semestrYozuvi(num) {
+    const sem = modSemestr(num), m = sem === 1 ? num : MARUZA2[num];
+    return `${sem}-semestr, ${m ? m + "-ma'ruza" : "qöşimça mavzu"}`;
+}
+
 // Modul raqamiga mos ikonkalar (ikon.js)
-const MODULE_ICONS = ["bits", "ascii", "flow", "terminal", "types", "ops", "branch", "loop", "skip", "array", "matrix", "pointer", "func", "recursion", "quotes", "struct", "chip", "file", "cube", "inherit", "plug"];
+const MODULE_ICONS = ["bits", "ascii", "flow", "terminal", "types", "ops", "branch", "loop", "skip", "array", "matrix", "pointer", "func", "recursion", "quotes", "struct", "chip", "file", "cube", "inherit", "plug", "search", "list", "linked", "db", "alert", "chart", "box"];
 const BADGE_ICONS = { badge_first_blood: "smile", badge_streak_3: "bolt", badge_streak_7: "bolt", badge_level_3: "chip", badge_pointer_master: "pointer", badge_halfway: "path", badge_xp_500: "trophy", badge_perfectionist: "heart", badge_final_exam_champ: "cap" };
 const modIcon = num => num === FINAL_EXAM_ID ? "cap" : MODULE_ICONS[num - 1];
 
 const TRANSLATIONS = {
     "uz": {
-        "platformTitle": "Programming I (C & C++)",
+        "platformTitle": "Programming I va II (C & C++)",
         "sidebarTopicsBtn": "Mavzular",
         "sidebarTopicsTitle": "Mavzular menyusi",
         "modeCLabel": "C tili (C99)",
@@ -61,7 +71,7 @@ const TRANSLATIONS = {
         "outputTitle": "Natija (Terminal Output):",
         "outputStatus": "Muvaffaqiyatli bajarildi ✓",
         "explainedTitle": "Kodni satrma-satr tahlili (Example Explained):",
-        "footerBio": "Öqituvçi & Dasturiy ta'minot muhandisi. C va C++ dasturlaş tillari, tizimli dasturlaş hamda algoritmlar böyiça töliq 1-semestr öquv qöllanmasi muallifi.",
+        "footerBio": "Öqituvçi & Dasturiy ta'minot muhandisi. C va C++ dasturlaş tillari, tizimli dasturlaş hamda algoritmlar böyiça 1- va 2-semestr öquv qöllanmasi muallifi.",
         "quickTitle": "Asosiy Mavzular",
         "socialTitle": "Boğlaniş va Ijtimoiy Tarmoqlar",
         "socialDesc": "Savol, taklif va mulohazalar uçun quyidagi tarmoqlar orqali boğlanişingiz mumkin:",
@@ -72,7 +82,7 @@ const TRANSLATIONS = {
         "searchPlaceholder": "Mavzulardan qidiriş...",
         "clearBtn": "Tozalaş",
         "courseOutline": "Kurs mundarijasi",
-        "modulesBadge": "21 ta modul",
+        "modulesBadge": "28 ta modul",
         "prevTopic": "Oldingi mavzu",
         "nextTopic": "Keyingi mavzu",
         "noSearchResults": "Mavzu topilmadi",
@@ -96,11 +106,11 @@ const TRANSLATIONS = {
         "arenaCorrect": "Töğri yeçilgan",
         "arenaBadges": "Yutuqlar (Badges)",
         "arenaCompletedLevels": "Tugallangan bosqiç",
-        "arenaFinalExamBtn": "Yakuniy Imtihon (Final Exam — 4..21 modullar aralaş savollari)",
+        "arenaFinalExamBtn": "Yakuniy Imtihon (Final Exam — 4..28 modullar aralaş savollari)",
         "arenaQuickBtn": "Tezkor Öyin (Survival - 20s Taymer, 3 Jon)",
         "arenaBadgesBtn": "Yutuqlar kolleksiyasini köriş",
         "arenaTrackTitle": "Savollar Yönalişini Tanlang (3 ta tur)",
-        "arenaTrackDesc": "Har bir bosqiç 10 tadan savoldan iborat. Yakuniy imtihon esa 4-21 modullar böyiça aralaş savollardan tuzilgan:",
+        "arenaTrackDesc": "Har bir bosqiç 10 tadan savoldan iborat. Yakuniy imtihon esa 4-28 modullar böyiça aralaş savollardan tuzilgan:",
         "trackPillQuestions": "10 ta savol / bosqiç",
         "trackC_title": "C Dasturlaş Tili",
         "trackC_desc": "printf, scanf, körsatkiçlar, xotira va sof C sintaksisi böyiça töliq testlar.",
@@ -114,8 +124,8 @@ const TRANSLATIONS = {
         "btnRetakeQuiz": "Qayta sinov",
         "btnStartFinal": "Imtihonni boşlaş (50 savol)",
         "finalBadgeText": "Yakuniy Imtihon",
-        "finalExamCardDesc": "4-bosqiçdan 21-bosqiçgaça barça mavzularni qamrab oluvçi, 50 ta kodli va aralaştirilgan (shuffled) yakuniy saralaş imtihoni.",
-        "finalExamCardCounter": "50 ta aralaş yakuniy imtihon savoli (4-21 mavzular)",
+        "finalExamCardDesc": "4-bosqiçdan 28-bosqiçgaça barça mavzularni qamrab oluvçi, 50 ta kodli va aralaştirilgan (shuffled) yakuniy saralaş imtihoni.",
+        "finalExamCardCounter": "50 ta aralaş yakuniy imtihon savoli (4-28 mavzular)",
         "normalCardCounter": "10 ta test savoli",
         "ingameExit": "✕ Çiqiş",
         "ingameQuestionLabel": "Savol",
@@ -131,7 +141,7 @@ const TRANSLATIONS = {
         "ingameGameOverBtn": "Jonlaringiz tugadi! Natijani köriş",
         "summaryWinTitle": "Ğalaba! Bosqiç Zabt Etildi!",
         "summaryFinalWinTitle": "Tabriklaymiz! Yakuniy Imtihon Zabt Etildi!",
-        "summaryFinalWinSub": "Siz 4-21 modullardagi C va C++ fanidan umumiy yakuniy imtihon sinovidan muvaffaqiyatli ötib, fanni töliq özlaştirganingizni isbotladingiz!",
+        "summaryFinalWinSub": "Siz 4-28 modullardagi C va C++ fanidan umumiy yakuniy imtihon sinovidan muvaffaqiyatli ötib, fanni töliq özlaştirganingizni isbotladingiz!",
         "summaryWinSub": "Siz uşbu bosqiç sinovlaridan muvaffaqiyatli ötdingiz va yangi bilim çöqqisini zabt etdingiz!",
         "summaryFailTitle": "Öyin Tugadi!",
         "summaryFailSub": "Barça jonlaringiz tugadi. Qayta urinib köring va rekord örnating!",
@@ -290,10 +300,17 @@ function renderModulesAccordion() {
         1: { uz: "Asoslar: sanoq va algoritm" },
         4: { uz: "C va C++: dasturlaş asoslari" },
         16: { uz: "C tili: çuqurlaştirilgan" },
-        19: { uz: "C++ va OOP" }
+        19: { uz: "C++ va OOP" },
+        22: { uz: "Amaliy mavzular" }
     };
 
     PROGRAMMING_COURSE.forEach(mod => {
+        if (mod.num === 1 || mod.num === SEMESTR2_DAN) {
+            const sem = document.createElement("div");
+            sem.className = "sidebar-sem-title";
+            sem.innerHTML = `${modSemestr(mod.num)}-semestr <small>Programming ${mod.num === 1 ? "I" : "II"}</small>`;
+            container.appendChild(sem);
+        }
         if (SECTIONS[mod.num]) {
             const head = document.createElement("div");
             head.className = "sidebar-group-title";
@@ -315,7 +332,7 @@ function renderModulesAccordion() {
             <button class="module-toggle-btn" onclick="toggleModuleAccordion('${mod.id}')" title="${mod.title[currentLang] || mod.title.uz}">
                 <div class="module-title-wrapper">
                     <span class="module-icon">${Ikon(modIcon(mod.num), 18)}</span>
-                    <span class="module-name-text">${titleText}</span>
+                    <span class="module-name-text">${titleText}<small class="module-sem-tag">${modSemestr(mod.num)}-semestr</small></span>
                 </div>
                 <span class="module-arrow">▶</span>
             </button>
@@ -508,7 +525,8 @@ function filterSidebarTopics(query) {
     if (clearBtn) {
         clearBtn.style.display = q ? "block" : "none";
     }
-    document.querySelectorAll(".sidebar-group-title").forEach(h => { h.style.display = q ? "none" : ""; });
+    document.querySelectorAll(".sidebar-group-title, .sidebar-sem-title").forEach(h => { h.style.display = q ? "none" : ""; });
+    document.getElementById("modulesAccordion").classList.toggle("is-searching", !!q);
 
     const items = document.querySelectorAll(".sidebar-module-item");
     const list = document.getElementById("modulesAccordion");
@@ -543,7 +561,7 @@ function filterSidebarTopics(query) {
         const mod = PROGRAMMING_COURSE.find(m => m.id === modId);
         if (!mod) return;
 
-        const modText = normalizeSearchText(`${mod.title.uz || ""} ${mod.title.en || ""} ${mod.title.ru || ""}`);
+        const modText = normalizeSearchText(`${semestrYozuvi(mod.num)} ${mod.title.uz || ""} ${mod.title.en || ""} ${mod.title.ru || ""}`);
         const modMatched = modText.includes(q);
 
         let subtopicMatched = false;
@@ -639,6 +657,11 @@ function renderContent() {
     // 1. Badge va sarlavhalar
     const badge = document.getElementById("topicModuleBadge");
     if (badge) badge.textContent = `${modPrefix} ${mod.num}`;
+    const semBadge = document.getElementById("topicSemBadge");
+    if (semBadge) {
+        semBadge.textContent = semestrYozuvi(mod.num);
+        semBadge.classList.toggle("is-sem2", modSemestr(mod.num) === 2);
+    }
 
     const titleEl = document.getElementById("currentTopicTitle");
     if (titleEl) titleEl.textContent = sub.title[currentLang] || sub.title.uz;
@@ -647,7 +670,7 @@ function renderContent() {
     if (breadcrumbSub) breadcrumbSub.textContent = mod.shortTitle[currentLang] || mod.shortTitle.uz;
 
     const breadcrumbModule = document.getElementById("breadcrumbModule");
-    if (breadcrumbModule) breadcrumbModule.textContent = `${modPrefix} ${mod.num}`;
+    if (breadcrumbModule) breadcrumbModule.textContent = `${modSemestr(mod.num)}-semestr, ${modPrefix.toLowerCase()} ${mod.num}`;
 
     const breadcrumbSubText = document.getElementById("breadcrumbSub");
     if (breadcrumbSubText) breadcrumbSubText.textContent = sub.title[currentLang] || sub.title.uz;
@@ -1880,7 +1903,10 @@ function renderQuizArenaDashboard() {
             ? t.btnRetakeQuiz 
             : (isFinal ? t.btnStartFinal : t.btnStartQuiz);
 
-        return `
+        const semHead = lvl.id === 1 || lvl.id === SEMESTR2_DAN
+            ? `<h3 class="arena-sem-title">${modSemestr(lvl.id)}-semestr <small>Programming ${lvl.id === 1 ? "I" : "II"}</small></h3>` : "";
+
+        return `${semHead}
             <div class="arena-level-card ${isFinal ? 'level-final-exam' : ''} level-unlocked ${isCompleted ? 'level-done' : ''}">
                 <div class="level-card-header">
                     <span class="level-number-badge ${isFinal ? 'badge-final' : ''}">${isFinal ? t.finalBadgeText : `${t.levelPrefix} ${lvl.id}`}</span>
