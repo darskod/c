@@ -278,7 +278,34 @@ function setLanguageMode(mode) {
         document.getElementById("btnModeDual").classList.add("active");
     }
 
+    const mod = PROGRAMMING_COURSE.find(m => m.id === currentModuleId);
+    const sub = mod && (mod.subtopics.find(s => s.id === currentSubtopicId) || mod.subtopics[0]);
+    if (sub) renderTopicText(sub);
     renderExamples();
+}
+
+// Mavzuning tilga boğliq qismi: tavsif, nazariya, jadvallar, 3D pleyer va xatolar
+function renderTopicText(asl) {
+    const sub = tilMavzu(asl, currentLanguageMode);
+
+    const descEl = document.getElementById("currentTopicDesc");
+    if (descEl) descEl.innerHTML = formatExplanation(sub.desc[currentLang] || sub.desc.uz);
+
+    const whyEl = document.getElementById("currentWhyNeeded");
+    if (whyEl) whyEl.innerHTML = formatExplanation((sub.whyNeeded[currentLang] || sub.whyNeeded.uz).replace(/^(Nima uçun kerak|Why is it needed|Зачем это нужно)\?\s*/, ""));
+
+    renderTheoryMainCard(sub);
+
+    // Mavzuni qadamma-qadam körsatadigan 3D pleyer
+    const live = document.getElementById("jonliSlot");
+    const asosiy = window.JONLI_C && JONLI_C[asl.id];
+    if (live && asosiy) {
+        const { sahna, belgi } = tilSahna(asl.id, asosiy, currentLanguageMode);
+        live.replaceChildren(Jonli.create(sahna, { lang: "c", title: belgi ? `${sahna.t} (${belgi} misoli)` : sahna.t, mainLabel: "Xotira" }));
+    } else if (live) live.replaceChildren();
+
+    const pitList = document.getElementById("pitfallsList");
+    if (pitList) pitList.innerHTML = (sub.pitfalls || []).map(p => `<li>${formatRich(p)}</li>`).join("");
 }
 
 // ==================== BARCHA SUBTOPIKLAR RO'YXATI (PREV/NEXT UCHUN) ====================
@@ -680,15 +707,8 @@ function renderContent() {
     const breadcrumbSubText = document.getElementById("breadcrumbSub");
     if (breadcrumbSubText) breadcrumbSubText.textContent = sub.title[currentLang] || sub.title.uz;
 
-    const descEl = document.getElementById("currentTopicDesc");
-    if (descEl) descEl.innerHTML = formatExplanation(sub.desc[currentLang] || sub.desc.uz);
-
-    // 2. Nima uchun kerak? bloki
-    const whyEl = document.getElementById("currentWhyNeeded");
-    if (whyEl) whyEl.innerHTML = formatExplanation((sub.whyNeeded[currentLang] || sub.whyNeeded.uz).replace(/^(Nima uçun kerak|Why is it needed|Зачем это нужно)\?\s*/, ""));
-
-    // 3. ASOSIY NAZARIYA KARTASI VA JADVALLAR (Bitta sahifada to'liq ko'rsatiladi!)
-    renderTheoryMainCard(sub);
+    // 2-3. Tavsif, "nima uçun kerak", nazariya, pleyer va xatolar: tanlangan tilga qarab
+    renderTopicText(sub);
 
     // 4. ASCII Jadvali Rasmi (2-modulda ko'rsatish)
     const asciiBanner = document.getElementById("asciiBannerCard");
@@ -700,32 +720,13 @@ function renderContent() {
         }
     }
 
-    // Mavzuni qadamma-qadam körsatadigan 3D pleyer
-    const live = document.getElementById("jonliSlot");
-    const scene = window.JONLI_C && JONLI_C[sub.id];
-    if (live) live.replaceChildren(...(scene ? [Jonli.create(scene, { lang: "c", title: scene.t, mainLabel: "Xotira" })] : []));
     const topicIcon = document.getElementById("topicIcon");
     if (topicIcon) topicIcon.innerHTML = Ikon.cube(modIcon(mod.num), 30);
 
     // 5. Misollar va Kod Muharririni chiqarish (C, C++ yoki Yonma-yon)
     renderExamples();
 
-    // 6. Xatolar va Eslatmalar (Pitfalls)
-    const pitList = document.getElementById("pitfallsList");
-    if (pitList) {
-        pitList.innerHTML = "";
-        const pitfallsList = sub.pitfalls || [];
-
-        if (pitfallsList && pitfallsList.length > 0) {
-            pitfallsList.forEach(p => {
-                const li = document.createElement("li");
-                li.innerHTML = formatRich(p);
-                pitList.appendChild(li);
-            });
-        }
-    }
-
-    // 7. W3Schools uslubidagi interaktiv mashq (Exercise)
+    // 6. W3Schools uslubidagi interaktiv mashq (Exercise)
     if (typeof renderTopicExercise === "function") {
         renderTopicExercise();
     }
@@ -810,7 +811,7 @@ function renderTheoryMainCard(sub) {
             let tblHtml = `
                 <div class="theory-table-title">
                     
-                    <span>${tblTitle}</span>
+                    <span>${tblTitle}</span>${tbl.til ? ` <span class="lang-badge ${tbl.til === "C" ? "c-badge" : "cpp-badge"}">${tbl.til}</span>` : ""}
                 </div>
             `;
             if (tblDesc) {
@@ -866,7 +867,7 @@ function renderExamples() {
 
     const t = TRANSLATIONS[currentLang] || TRANSLATIONS.uz;
 
-    sub.examples.forEach((ex, index) => {
+    tilMavzu(sub, currentLanguageMode).examples.forEach((ex, index) => {
         const exId = `ex_${sub.id}_${index}`;
         const card = document.createElement("div");
         card.className = "example-card";
