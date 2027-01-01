@@ -57,12 +57,18 @@
         if (window.hljs) el("asosiy").querySelectorAll("pre code").forEach(c => hljs.highlightElement(c));
     }
 
+    // Çapdagi röyxatni joriy mavzugaça suradi
+    function korsat() {
+        const y = el("yol"), t = y.querySelector("[aria-current]");
+        if (!t || !t.offsetParent) return;
+        const a = t.getBoundingClientRect(), b = y.getBoundingClientRect();
+        if (a.top < b.top || a.bottom > Math.min(b.bottom, innerHeight)) y.scrollTop += a.top - b.top - y.clientHeight / 2;
+    }
     addEventListener("hashchange", () => {
         chiz();
         scrollTo({ top: 0, behavior: "instant" });
         el("asosiy").focus({ preventScroll: true });
-        const t = el("yol").querySelector("[aria-current]");
-        if (t && t.offsetParent) { const y = el("yol"); if (t.offsetTop < y.scrollTop || t.offsetTop > y.scrollTop + y.clientHeight - 60) y.scrollTop = t.offsetTop - y.clientHeight / 2; }
+        korsat();
     });
     document.addEventListener("change", e => {
         if (e.target.id === "tanla") location.hash = e.target.value;
@@ -89,5 +95,5 @@
     const tun = el("tun"), qorongi = () => document.documentElement.dataset.theme === "dark";
     const tunYozuv = () => { tun.textContent = qorongi() ? "Kunduzgi rejim" : "Tungi rejim"; };
     tun.addEventListener("click", () => { document.documentElement.dataset.theme = qorongi() ? "light" : "dark"; saqla("prog_theme", document.documentElement.dataset.theme); tunYozuv(); });
-    tunYozuv(); chiz();
+    tunYozuv(); chiz(); korsat();
 })();
