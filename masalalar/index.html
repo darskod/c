@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masalalar töplami - C va C++ darsligi</title>
 <link rel="canonical" href="https://darskod.github.io/c/masalalar/">
-<meta name="description" content="C va C++ böyiça 600 ta oson va örtaça masala: 1- va 2-semestr, 30 mavzu, yeçilgan namunalar va javoblar.">
+<meta name="description" content="C va C++ masalalar kitoblari PDF körinişida: 28 mavzu, har birida nazariya, 2 ta yeçilgan namuna, 30 ta oson va 30 ta örtaça masala.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="C va C++ masalalar töplami">
-<meta property="og:description" content="30 mavzu, 600 ta oson va örtaça masala">
+<meta property="og:description" content="Ikki alohida kitob, PDF: 28 mavzu, 1680 tadan masala">
 <meta property="og:url" content="https://darskod.github.io/c/masalalar/">
 <meta property="og:image" content="https://darskod.github.io/c/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230067b1'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='25' font-weight='800' text-anchor='middle' fill='%23ffc20e'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
@@ -16,24 +16,48 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..800&family=Sofia+Sans+Condensed:wght@500..800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
-<link rel="stylesheet" href="../metro.css?v=202701012355">
-<link rel="stylesheet" href="masalalar.css?v=202701012355">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-<script defer src="data.js?v=202701012355"></script>
-<script defer src="masalalar.js?v=202701012355"></script>
+<link rel="stylesheet" href="../metro.css?v=202701020050">
+<link rel="stylesheet" href="masalalar.css?v=202701020050">
 </head>
 <body>
 <header class="ms-tepa">
     <a class="ms-uy" href="../"><img src="../kiut-logo.png" alt="" width="34" height="40"><span>Darslikka qaytiş</span></a>
-    <div class="ms-til" role="group" aria-label="Dasturlaş tili">
-        <button type="button" data-til="c">C</button><button type="button" data-til="cpp">C++</button>
-    </div>
     <button type="button" class="ms-tun" id="tun">Tungi rejim</button>
 </header>
-<div class="ms-tana">
-    <nav class="ms-yol" id="yol" aria-label="Mavzular"></nav>
-    <main id="asosiy" tabindex="-1"><noscript>Masalalarni köriş uçun brauzerda JavaScript yoqilgan bölişi kerak.</noscript></main>
-</div>
+<main>
+    <h1>Masalalar töplami</h1>
+    <p class="ms-haqida">Özingiz örganayotgan til kitobini tanlang. Mavzular va masalalar ikkalasida bir xil tartibda, nazariya va namunalar esa şu tilga moslangan.</p>
+    <div class="ms-kitoblar">
+        <section class="y1" aria-labelledby="k1">
+            <h2 id="k1">C</h2>
+            <p>215 bet, PDF</p>
+            <a class="ms-och" href="c-masalalar-toplami.pdf">C kitobini oçiş</a>
+            <a href="c-masalalar-toplami.pdf" download="C masalalar toplami.pdf">Yuklab oliş</a>
+        </section>
+        <section class="y2" aria-labelledby="k2">
+            <h2 id="k2">C++</h2>
+            <p>216 bet, PDF</p>
+            <a class="ms-och" href="cpp-masalalar-toplami.pdf">C++ kitobini oçiş</a>
+            <a href="cpp-masalalar-toplami.pdf" download="C++ masalalar toplami.pdf">Yuklab oliş</a>
+        </section>
+    </div>
+    <div class="ms-qoida">
+        <h2>Qaysi masalani işlayman?</h2>
+        <p>Har bir mavzudan guruh röyxatidagi raqamingizga mos 1 ta oson va 1 ta örtaça masalani yeçasiz. Masalan, röyxatda 7-örinda bölsangiz, 7-oson va 7-örtaça masala sizniki. Raqamingiz 30 dan katta bölsa, undan 30 ni ayiring.</p>
+        <p>Oson masala 1 ball, örtaça masala 1 ball: har bir mavzudan 2 ball olasiz.</p>
+    </div>
+</main>
+<script>
+(() => {
+    const d = document.documentElement, b = document.getElementById("tun");
+    const yoz = () => { b.textContent = d.dataset.theme === "dark" ? "Kunduzgi rejim" : "Tungi rejim"; };
+    b.addEventListener("click", () => {
+        d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("prog_theme", d.dataset.theme); } catch (e) { /* xotira yopiq */ }
+        yoz();
+    });
+    yoz();
+})();
+</script>
 </body>
 </html>
