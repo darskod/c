@@ -92,6 +92,9 @@ body.in-map .app-layout { flex: none; }
 .xarita h1 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1; }
 .xarita > p { margin-top: 10px; max-width: 62ch; color: var(--text-muted); }
 .davom { display: inline-block; background: var(--sariq); color: #14213d; padding: 10px 20px; margin-top: 18px; font-weight: 750; text-decoration: none; }
+.masala-yol { display: inline-block; margin-top: 18px; padding: 8px 18px; border: 2px solid var(--text-color); color: var(--text-color); font-weight: 700; text-decoration: none; }
+.masala-yol:hover { background: var(--bg-soft); text-decoration: underline; text-underline-offset: 4px; }
+.masalalar-qatori { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; } .masalalar-qatori .masala-yol { margin: 0; }
 .davom:hover { text-decoration: underline; text-underline-offset: 4px; }
 .reja { display: block; width: 100%; height: auto; margin-top: 18px; }
 .reja text { font: 600 16px var(--display); fill: var(--text-color); text-anchor: middle; }

@@ -57,7 +57,7 @@ const Metro = (() => {
         const yangi = !oqi(JOY_KEY, "");
         el("metroXarita").innerHTML = `<h1>C va C++ yöl xaritasi</h1>
             <p>Har bir mavzu bitta bekat. 1-semestr oxirgi bekatda 2-semestrga ulanadi, OOP esa strukturalardan boşlanadi.</p>
-            <a class="davom" href="${manzil(sub)}">${yangi ? "Birinçi bekatdan boşlaş" : `Davom etiş: ${escapeHtml(nomi(mod))}`}</a>
+            <a class="davom" href="${manzil(sub)}">${yangi ? "Birinçi bekatdan boşlaş" : `Davom etiş: ${escapeHtml(nomi(mod))}`}</a> <a class="masala-yol" href="masalalar/" data-masala>Masalalar töplami</a>
             ${svg}<div class="tik">${tik}</div>
             <div class="izoh"><span class="b"><i></i>Siz şu yerdasiz</span><span class="a"><i></i>Ötilgan bekat</span><span><i></i>Oldinda</span></div>`;
     }
@@ -81,6 +81,12 @@ const Metro = (() => {
         const m = PROGRAMMING_COURSE.find(x => x.id === currentModuleId), n = sem(m);
         return PROGRAMMING_COURSE.filter(x => sem(x) === n).map(x => `<li class="${holat(x)}"><a href="${manzil(x.subtopics[0])}" title="${escapeHtml(nomi(x))}" aria-label="${escapeHtml(modLabel(x.num) + ": " + nomi(x) + holatSoz(x))}"${x === m ? ' aria-current="true"' : ""}><b>${modLabel(x.num)}</b></a></li>`).join("");
     }
+    // Masalalar töplamidagi mos mavzu: "8-9-10" birikkan bekatda uçta havola, qöşimça bekatlarda yöq
+    function masalaYoli(m) {
+        const s = sem(m);
+        if (s > 2) return "";
+        return `<p class="masalalar-qatori">${modLabel(m.num).split("-").map((k, _, q) => `<a class="masala-yol" href="masalalar/#${s}-${k}" data-masala>${q.length > 1 ? `${k}-mavzu masalalari` : "Şu mavzudan 20 ta masala"}</a>`).join("")}</p>`;
+    }
     function bekatSahifa() {
         const m = PROGRAMMING_COURSE.find(x => x.id === currentModuleId), s = m.subtopics.find(x => x.id === currentSubtopicId) || m.subtopics[0];
         const r = getAllSubtopicsList(), i = r.findIndex(x => x.subId === s.id), n = sem(m);
@@ -91,7 +97,7 @@ const Metro = (() => {
         el("metroBolim").innerHTML = `${m.subtopics.length > 1 ? `<div class="qism">${m.subtopics.map(x => `<a href="${manzil(x)}"${x === s ? ' aria-current="page"' : ""}>${escapeHtml(x.title.uz)}</a>`).join("")}</div>` : ""}
             <nav aria-label="Mavzu bölimlari"><ol>${BOLIM.map(([k, v]) => `<li><button type="button" data-bolim="${k}">${v}</button></li>`).join("")}</ol></nav>`;
         const bor = mavzuOtdi(s);
-        el("metroYakun").innerHTML = `<button type="button" class="otdim" id="otdimBtn" aria-pressed="${bor}">${bor ? "Bekat ötildi" : "Bekatni ötdim"}</button><div class="taxta kichik">${old}${key}</div>`;
+        el("metroYakun").innerHTML = `${masalaYoli(m)}<button type="button" class="otdim" id="otdimBtn" aria-pressed="${bor}">${bor ? "Bekat ötildi" : "Bekatni ötdim"}</button><div class="taxta kichik">${old}${key}</div>`;
         markaz();
         if (!document.body.classList.contains("in-map")) document.title = `${s.title.uz} - C va C++ darsligi`;
     }
@@ -102,6 +108,8 @@ const Metro = (() => {
     function yangilaTasma() { const o = document.querySelector("#metroBosh .tasma ol"); if (o) o.innerHTML = tasma(); }
 
     document.addEventListener("click", e => {
+        const ms = e.target.closest("a[data-masala]");
+        if (ms) { ms.search = currentLanguageMode === "dual" ? "" : "?til=" + currentLanguageMode; return; }
         const b = e.target.closest("[data-bolim], #otdimBtn, [data-xarita]");
         if (!b) return;
         if (b.dataset.bolim) {
