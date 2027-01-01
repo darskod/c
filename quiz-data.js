@@ -11786,2342 +11786,12 @@ const QUIZ_ARENA_DATA = {
       }
     },
     {
-      "id": 16,
-      "moduleId": "module_16",
-      "title": "16-Bosqiç: Strukturalar, enum va union",
-      "desc": "struct, typedef, -> operatori, strukturalar massivi, enum va union.",
-      "icon": "🧱",
-      "requiredXp": 970,
-      "questions": {
-        "c": [
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "14",
-              "7",
-              "13",
-              "Kompilyatsiya xatosi"
-            ],
-            "answer": 0,
-            "explanation": "`q->a = 10` asl `p` ni özgartiradi: 10 + 4 = 14.",
-            "code": "typedef struct { int a, b; } P;\nint main() {\n    P p = {3, 4};\n    P *q = &p;\n    q->a = 10;\n    printf(\"%d\", p.a + p.b);\n    return 0;\n}"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "C tilida struktura turidagi özgaruvçini `typedef` siz qanday e'lon qilinadi?",
-            "options": [
-              "struct Talaba t;",
-              "Talaba t;",
-              "new Talaba t;",
-              "class Talaba t;"
-            ],
-            "answer": 0,
-            "explanation": "C da `typedef` bölmasa, tur nomi `struct Talaba` deb töliq yoziladi.",
-            "code": "struct Talaba { int yosh; };"
-          },
-          {
-            "type": "debug",
-            "q": "Bu kodda qanday xato bor?",
-            "options": [
-              "Struktura e'lonidan keyin ; yöq",
-              "x, y bir qatorda e'lon qilinmaydi",
-              "main da struct sözi ortiqça",
-              "Xato yöq"
-            ],
-            "answer": 0,
-            "explanation": "Struktura e'loni `};` bilan tugaşi şart.",
-            "code": "struct Nuqta {\n    int x, y;\n}\nint main() { struct Nuqta n; return 0; }"
-          },
-          {
-            "type": "debug",
-            "q": "Satr maydoniga qiymat berişning töğri usuli qaysi?",
-            "options": [
-              "strcpy(t.ism, \"Ali\");",
-              "t.ism = \"Ali\";",
-              "t->ism = \"Ali\";",
-              "*t.ism = \"Ali\";"
-            ],
-            "answer": 0,
-            "explanation": "C da massivga `=` bilan satr berib bölmaydi — `strcpy` kerak.",
-            "code": "struct T { char ism[20]; } t;"
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "0 11",
-              "1 11",
-              "0 2",
-              "0 10"
-            ],
-            "answer": 0,
-            "explanation": "A = 0, B = 10, C = 11.",
-            "code": "enum { A, B = 10, C };\nint main() {\n    printf(\"%d %d\", A, C);\n    return 0;\n}"
-          },
-          {
-            "type": "concept",
-            "q": "`union` ning hajmi qanday aniqlanadi?",
-            "options": [
-              "Eng katta maydon hajmiga teng (tekislaş bilan)",
-              "Barça maydonlar yiğindisiga teng",
-              "Doim 8 bayt",
-              "Eng kiçik maydon hajmiga teng"
-            ],
-            "answer": 0,
-            "explanation": "Union maydonlari bitta xotira joyini böliş oladi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "1",
-              "99",
-              "0",
-              "Aniqlanmagan"
-            ],
-            "answer": 0,
-            "explanation": "Struktura qiymat böyiça uzatildi — funksiya nusxani özgartirdi, asl `a.x` 1 bölib qoldi.",
-            "code": "typedef struct { int x; } N;\nvoid f(N n) { n.x = 99; }\nint main() {\n    N a = {1};\n    f(a);\n    printf(\"%d\", a.x);\n    return 0;\n}"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "`p` struktura körsatkiçi bölsa, `p->x` qaysi yozuvga teng?",
-            "options": [
-              "(*p).x",
-              "*p.x",
-              "&p.x",
-              "p.x"
-            ],
-            "answer": 0,
-            "explanation": "`->` — körsatkiçni oçib (`*p`), maydonga (`.x`) murojaat qiliş."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "B",
-              "A",
-              "C",
-              "95"
-            ],
-            "answer": 0,
-            "explanation": "Eng katta ball 95 — \"B\" da.",
-            "code": "typedef struct { char nom[10]; int ball; } T;\nint main() {\n    T g[3] = {{\"A\", 70}, {\"B\", 95}, {\"C\", 80}};\n    int k = 0;\n    for (int i = 1; i < 3; i++)\n        if (g[i].ball > g[k].ball) k = i;\n    printf(\"%s\", g[k].nom);\n    return 0;\n}"
-          },
-          {
-            "type": "concept",
-            "q": "C99 da strukturani nomli maydonlar bilan boşlaş qanday yoziladi?",
-            "options": [
-              "T t = { .yosh = 19, .ball = 90 };",
-              "T t = { yosh: 19, ball: 90 };",
-              "T t(yosh = 19, ball = 90);",
-              "T t = [19, 90];"
-            ],
-            "answer": 0,
-            "explanation": "C99 dagi designated initializer: `.maydon = qiymat`."
-          }
-        ],
-        "cpp": [
-          {
-            "type": "multiple_choice",
-            "q": "C++ da struktura özgaruvçisini e'lon qilişda `struct` sözi kerakmi?",
-            "options": [
-              "Yöq: Talaba t; yetarli",
-              "Ha, doim şart",
-              "Faqat global özgaruvçilar uçun",
-              "Faqat massivlar uçun"
-            ],
-            "answer": 0,
-            "explanation": "C++ da struktura nomi töğridan-töğri tur nomi böladi.",
-            "code": "struct Talaba { string ism; };"
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "56",
-              "66",
-              "55",
-              "65"
-            ],
-            "answer": 0,
-            "explanation": "`b` — `a` ning nusxasi. a.x = 5, b.x = 6.",
-            "code": "struct S { int x = 5; };\nint main() {\n    S a;\n    S b = a;\n    b.x++;\n    cout << a.x << b.x;\n}"
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "14",
-              "7",
-              "0",
-              "Kompilyatsiya xatosi"
-            ],
-            "answer": 0,
-            "explanation": "Havola orqali uzatilgan — asl obyekt özgaradi: 14.",
-            "code": "struct P { int v; };\nvoid f(P &p) { p.v *= 2; }\nint main() {\n    P a{7};\n    f(a);\n    cout << a.v;\n}"
-          },
-          {
-            "type": "concept",
-            "q": "C++ da `struct` va `class` ning asosiy farqi nimada?",
-            "options": [
-              "struct da a'zolar standart holda public, class da private",
-              "struct da metod bölmaydi",
-              "class meros ololmaydi",
-              "Heç qanday farq yöq"
-            ],
-            "answer": 0,
-            "explanation": "Yagona farq — standart kiriş huquqi (va standart meros turi)."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "`enum class Rang { QIZIL, KOK };` qiymatiga töğri murojaat:",
-            "options": [
-              "Rang::QIZIL",
-              "QIZIL",
-              "Rang.QIZIL",
-              "enum::QIZIL"
-            ],
-            "answer": 0,
-            "explanation": "`enum class` nomlari faqat tur nomi bilan yoziladi."
-          },
-          {
-            "type": "debug",
-            "q": "Bu qator nima uçun xato?",
-            "options": [
-              "enum class int ga öz-özidan aylanmaydi — static_cast<int> kerak",
-              "Kun::SESH mavjud emas",
-              "enum class da qiymat bölmaydi",
-              "Xato yöq"
-            ],
-            "answer": 0,
-            "explanation": "`int n = static_cast<int>(Kun::SESH);` deb yoziş kerak.",
-            "code": "enum class Kun { DUSH, SESH };\nint n = Kun::SESH;"
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "170",
-              "90",
-              "80",
-              "2"
-            ],
-            "answer": 0,
-            "explanation": "80 + 90 = 170.",
-            "code": "struct T { string ism; int ball; };\nint main() {\n    T g[] = {{\"Ali\", 80}, {\"Vali\", 90}};\n    int s = 0;\n    for (const T &t : g) s += t.ball;\n    cout << s;\n}"
-          },
-          {
-            "type": "concept",
-            "q": "Katta strukturani funksiyaga özgartirmasdan uzatişning eng yaxşi usuli:",
-            "options": [
-              "const T &",
-              "T (qiymat böyiça)",
-              "T *",
-              "T &&"
-            ],
-            "answer": 0,
-            "explanation": "`const &` nusxa olmaydi va özgartirişdan himoya qiladi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "4",
-              "5",
-              "1",
-              "8"
-            ],
-            "answer": 0,
-            "explanation": "Union hajmi eng katta maydonga (int — 4 bayt) teng.",
-            "code": "union U { int i; char c; };\nint main() {\n    cout << sizeof(U);\n}"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "C++ strukturasi içida nima bölişi mumkin?",
-            "options": [
-              "Maydonlar, metodlar va konstruktorlar",
-              "Faqat maydonlar",
-              "Faqat int maydonlar",
-              "Faqat static maydonlar"
-            ],
-            "answer": 0,
-            "explanation": "C++ da struct — deyarli klassning özi."
-          }
-        ],
-        "dual": [
-          {
-            "type": "dual_diff",
-            "q": "Satr maydoniga qiymat beriş: C va C++ farqi",
-            "options": [
-              "C da strcpy, C++ string da oddiy = işlaydi",
-              "Ikkalasida ham = işlaydi",
-              "Ikkalasida ham strcpy kerak",
-              "C++ da satr maydoni bölmaydi"
-            ],
-            "answer": 0,
-            "explanation": "C massivlariga `=` bilan satr berib bölmaydi, `std::string` esa bunga ruxsat beradi.",
-            "code": "// C:   char ism[20];  strcpy(t.ism, \"Ali\");\n// C++: string ism;    t.ism = \"Ali\";"
-          },
-          {
-            "type": "dual_diff",
-            "q": "Struktura özgaruvçisini e'lon qiliş",
-            "options": [
-              "C: struct Talaba t;  C++: Talaba t;",
-              "Ikkalasida: Talaba t;",
-              "Ikkalasida: struct t;",
-              "C: Talaba t;  C++: struct Talaba t;"
-            ],
-            "answer": 0,
-            "explanation": "C da `typedef` bölmasa `struct` sözi şart, C++ da esa yöq.",
-            "code": "struct Talaba { int yosh; };"
-          },
-          {
-            "type": "dual_diff",
-            "q": "Funksiya strukturani özgartirişi uçun nima uzatiladi?",
-            "options": [
-              "C: körsatkiç (T *p, f(&t));  C++: havola ham bölişi mumkin (T &p, f(t))",
-              "Ikkalasida faqat qiymat",
-              "C da havola, C++ da körsatkiç",
-              "Ikkalasida faqat global özgaruvçi"
-            ],
-            "answer": 0,
-            "explanation": "C da havola yöq, şuning uçun manzil uzatiladi."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "`typedef struct { ... } Nuqta;` nima qiladi?",
-            "options": [
-              "Nomsiz strukturaga Nuqta degan qisqa nom beradi",
-              "Yangi özgaruvçi yaratadi",
-              "Strukturani öçiradi",
-              "Faqat C++ da işlaydi"
-            ],
-            "answer": 0,
-            "explanation": "Endi C da ham `Nuqta n;` yoziş mumkin."
-          },
-          {
-            "type": "dual_diff",
-            "q": "enum farqi",
-            "options": [
-              "C++ enum class uçun static_cast<int>(Rang::QIZIL) kerak",
-              "Ikkalasida int x = QIZIL;",
-              "C++ da enum yöq",
-              "C da enum class bor"
-            ],
-            "answer": 0,
-            "explanation": "`enum class` qat'iy turli, C enum esa oddiy int.",
-            "code": "// C:   enum Rang { QIZIL };      int x = QIZIL;\n// C++: enum class Rang { QIZIL };  int x = ???;"
-          },
-          {
-            "type": "concept",
-            "q": "`p->x` va `(*p).x` haqida töğri gap:",
-            "options": [
-              "Ikkala tilda ham bir xil ma'noda",
-              "Faqat C++ da işlaydi",
-              "Faqat C da işlaydi",
-              "Ular har xil natija beradi"
-            ],
-            "answer": 0,
-            "explanation": "`->` C va C++ da bir xil."
-          },
-          {
-            "type": "predict_output",
-            "q": "Ikkala tilda ham kod nima çiqaradi?",
-            "options": [
-              "12",
-              "9",
-              "6",
-              "8"
-            ],
-            "answer": 0,
-            "explanation": "Tekislaş (padding): 4 + 1 (+3) + 4 = 12.",
-            "code": "struct S { int a; char b; int c; };\n// sizeof(int) == 4\nprintf(\"%zu\", sizeof(struct S));   // C++: cout << sizeof(S);"
-          },
-          {
-            "type": "dual_diff",
-            "q": "C++ strukturasi C strukturasidan nimasi bilan boy?",
-            "options": [
-              "Metodlar, konstruktorlar va kiriş huquqlari (private/public) bölişi mumkin",
-              "Faqat köproq maydon siğadi",
-              "Heç narsasi bilan",
-              "Faqat enum saqlaydi"
-            ],
-            "answer": 0,
-            "explanation": "C++ da struct klass imkoniyatlariga ega."
-          },
-          {
-            "type": "concept",
-            "q": "Tegli union (tagged union) nima?",
-            "options": [
-              "Qaysi maydon faolligini bildiruvçi enum + union juftligi",
-              "Faqat bitta maydonli union",
-              "Nomli union",
-              "Massivli union"
-            ],
-            "answer": 0,
-            "explanation": "Teg (enum) union içida hozir qaysi ma'lumot borligini aytadi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Strukturalar massivini aylanib çiqiş",
-            "options": [
-              "C++ da range-for bilan nusxasiz yuriş mumkin",
-              "C da ham range-for bor",
-              "C++ da indeks bilan yurib bölmaydi",
-              "Ikkalasi ham xato"
-            ],
-            "answer": 0,
-            "explanation": "Range-for C++11 dan beri bor, C da faqat indeksli sikl.",
-            "code": "// C:   for (int i = 0; i < n; i++) g[i].ball\n// C++: for (const T &t : g) t.ball"
-          }
-        ]
-      }
-    },
-    {
-      "id": 17,
-      "moduleId": "module_17",
-      "title": "17-Bosqiç: Dinamik xotira",
-      "desc": "malloc, calloc, realloc, free, new/delete, vector, xotira oqişi.",
-      "icon": "🧠",
-      "requiredXp": 1040,
-      "questions": {
-        "c": [
-          {
-            "type": "multiple_choice",
-            "q": "`malloc` qaysi sarlavha faylida e'lon qilingan?",
-            "options": [
-              "<stdlib.h>",
-              "<stdio.h>",
-              "<string.h>",
-              "<math.h>"
-            ],
-            "answer": 0,
-            "explanation": "malloc, calloc, realloc va free — `<stdlib.h>` da."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "12",
-              "6",
-              "246",
-              "Aniqlanmagan"
-            ],
-            "answer": 0,
-            "explanation": "2 + 4 + 6 = 12.",
-            "code": "int *a = malloc(3 * sizeof(int));\na[0] = 2; a[1] = 4; a[2] = 6;\nint s = 0;\nfor (int i = 0; i < 3; i++) s += a[i];\nprintf(\"%d\", s);\nfree(a);"
-          },
-          {
-            "type": "concept",
-            "q": "`malloc` xotira ajrata olmasa nima qaytaradi?",
-            "options": [
-              "NULL",
-              "0 baytli blok",
-              "-1",
-              "Dasturni töxtatadi"
-            ],
-            "answer": 0,
-            "explanation": "Natijani doim `NULL` bilan tekşiriş kerak."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "`calloc(5, sizeof(int))` va `malloc(5 * sizeof(int))` farqi:",
-            "options": [
-              "calloc xotirani 0 bilan töldiradi",
-              "malloc 0 bilan töldiradi",
-              "calloc 5 bayt ajratadi",
-              "Farqi yöq"
-            ],
-            "answer": 0,
-            "explanation": "malloc dagi qiymatlar tasodifiy, calloc dagi — nol."
-          },
-          {
-            "type": "debug",
-            "q": "Bu kodda qanday xato bor?",
-            "options": [
-              "10 ta int emas, 10 bayt ajratilgan — sizeof(int) ga köpaytiriş kerak",
-              "malloc 10 dan katta bölmaydi",
-              "a[i] = i notöğri",
-              "Xato yöq"
-            ],
-            "answer": 0,
-            "explanation": "Töğrisi: `malloc(10 * sizeof(int))`.",
-            "code": "int *a = malloc(10);\nfor (int i = 0; i < 10; i++) a[i] = i;"
-          },
-          {
-            "type": "debug",
-            "q": "Bu kodda qanday xavf bor?",
-            "options": [
-              "realloc NULL qaytarsa, eski xotira manzili yöqoladi (oqiş)",
-              "realloc kiçraytirib bölmaydi",
-              "realloc ma'lumotni öçiradi",
-              "Xavf yöq"
-            ],
-            "answer": 0,
-            "explanation": "Natijani avval vaqtinçalik özgaruvçiga olib, keyin tekşiriş kerak.",
-            "code": "p = realloc(p, 1000 * sizeof(int));"
-          },
-          {
-            "type": "concept",
-            "q": "Xotira oqişi (memory leak) nima?",
-            "options": [
-              "Ajratilgan xotira free qilinmasdan unga yöl yöqolişi",
-              "Stek töliq tölişi",
-              "Massiv çegarasidan çiqiş",
-              "Fayl yopilmasligi"
-            ],
-            "answer": 0,
-            "explanation": "Bunday xotira dastur tugagunça band qoladi."
-          },
-          {
-            "type": "debug",
-            "q": "`free(p);` dan keyin `p` bilan nima qiliş tavsiya etiladi?",
-            "options": [
-              "p = NULL; qiliş",
-              "*p = 0; qiliş",
-              "Yana free(p) qiliş",
-              "Heç narsa"
-            ],
-            "answer": 0,
-            "explanation": "Osilib qolgan körsatkiçdan himoya: `p = NULL`."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "0 5",
-              "5 5",
-              "0 0",
-              "Tasodifiy"
-            ],
-            "answer": 0,
-            "explanation": "calloc nol beradi: a[0] = 0, a[2] = 0 + 5.",
-            "code": "int *a = calloc(3, sizeof(int));\na[2] += 5;\nprintf(\"%d %d\", a[0], a[2]);\nfree(a);"
-          },
-          {
-            "type": "concept",
-            "q": "Stek va uyum (heap) farqi:",
-            "options": [
-              "Stekdagi lokal özgaruvçilar avtomatik tozalanadi, heap xotirasi qölda qaytariladi",
-              "Heap avtomatik tozalanadi",
-              "Stek faqat global özgaruvçilar uçun",
-              "Farqi yöq"
-            ],
-            "answer": 0,
-            "explanation": "Heap xotirasining umri free çaqirilgunça davom etadi."
-          }
-        ],
-        "cpp": [
-          {
-            "type": "multiple_choice",
-            "q": "`int *p = new int[5];` bilan olingan xotira qanday qaytariladi?",
-            "options": [
-              "delete[] p;",
-              "delete p;",
-              "free(p);",
-              "p.clear();"
-            ],
-            "answer": 0,
-            "explanation": "new[] ↔ delete[]."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "4 16",
-              "4 9",
-              "3 16",
-              "16 4"
-            ],
-            "answer": 0,
-            "explanation": "4 ta element: 1, 4, 9, 16; v[3] = 16.",
-            "code": "vector<int> v;\nfor (int i = 1; i <= 4; i++) v.push_back(i * i);\ncout << v.size() << \" \" << v[3];"
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "10",
-              "7",
-              "3",
-              "Manzil"
-            ],
-            "answer": 0,
-            "explanation": "`new int(7)` — 7 qiymatli bitta int.",
-            "code": "int *p = new int(7);\n*p += 3;\ncout << *p;\ndelete p;"
-          },
-          {
-            "type": "concept",
-            "q": "`new int[5]()` va `new int[5]` farqi:",
-            "options": [
-              "() bölsa elementlar 0 bilan boşlanadi",
-              "() bölsa 6 ta element",
-              "Farqi yöq",
-              "() — xato"
-            ],
-            "answer": 0,
-            "explanation": "Qavslar qiymat bilan boşlaşni (value-initialization) bildiradi."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Qaysi aqlli körsatkiç xotirani avtomatik qaytaradi va nusxalanmaydi?",
-            "options": [
-              "unique_ptr",
-              "int*",
-              "void*",
-              "nullptr"
-            ],
-            "answer": 0,
-            "explanation": "`unique_ptr` doiradan çiqqanda delete ni özi çaqiradi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "93",
-              "73",
-              "94",
-              "63"
-            ],
-            "answer": 0,
-            "explanation": "7 olib taşlandi, 9 qöşildi: {5, 6, 9}.",
-            "code": "vector<int> v = {5, 6, 7};\nv.pop_back();\nv.push_back(9);\ncout << v.back() << v.size();"
-          },
-          {
-            "type": "debug",
-            "q": "Bu kodda qanday xato bor?",
-            "options": [
-              "Massiv uçun delete[] bölişi kerak",
-              "new int[10] notöğri",
-              "delete kerak emas",
-              "Xato yöq"
-            ],
-            "answer": 0,
-            "explanation": "new[] bilan olingan xotira delete[] bilan qaytariladi.",
-            "code": "int *a = new int[10];\n// ...\ndelete a;"
-          },
-          {
-            "type": "concept",
-            "q": "`vector` ning `size()` va `capacity()` farqi:",
-            "options": [
-              "size — elementlar soni, capacity — ajratilgan joy",
-              "Ikkalasi bir xil",
-              "capacity — elementlar soni",
-              "size — baytlar soni"
-            ],
-            "answer": 0,
-            "explanation": "capacity ≥ size; joy tugasa vector kattalaşadi."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "`vector` xotirasini kim qaytaradi?",
-            "options": [
-              "vector özi (destruktorida)",
-              "Dasturçi delete[] bilan",
-              "Dasturçi free bilan",
-              "Heç kim — oqadi"
-            ],
-            "answer": 0,
-            "explanation": "vector — RAII: obyekt yöq bölganda xotira qaytariladi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "42 yöq",
-              "42 bor",
-              "0 yöq",
-              "Kompilyatsiya xatosi"
-            ],
-            "answer": 0,
-            "explanation": "`reset()` xotirani qaytaradi va körsatkiçni böşatadi.",
-            "code": "auto p = make_unique<int>(42);\ncout << *p << \" \";\np.reset();\ncout << (p ? \"bor\" : \"yöq\");"
-          }
-        ],
-        "dual": [
-          {
-            "type": "dual_diff",
-            "q": "Dinamik massiv: C va C++",
-            "options": [
-              "C da malloc/free, C++ da new/delete[]",
-              "Ikkalasida new/delete",
-              "Ikkalasida malloc/free majburiy",
-              "C++ da dinamik massiv yöq"
-            ],
-            "answer": 0,
-            "explanation": "C++ da malloc ham işlaydi, lekin new/delete (yoki vector) afzal.",
-            "code": "// C:   int *a = malloc(n * sizeof(int));  free(a);\n// C++: int *a = new int[n];               delete[] a;"
-          },
-          {
-            "type": "dual_diff",
-            "q": "C++ dagi `vector` ning C dagi eng yaqin muqobili:",
-            "options": [
-              "malloc + realloc bilan qölda boşqariladigan massiv",
-              "Oddiy statik massiv",
-              "union",
-              "enum"
-            ],
-            "answer": 0,
-            "explanation": "C da ösuvçi massivni realloc bilan özimiz yasaymiz."
-          },
-          {
-            "type": "concept",
-            "q": "`malloc` bilan olingan xotirani `delete` bilan qaytariş mumkinmi?",
-            "options": [
-              "Yöq: malloc ↔ free, new ↔ delete juftligi buzilmasligi kerak",
-              "Ha, farqi yöq",
-              "Faqat C da",
-              "Faqat massivlar uçun"
-            ],
-            "answer": 0,
-            "explanation": "Ajratiş va qaytariş usullarini aralaştiriş aniqlanmagan xatti-harakat."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Bitta strukturani dinamik yaratiş",
-            "options": [
-              "new xotira ajratadi va konstruktorni çaqiradi, malloc faqat bayt ajratadi",
-              "Ikkalasi bir xil",
-              "malloc konstruktorni çaqiradi",
-              "new faqat massiv uçun"
-            ],
-            "answer": 0,
-            "explanation": "Şuning uçun C++ obyektlari uçun new işlatiladi.",
-            "code": "// C:   T *p = malloc(sizeof(T));\n// C++: T *p = new T{...};"
-          },
-          {
-            "type": "dual_diff",
-            "q": "Xotira yetmasa nima böladi?",
-            "options": [
-              "C malloc NULL qaytaradi, C++ new esa bad_alloc istisnosini otadi",
-              "Ikkalasi NULL qaytaradi",
-              "Ikkalasi istisno otadi",
-              "Ikkalasida dastur jim davom etadi"
-            ],
-            "answer": 0,
-            "explanation": "C++ da `new (nothrow)` deb yozilsa ham nullptr qaytaradi."
-          },
-          {
-            "type": "predict_output",
-            "q": "C dagi bu kod nima çiqaradi? (C++ da vector bilan xuddi şunday)",
-            "options": [
-              "5 8",
-              "5 5",
-              "5 4",
-              "4 8"
-            ],
-            "answer": 0,
-            "explanation": "Siğim 2 → 4 → 8, elementlar 5 ta.",
-            "code": "int cap = 2, n = 0;\nint *a = malloc(cap * sizeof(int));\nfor (int x = 1; x <= 5; x++) {\n    if (n == cap) { cap *= 2; a = realloc(a, cap * sizeof(int)); }\n    a[n++] = x;\n}\nprintf(\"%d %d\", n, cap);"
-          },
-          {
-            "type": "concept",
-            "q": "Osilib qolgan körsatkiç (dangling pointer) nima?",
-            "options": [
-              "Qaytarilgan (free/delete) xotirani körsatib turgan körsatkiç",
-              "NULL körsatkiç",
-              "Hali ajratilmagan körsatkiç",
-              "Massiv nomi"
-            ],
-            "answer": 0,
-            "explanation": "Unga murojaat qiliş aniqlanmagan xatti-harakat."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Xotirani avtomatik qaytariş vositasi:",
-            "options": [
-              "C da yöq (qölda free); C++ da unique_ptr, vector, destruktorlar",
-              "C da garbage collector bor",
-              "Ikkalasida ham yöq",
-              "C++ da faqat free"
-            ],
-            "answer": 0,
-            "explanation": "C++ RAII tamoyili tufayli xotira obyekt bilan birga qaytariladi."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Ikki marta `free(p)` qiliş (double free) nimaga olib keladi?",
-            "options": [
-              "Dastur buzilişi yoki xavfsizlik zaifligi",
-              "Heç narsa",
-              "Xotira 2 marta böşaydi",
-              "p NULL böladi"
-            ],
-            "answer": 0,
-            "explanation": "Şuning uçun free dan keyin p = NULL qilinadi (free(NULL) xavfsiz)."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Hajmni aniqlaş: C da `n * sizeof(int)`, C++ da `new int[n]` — nima uçun C++ da sizeof yozilmaydi?",
-            "options": [
-              "new turni biladi va hajmni özi hisoblaydi",
-              "C++ da int 1 bayt",
-              "sizeof C++ da yöq",
-              "new doim 1 bayt ajratadi"
-            ],
-            "answer": 0,
-            "explanation": "new — operator, u T turining hajmini özi qöyadi."
-          }
-        ]
-      }
-    },
-    {
-      "id": 18,
-      "moduleId": "module_18",
-      "title": "18-Bosqiç: Fayllar bilan işlaş",
-      "desc": "fopen rejimlari, fprintf/fscanf/fgets, fstream, ikkilik fayllar, fseek.",
-      "icon": "📁",
-      "requiredXp": 1110,
-      "questions": {
-        "c": [
-          {
-            "type": "multiple_choice",
-            "q": "Faylni öqiş uçun qaysi rejim işlatiladi?",
-            "options": [
-              "r",
-              "w",
-              "a",
-              "x"
-            ],
-            "answer": 0,
-            "explanation": "\"r\" — read (öqiş).",
-            "code": "FILE *f = fopen(\"a.txt\", \"___\");"
-          },
-          {
-            "type": "concept",
-            "q": "`\"w\"` rejimida mavjud fayl oçilsa nima böladi?",
-            "options": [
-              "Eski mazmuni öçirilib, fayl böş holda oçiladi",
-              "Oxiriga qöşiladi",
-              "Xato beradi",
-              "Faqat öqiş mumkin"
-            ],
-            "answer": 0,
-            "explanation": "Qöşiş uçun \"a\" kerak."
-          },
-          {
-            "type": "debug",
-            "q": "Bu kodda nima yetişmaydi?",
-            "options": [
-              "f == NULL tekşiruvi",
-              "fclose oldin çaqirilişi",
-              "& belgisi ortiqça",
-              "Heç narsa"
-            ],
-            "answer": 0,
-            "explanation": "Fayl oçilmasa f = NULL va fscanf dasturni yiqitadi.",
-            "code": "FILE *f = fopen(\"data.txt\", \"r\");\nfscanf(f, \"%d\", &n);"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Faylga formatlangan matn yozadigan funksiya:",
-            "options": [
-              "fprintf",
-              "printf",
-              "fscanf",
-              "fopen"
-            ],
-            "answer": 0,
-            "explanation": "fprintf(f, ...) — printf ning fayl versiyasi."
-          },
-          {
-            "type": "predict_output",
-            "q": "`fscanf` muvaffaqiyatli 2 ta qiymat öqisa nima qaytaradi?",
-            "options": [
-              "2",
-              "1",
-              "0",
-              "EOF"
-            ],
-            "answer": 0,
-            "explanation": "fscanf öqilgan qiymatlar sonini qaytaradi; fayl tugasa EOF.",
-            "code": "int k = fscanf(f, \"%s %d\", ism, &ball);"
-          },
-          {
-            "type": "concept",
-            "q": "`fgets(q, 100, f)` qanday işlaydi?",
-            "options": [
-              "Qatorni (\\n bilan birga) köpi bilan 99 belgigaça öqiydi",
-              "Faqat bitta sözni öqiydi",
-              "100 ta qatorni öqiydi",
-              "Faylni öçiradi"
-            ],
-            "answer": 0,
-            "explanation": "Oxiriga '\\0' qöşadi; fayl tugasa NULL qaytaradi."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Ikkilik faylga struktura yozadigan funksiya:",
-            "options": [
-              "fwrite",
-              "fprintf",
-              "fputs",
-              "fputc"
-            ],
-            "answer": 0,
-            "explanation": "fwrite(manzil, hajm, soni, f) baytlarni bevosita yozadi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Har bir yozuv 12 bayt. `fseek(f, 2 * 12, SEEK_SET)` dan keyin `fread` qaysi yozuvni öqiydi?",
-            "options": [
-              "3-yozuvni (indeks 2)",
-              "2-yozuvni",
-              "1-yozuvni",
-              "Oxirgisini"
-            ],
-            "answer": 0,
-            "explanation": "24 bayt — oldindagi 2 ta yozuv ötkazib yuborildi."
-          },
-          {
-            "type": "debug",
-            "q": "Bu sikl nima uçun oxirgi qatorni ikki marta çiqarişi mumkin?",
-            "options": [
-              "feof faqat öqiş muvaffaqiyatsiz bölgandan keyin rost böladi — fgets natijasini tekşiriş kerak",
-              "fgets 2 marta öqiydi",
-              "printf xato",
-              "Bunday bölmaydi"
-            ],
-            "answer": 0,
-            "explanation": "Töğrisi: `while (fgets(q, 100, f) != NULL)`.",
-            "code": "while (!feof(f)) {\n    fgets(q, 100, f);\n    printf(\"%s\", q);\n}"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Faylni yopadigan funksiya:",
-            "options": [
-              "fclose",
-              "fend",
-              "close",
-              "fstop"
-            ],
-            "answer": 0,
-            "explanation": "fclose buferdagi ma'lumotni yozib, faylni yopadi."
-          }
-        ],
-        "cpp": [
-          {
-            "type": "multiple_choice",
-            "q": "Faylga yoziş uçun qaysi C++ oqim klassi işlatiladi?",
-            "options": [
-              "ofstream",
-              "ifstream",
-              "istream",
-              "cin"
-            ],
-            "answer": 0,
-            "explanation": "o — output (çiqiş), i — input (kiriş)."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Fayl oxiriga qöşiş uçun bayroq:",
-            "options": [
-              "ios::app",
-              "ios::in",
-              "ios::trunc",
-              "ios::end"
-            ],
-            "answer": 0,
-            "explanation": "app — append.",
-            "code": "ofstream f(\"log.txt\", ___);"
-          },
-          {
-            "type": "predict_output",
-            "q": "Fayl \"5 7 9\" ni saqlaydi. Kod nima çiqaradi?",
-            "options": [
-              "21",
-              "5",
-              "9",
-              "579"
-            ],
-            "answer": 0,
-            "explanation": "Sikl barça sonlarni öqiydi: 5 + 7 + 9.",
-            "code": "ifstream in(\"s.txt\");\nint x, s = 0;\nwhile (in >> x) s += x;\ncout << s;"
-          },
-          {
-            "type": "concept",
-            "q": "`ofstream` obyektini yopiş uçun nima qiliş kerak?",
-            "options": [
-              "Doiradan çiqqanda özi yopiladi (xohlasa close())",
-              "Albatta fclose çaqiriş",
-              "delete qiliş",
-              "Heç qaçon yopilmaydi"
-            ],
-            "answer": 0,
-            "explanation": "Destruktor faylni yopadi — RAII."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Fayldan butun qatorni öqiş:",
-            "options": [
-              "getline(in, qator)",
-              "in >> qator",
-              "in.get(qator)",
-              "fgets(in, qator)"
-            ],
-            "answer": 0,
-            "explanation": "`>>` faqat bitta sözni (probelgaça) öqiydi."
-          },
-          {
-            "type": "debug",
-            "q": "Fayl oçilganini qanday tekşiramiz?",
-            "options": [
-              "if (!in) { ... }",
-              "if (in == NULL)",
-              "if (in.size() == 0)",
-              "Tekşirib bölmaydi"
-            ],
-            "answer": 0,
-            "explanation": "Oqim xato holatida bölsa `!in` rost böladi.",
-            "code": "ifstream in(\"yoq.txt\");"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Ikkilik rejimda oçiş bayroği:",
-            "options": [
-              "ios::binary",
-              "ios::bin",
-              "ios::raw",
-              "ios::byte"
-            ],
-            "answer": 0,
-            "explanation": "Masalan: `ofstream out(\"a.bin\", ios::binary);`."
-          },
-          {
-            "type": "concept",
-            "q": "`out.write(...)` qanday turdagi manzil oladi?",
-            "options": [
-              "const char* (reinterpret_cast bilan aylantiriladi)",
-              "int*",
-              "string",
-              "void"
-            ],
-            "answer": 0,
-            "explanation": "`out.write(reinterpret_cast<const char*>(&obj), sizeof obj);`."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "fstream da öqiş joyini siljituvçi metod:",
-            "options": [
-              "seekg",
-              "seekp",
-              "tellp",
-              "move"
-            ],
-            "answer": 0,
-            "explanation": "g — get (öqiş), p — put (yoziş)."
-          },
-          {
-            "type": "debug",
-            "q": "Nima uçun `std::string` maydonli strukturani `write` bilan bayt-bayt yoziş notöğri?",
-            "options": [
-              "string içida matnga körsatkiç saqlanadi — faylga matn emas, manzil yoziladi",
-              "string yozib bölmaydi",
-              "write faqat int yozadi",
-              "Notöğri emas"
-            ],
-            "answer": 0,
-            "explanation": "Bunday holatda maydonlarni alohida, matn sifatida yoziş kerak."
-          }
-        ],
-        "dual": [
-          {
-            "type": "dual_diff",
-            "q": "Faylga yoziş: C va C++",
-            "options": [
-              "C++ da oqim operatori << va avtomatik yopiliş",
-              "Ikkalasi bir xil sintaksis",
-              "C++ da faylga yozib bölmaydi",
-              "C da << işlaydi"
-            ],
-            "answer": 0,
-            "explanation": "C++ oqimlari cout bilan bir xil işlaydi.",
-            "code": "// C:   FILE *f = fopen(\"a.txt\", \"w\"); fprintf(f, \"%d\", x); fclose(f);\n// C++: ofstream f(\"a.txt\"); f << x;"
-          },
-          {
-            "type": "dual_diff",
-            "q": "Qatorni öqiş: C dagi `fgets` ning C++ muqobili:",
-            "options": [
-              "getline",
-              "cin >>",
-              "read",
-              "gets"
-            ],
-            "answer": 0,
-            "explanation": "getline qatorni \\n siz öqiydi, fgets esa \\n ni ham saqlaydi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Fayl oçilmaganini tekşiriş",
-            "options": [
-              "C: if (f == NULL);  C++: if (!in)",
-              "Ikkalasida: if (f == NULL)",
-              "Ikkalasida: if (!f.open)",
-              "Tekşiriş kerak emas"
-            ],
-            "answer": 0,
-            "explanation": "Ikkala tilda ham tekşiriş muhim."
-          },
-          {
-            "type": "concept",
-            "q": "Matnli va ikkilik fayl farqi:",
-            "options": [
-              "Matnli — inson öqiydigan belgilar, ikkilik — xotiradagi baytlar",
-              "Ikkilik faqat 0 va 1 harflari",
-              "Farqi yöq",
-              "Matnli fayl kattaroq bölmaydi"
-            ],
-            "answer": 0,
-            "explanation": "Ikkilik yoziş tez va ixçam, lekin matn muharririda öqib bölmaydi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Qöşiş rejimi",
-            "options": [
-              "C: \"a\"; C++: ios::app",
-              "C: \"w\"; C++: ios::out",
-              "C: \"r+\"; C++: ios::in",
-              "C: \"x\"; C++: ios::ate"
-            ],
-            "answer": 0,
-            "explanation": "Ikkalasi ham faylning oxiriga yozadi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Ikkilik yoziş: C `fwrite` ning C++ muqobili:",
-            "options": [
-              "ostream::write",
-              "operator<<",
-              "getline",
-              "put"
-            ],
-            "answer": 0,
-            "explanation": "`out.write(ptr, n)` — n baytni yozadi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Ikkala tilda ham: \"10 20 x 30\" faylidan sonlarni öqiş sikli neçta sonni öqiydi?",
-            "options": [
-              "2",
-              "3",
-              "4",
-              "0"
-            ],
-            "answer": 0,
-            "explanation": "\"x\" son emas — öqiş töxtaydi; faqat 10 va 20 öqiladi.",
-            "code": "// C:   while (fscanf(f, \"%d\", &n) == 1) k++;\n// C++: while (in >> n) k++;"
-          },
-          {
-            "type": "dual_diff",
-            "q": "Faylni yopiş",
-            "options": [
-              "C da fclose qölda, C++ oqimi destruktorida özi yopiladi",
-              "Ikkalasida qölda",
-              "Ikkalasida avtomatik",
-              "C++ da yopiş mumkin emas"
-            ],
-            "answer": 0,
-            "explanation": "C++ da RAII tufayli faylni yopiş unutilmaydi."
-          },
-          {
-            "type": "concept",
-            "q": "Fayl içida joy siljitiş:",
-            "options": [
-              "C: fseek; C++: seekg / seekp",
-              "C: seekg; C++: fseek",
-              "Ikkalasida rewind faqat",
-              "Siljitib bölmaydi"
-            ],
-            "answer": 0,
-            "explanation": "fseek(f, siljiş, SEEK_SET) ↔ in.seekg(siljiş)."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Faylga yozilgan ma'lumot qaçon diskka tuşadi?",
-            "options": [
-              "Bufer tölganda, fflush / flush yoki yopilganda",
-              "Har bir belgi darhol",
-              "Faqat dastur tugaganda",
-              "Heç qaçon"
-            ],
-            "answer": 0,
-            "explanation": "Şuning uçun faylni yopiş (yoki flush) muhim."
-          }
-        ]
-      }
-    },
-    {
-      "id": 19,
-      "moduleId": "module_19",
-      "title": "19-Bosqiç: OOP — Klass va Obyekt",
-      "desc": "class, obyekt, private/public, getter/setter, konstruktor, destruktor, this, static.",
-      "icon": "🏛️",
-      "requiredXp": 1180,
-      "questions": {
-        "c": [
-          {
-            "type": "concept",
-            "q": "C tilida klass (class) bormi?",
-            "options": [
-              "Yöq — OOP ğoyasi struct + funksiyalar bilan taqlid qilinadi",
-              "Ha, C99 dan beri",
-              "Ha, faqat C11 da",
-              "Ha, lekin metodsiz"
-            ],
-            "answer": 0,
-            "explanation": "class — C++ tuşunçasi."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "C da \"metod\"ni taqlid qiliş usuli:",
-            "options": [
-              "void hisob_deposit(Hisob *h, double s);",
-              "void Hisob::deposit(double s);",
-              "h.deposit(s);",
-              "Hisob->deposit(s);"
-            ],
-            "answer": 0,
-            "explanation": "Birinçi parametr sifatida strukturaga körsatkiç uzatiladi.",
-            "code": "typedef struct { double balans; } Hisob;"
-          },
-          {
-            "type": "concept",
-            "q": "C strukturasida maydonni yaşiriş (private) mumkinmi?",
-            "options": [
-              "Töğridan-töğri yöq — istalgan kod maydonga tega oladi",
-              "Ha, private kalit sözi bilan",
-              "Ha, static bilan",
-              "Ha, const bilan"
-            ],
-            "answer": 0,
-            "explanation": "C da kiriş huquqlari yöq; yaşiriş faqat \"opaque pointer\" kabi usullar bilan."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "21",
-              "33",
-              "12",
-              "11"
-            ],
-            "answer": 0,
-            "explanation": "Har bir struktura öz `n` iga ega.",
-            "code": "typedef struct { int n; } Sanagich;\nvoid bos(Sanagich *s) { s->n++; }\nint main() {\n    Sanagich a = {0}, b = {0};\n    bos(&a); bos(&a); bos(&b);\n    printf(\"%d%d\", a.n, b.n);\n}"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "C da konstruktor vazifasini nima bajaradi?",
-            "options": [
-              "Qölda çaqiriladigan init funksiyasi",
-              "Kompilyator yaratadigan maxsus funksiya",
-              "main funksiyasi",
-              "typedef"
-            ],
-            "answer": 0,
-            "explanation": "Masalan `vaqt_init(&v, 9, 30);` — uni unutmaslik dasturçi zimmasida."
-          },
-          {
-            "type": "concept",
-            "q": "C++ dagi `this` ning C dagi muqobili:",
-            "options": [
-              "Funksiyaga aniq uzatiladigan struktura körsatkiçi (self)",
-              "Global özgaruvçi",
-              "static özgaruvçi",
-              "Muqobili yöq"
-            ],
-            "answer": 0,
-            "explanation": "C++ kompilyatori ham ički tomonda this ni yaşirin parametr qiladi."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "C da barça \"obyektlar\" uçun umumiy hisoblagiç qanday yasaladi?",
-            "options": [
-              "Fayl darajasidagi static özgaruvçi bilan",
-              "Struktura maydoni bilan",
-              "Lokal özgaruvçi bilan",
-              "Mumkin emas"
-            ],
-            "answer": 0,
-            "explanation": "`static int jami = 0;` — C++ dagi static a'zoning muqobili."
-          },
-          {
-            "type": "debug",
-            "q": "Bu C kodida nima xavfli?",
-            "options": [
-              "bufer_free çaqirilmagan — xotira oqadi",
-              "malloc notöğri",
-              "struct içida körsatkiç bölmaydi",
-              "Heç narsa"
-            ],
-            "answer": 0,
-            "explanation": "C da destruktor yöq, tozalaş qölda.",
-            "code": "typedef struct { int *data; } Bufer;\nvoid bufer_init(Bufer *b) { b->data = malloc(100 * sizeof(int)); }\nint main() { Bufer b; bufer_init(&b); return 0; }"
-          },
-          {
-            "type": "concept",
-            "q": "OOP ning tört asosiy tamoyili:",
-            "options": [
-              "Inkapsulyatsiya, meros, polimorfizm, abstraksiya",
-              "Sikl, şart, funksiya, massiv",
-              "Stek, heap, fayl, körsatkiç",
-              "C, C++, Java, Python"
-            ],
-            "answer": 0,
-            "explanation": "Bu tamoyillar tildan qat'i nazar bir xil."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "2 3",
-              "1 3",
-              "3 3",
-              "2 2"
-            ],
-            "answer": 0,
-            "explanation": "a = 1, b = 2, c = 3; jami = 3.",
-            "code": "static int jami = 0;\ntypedef struct { int id; } T;\nvoid init(T *t) { t->id = ++jami; }\nint main() {\n    T a, b, c;\n    init(&a); init(&b); init(&c);\n    printf(\"%d %d\", b.id, jami);\n}"
-          }
-        ],
-        "cpp": [
-          {
-            "type": "multiple_choice",
-            "q": "`class` da a'zolarning standart kiriş huquqi:",
-            "options": [
-              "private",
-              "public",
-              "protected",
-              "static"
-            ],
-            "answer": 0,
-            "explanation": "struct da esa public."
-          },
-          {
-            "type": "debug",
-            "q": "Qaysi qator xato?",
-            "options": [
-              "(2) — x private",
-              "(1) — set private",
-              "Ikkalasi",
-              "Heç biri"
-            ],
-            "answer": 0,
-            "explanation": "x ga taşqaridan murojaat qilib bölmaydi.",
-            "code": "class A {\n    int x;\npublic:\n    void set(int v) { x = v; }\n};\nint main() {\n    A a;\n    a.set(5);   // (1)\n    a.x = 7;    // (2)\n}"
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "++-|-",
-              "++|--",
-              "+-+|-",
-              "+|+--"
-            ],
-            "answer": 0,
-            "explanation": "b içki blokda: yaratiladi va blok tugaşi bilan öçadi; a esa main oxirida.",
-            "code": "class T {\npublic:\n    T()  { cout << \"+\"; }\n    ~T() { cout << \"-\"; }\n};\nint main() {\n    T a;\n    { T b; }\n    cout << \"|\";\n}"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Konstruktor haqida qaysi gap töğri?",
-            "options": [
-              "Nomi klass nomi bilan bir xil va qaytariş turi yöq",
-              "void qaytaradi",
-              "Faqat bitta bölişi mumkin",
-              "Qölda çaqirilişi şart"
-            ],
-            "answer": 0,
-            "explanation": "Konstruktorlar yuklanişi (bir neçta bölişi) mumkin."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "3",
-              "1",
-              "0",
-              "Kompilyatsiya xatosi"
-            ],
-            "answer": 0,
-            "explanation": "static a'zo barça obyektlar uçun bitta.",
-            "code": "class A {\n    inline static int n = 0;\npublic:\n    A() { n++; }\n    static int soni() { return n; }\n};\nint main() {\n    A a, b, c;\n    cout << A::soni();\n}"
-          },
-          {
-            "type": "concept",
-            "q": "`this` nima?",
-            "options": [
-              "Metod çaqirilgan joriy obyektning manzili",
-              "Klass nomi",
-              "Asos klass",
-              "Yangi obyekt"
-            ],
-            "answer": 0,
-            "explanation": "`this->x` — joriy obyektning x maydoni."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Initsializatsiya röyxati qanday yoziladi?",
-            "options": [
-              "A(int v) : x(v) {}",
-              "A(int v) { : x(v) }",
-              "A(int v) -> x(v) {}",
-              "A(int v) = x(v) {}"
-            ],
-            "answer": 0,
-            "explanation": "Ikki nuqtadan keyin maydon(qiymat) juftliklari."
-          },
-          {
-            "type": "debug",
-            "q": "Bu kodda nima bölyapti?",
-            "options": [
-              "A a(); — funksiya e'loni, obyekt yaratilmaydi, heç narsa çiqmaydi",
-              "\"A\" çiqadi",
-              "Kompilyatsiya xatosi",
-              "Ikki marta \"A\""
-            ],
-            "answer": 0,
-            "explanation": "\"Most vexing parse\": obyekt uçun `A a;` yoki `A a{};`.",
-            "code": "class A { public: A() { cout << \"A\"; } };\nint main() {\n    A a();\n}"
-          },
-          {
-            "type": "concept",
-            "q": "`int getX() const` dagi `const` nimani bildiradi?",
-            "options": [
-              "Metod obyekt maydonlarini özgartirmaydi",
-              "Qaytarilgan qiymat özgarmas",
-              "Metod static",
-              "Metod virtual"
-            ],
-            "answer": 0,
-            "explanation": "const obyektlar uçun faqat const metodlarni çaqiriş mumkin."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "20",
-              "-180",
-              "70",
-              "100"
-            ],
-            "answer": 0,
-            "explanation": "100 − 30 = 70; 200 rad etiladi; 70 − 50 = 20.",
-            "code": "class Hisob {\n    double b = 100;\npublic:\n    bool yech(double s) { if (s > b) return false; b -= s; return true; }\n    double qoldiq() const { return b; }\n};\nint main() {\n    Hisob h;\n    h.yech(30); h.yech(200); h.yech(50);\n    cout << h.qoldiq();\n}"
-          }
-        ],
-        "dual": [
-          {
-            "type": "dual_diff",
-            "q": "Metod çaqiriş: C va C++",
-            "options": [
-              "C++ da obyekt manzili (this) yaşirin uzatiladi",
-              "C da this bor",
-              "C++ da manzil uzatib bölmaydi",
-              "Ikkalasi bir xil"
-            ],
-            "answer": 0,
-            "explanation": "C dagi birinçi parametr — C++ ning this i.",
-            "code": "// C:   hisob_deposit(&h, 500);\n// C++: h.deposit(500);"
-          },
-          {
-            "type": "dual_diff",
-            "q": "Inkapsulyatsiya",
-            "options": [
-              "C++ da private bilan majburiy; C da faqat kelişuv asosida",
-              "Ikkalasida private bor",
-              "C da kuçliroq",
-              "Ikkalasida yöq"
-            ],
-            "answer": 0,
-            "explanation": "C++ kompilyatori private maydonga murojaatni taqiqlaydi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Obyekt yaratiş va tozalaş",
-            "options": [
-              "C++ da konstruktor/destruktor avtomatik; C da init/free qölda",
-              "Ikkalasida avtomatik",
-              "Ikkalasida qölda",
-              "C da avtomatik"
-            ],
-            "answer": 0,
-            "explanation": "Bu RAII ning asosi."
-          },
-          {
-            "type": "concept",
-            "q": "C++ obyektining xotiradagi körinişi qanday?",
-            "options": [
-              "Oddiy C strukturasiga öxşaş: faqat maydonlar (+ virtual bölsa vtable körsatkiçi)",
-              "Har bir obyektda metodlar kodi nusxalanadi",
-              "Faqat metodlar saqlanadi",
-              "Heap da saqlanadi doim"
-            ],
-            "answer": 0,
-            "explanation": "Metodlar kodi bitta, obyektlarda faqat ma'lumot."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Umumiy hisoblagiç",
-            "options": [
-              "C: fayl darajasidagi static özgaruvçi; C++: static a'zo",
-              "Ikkalasida global özgaruvçi majburiy",
-              "C da static a'zo bor",
-              "C++ da imkoni yöq"
-            ],
-            "answer": 0,
-            "explanation": "C++ da u klass içida, nomlar fazosi toza qoladi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Getter/setter",
-            "options": [
-              "C da ham funksiya sifatida yoziladi, lekin maydonni töğridan-töğri özgartirişni taqiqlab bölmaydi",
-              "C da yozib bölmaydi",
-              "C++ da kerak emas",
-              "Faqat C da bor"
-            ],
-            "answer": 0,
-            "explanation": "C++ private bilan setterni majburiy yöl qiladi."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "OOP ning qaysi tamoyili ma'lumotni yaşiriş bilan boğliq?",
-            "options": [
-              "Inkapsulyatsiya",
-              "Meros",
-              "Polimorfizm",
-              "Rekursiya"
-            ],
-            "answer": 0,
-            "explanation": "Ma'lumot va uni boşqaruvçi metodlar bitta kapsulada."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Struktura bilan klass: qaysi biri C da ham bor?",
-            "options": [
-              "Faqat struct",
-              "Faqat class",
-              "Ikkalasi",
-              "Heç biri"
-            ],
-            "answer": 0,
-            "explanation": "class — faqat C++ da."
-          },
-          {
-            "type": "predict_output",
-            "q": "Ikkala variant ham nima çiqaradi?",
-            "options": [
-              "6",
-              "5",
-              "23",
-              "Xato"
-            ],
-            "answer": 0,
-            "explanation": "Hisob bir xil, faqat C++ da u metod içida.",
-            "code": "// C:   typedef struct { int a, b; } T;  T t = {2, 3};  printf(\"%d\", t.a * t.b);\n// C++: class T { public: int a, b; int kop() const { return a * b; } };  T t{2, 3}; cout << t.kop();"
-          },
-          {
-            "type": "concept",
-            "q": "Nima uçun C++ da OOP afzal?",
-            "options": [
-              "Kompilyator qoidalarni (private, konstruktor, destruktor) majburlaydi va xatolar kamayadi",
-              "C++ har doim tezroq",
-              "C da struct bölmaydi",
-              "C da funksiya bölmaydi"
-            ],
-            "answer": 0,
-            "explanation": "Ğoya bir xil, lekin C++ da uni buziş qiyin."
-          }
-        ]
-      }
-    },
-    {
-      "id": 20,
-      "moduleId": "module_20",
-      "title": "20-Bosqiç: Meros va Polimorfizm",
-      "desc": "public meros, protected, konstruktorlar zanjiri, virtual, override, abstrakt klass.",
-      "icon": "🧬",
-      "requiredXp": 1250,
-      "questions": {
-        "c": [
-          {
-            "type": "concept",
-            "q": "C tilida merosni qanday taqlid qilinadi?",
-            "options": [
-              "Asos strukturani hosila strukturaning birinçi maydoni qilib",
-              "extends kalit sözi bilan",
-              ": public bilan",
-              "Taqlid qilib bölmaydi"
-            ],
-            "answer": 0,
-            "explanation": "`struct It { Hayvon asos; ... };`."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "C da polimorfizm (dinamik tanlov) nima bilan yasaladi?",
-            "options": [
-              "Funksiya körsatkiçlari bilan",
-              "virtual kalit sözi bilan",
-              "Makroslar bilan",
-              "goto bilan"
-            ],
-            "answer": 0,
-            "explanation": "Strukturada funksiya körsatkiçi — qölda yasalgan vtable."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "10 25",
-              "25 10",
-              "10 10",
-              "5 5"
-            ],
-            "answer": 0,
-            "explanation": "Har bir obyekt öz funksiyasini çaqiradi.",
-            "code": "typedef struct { int (*f)(int); } Op;\nint ikki(int x) { return 2 * x; }\nint kvadrat(int x) { return x * x; }\nint main() {\n    Op a = {ikki}, b = {kvadrat};\n    printf(\"%d %d\", a.f(5), b.f(5));\n}"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Funksiya körsatkiçi maydonini töğri e'lon qiliş:",
-            "options": [
-              "double (*yuza)(const Shakl *s);",
-              "double *yuza(const Shakl *s);",
-              "double yuza*(Shakl s);",
-              "function yuza;"
-            ],
-            "answer": 0,
-            "explanation": "Qavs içidagi `*yuza` — körsatkiç ekanini bildiradi."
-          },
-          {
-            "type": "concept",
-            "q": "Nima uçun asos struktura aynan BIRINÇI maydon qilib qöyiladi?",
-            "options": [
-              "Şunda hosila strukturaning manzili asos strukturaning manziliga teng böladi va (Asos*) ga aylantiriş xavfsiz",
-              "Kompilyator talab qiladi",
-              "Xotira tejaladi",
-              "Farqi yöq"
-            ],
-            "answer": 0,
-            "explanation": "Bu C da \"meros\"ning poydevori."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "3",
-              "9",
-              "12",
-              "Aniqlanmagan"
-            ],
-            "answer": 0,
-            "explanation": "Muşukning boşida Hayvon joylaşgan.",
-            "code": "typedef struct { int yosh; } Hayvon;\ntypedef struct { Hayvon asos; int jon; } Mushuk;\nint main() {\n    Mushuk m = {{3}, 9};\n    Hayvon *h = (Hayvon *)&m;\n    printf(\"%d\", h->yosh);\n}"
-          },
-          {
-            "type": "debug",
-            "q": "Bu kodda nima xato?",
-            "options": [
-              "Funksiya körsatkiçi boşlanğiç qiymat olmagan — tasodifiy manzil çaqiriladi",
-              "ovoz void bölmaydi",
-              "h.ovoz() sintaksisi xato",
-              "Xato yöq"
-            ],
-            "answer": 0,
-            "explanation": "Körsatkiçni avval funksiyaga boğlaş kerak.",
-            "code": "typedef struct { void (*ovoz)(void); } Hayvon;\nint main() {\n    Hayvon h;\n    h.ovoz();\n}"
-          },
-          {
-            "type": "concept",
-            "q": "Statik va dinamik boğlaniş farqi:",
-            "options": [
-              "Statik — kompilyatsiyada, dinamik — dastur işlayotganda tanlanadi",
-              "Ikkalasi bir xil",
-              "Dinamik tezroq",
-              "Statik faqat C++ da"
-            ],
-            "answer": 0,
-            "explanation": "C da oddiy çaqiruv statik, funksiya körsatkiçi orqali — dinamik."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Qaysi standart C funksiyasi funksiya körsatkiçini parametr qilib oladi?",
-            "options": [
-              "qsort",
-              "printf",
-              "malloc",
-              "strlen"
-            ],
-            "answer": 0,
-            "explanation": "qsort ga soliştiruvçi funksiya beriladi."
-          },
-          {
-            "type": "concept",
-            "q": "C da \"vtable\" ğoyasi nima?",
-            "options": [
-              "Har bir tur uçun funksiya körsatkiçlari jadvali",
-              "Massivlar jadvali",
-              "Özgaruvçilar röyxati",
-              "Fayl jadvali"
-            ],
-            "answer": 0,
-            "explanation": "C++ kompilyatori aynan şuni avtomatik yasaydi."
-          }
-        ],
-        "cpp": [
-          {
-            "type": "multiple_choice",
-            "q": "`It` klassi `Hayvon` dan public meros olişi:",
-            "options": [
-              "class It : public Hayvon {};",
-              "class It extends Hayvon {};",
-              "class It(Hayvon) {};",
-              "class It < Hayvon {};"
-            ],
-            "answer": 0,
-            "explanation": "C++ sintaksisi: ikki nuqta va kiriş turi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "1342",
-              "3124",
-              "1324",
-              "3142"
-            ],
-            "answer": 0,
-            "explanation": "Yaratiş: A, B (1, 3). Öçiriş: B, A (4, 2).",
-            "code": "struct A { A() { cout << 1; } ~A() { cout << 2; } };\nstruct B : A { B() { cout << 3; } ~B() { cout << 4; } };\nint main() { B b; }"
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "B",
-              "A",
-              "AB",
-              "Kompilyatsiya xatosi"
-            ],
-            "answer": 0,
-            "explanation": "f virtual — haqiqiy tur (B) versiyasi işlaydi.",
-            "code": "struct A { virtual void f() { cout << \"A\"; } };\nstruct B : A { void f() override { cout << \"B\"; } };\nint main() {\n    B b;\n    A &r = b;\n    r.f();\n}"
-          },
-          {
-            "type": "concept",
-            "q": "`virtual void f() = 0;` nima?",
-            "options": [
-              "Sof virtual funksiya — klassni abstrakt qiladi",
-              "f ni 0 qaytaradigan qiladi",
-              "f ni öçiradi",
-              "Standart qiymat"
-            ],
-            "answer": 0,
-            "explanation": "Bunday klassdan obyekt yaratib bölmaydi."
-          },
-          {
-            "type": "debug",
-            "q": "Bu kodda qanday muammo bor?",
-            "options": [
-              "Asos destruktori virtual emas — ~Hosila çaqirilmaydi, xotira oqadi",
-              "new Hosila xato",
-              "delete a kerak emas",
-              "Muammo yöq"
-            ],
-            "answer": 0,
-            "explanation": "Asos klass destruktori virtual bölişi kerak.",
-            "code": "struct Asos { ~Asos() {} };\nstruct Hosila : Asos { int *p = new int[100]; ~Hosila() { delete[] p; } };\nint main() {\n    Asos *a = new Hosila;\n    delete a;\n}"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "`override` kalit sözining vazifasi:",
-            "options": [
-              "Metod asos virtual metodini almaştirişini kompilyatorga tekşirtiradi",
-              "Metodni tezlaştiradi",
-              "Metodni yaşiradi",
-              "Metodni static qiladi"
-            ],
-            "answer": 0,
-            "explanation": "Nomi yoki parametri xato bölsa, kompilyator xato beradi."
-          },
-          {
-            "type": "concept",
-            "q": "`protected` a'zo:",
-            "options": [
-              "Klass va undan meros olganlarga oçiq, taşqaridan yaşirin",
-              "Hammaga oçiq",
-              "Faqat klassning özi uçun",
-              "Faqat main uçun"
-            ],
-            "answer": 0,
-            "explanation": "private va public orasidagi daraja."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "13",
-              "5",
-              "25",
-              "Kompilyatsiya xatosi"
-            ],
-            "answer": 0,
-            "explanation": "4 + 9 = 13.",
-            "code": "struct S { virtual int y() const = 0; virtual ~S() = default; };\nstruct K : S { int a; K(int a) : a(a) {} int y() const override { return a * a; } };\nint main() {\n    vector<unique_ptr<S>> v;\n    v.push_back(make_unique<K>(2));\n    v.push_back(make_unique<K>(3));\n    int s = 0;\n    for (auto &p : v) s += p->y();\n    cout << s;\n}"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Asos klass metodini hosila klassdan aniq çaqiriş:",
-            "options": [
-              "Asos::metod()",
-              "super.metod()",
-              "base->metod()",
-              "this::metod()"
-            ],
-            "answer": 0,
-            "explanation": "Masalan `Xodim::maosh()`."
-          },
-          {
-            "type": "debug",
-            "q": "Qiymat böyiça nusxalaşda nima yöqoladi?",
-            "options": [
-              "Hosila qismi kesiladi (slicing) — \"A\" çiqadi",
-              "\"B\" çiqadi",
-              "Kompilyatsiya xatosi",
-              "Dastur yiqiladi"
-            ],
-            "answer": 0,
-            "explanation": "Polimorfizm uçun körsatkiç yoki havola kerak.",
-            "code": "struct A { virtual void f() { cout << \"A\"; } };\nstruct B : A { void f() override { cout << \"B\"; } };\nint main() { B b; A a = b; a.f(); }"
-          }
-        ],
-        "dual": [
-          {
-            "type": "dual_diff",
-            "q": "Meros: C va C++",
-            "options": [
-              "C da asos struktura maydon sifatida kiritiladi; C++ da til darajasida meros bor",
-              "Ikkalasida : public",
-              "C da extends",
-              "C++ da meros yöq"
-            ],
-            "answer": 0,
-            "explanation": "Ğoya bir xil — xotira körinişi ham öxşaş.",
-            "code": "// C:   struct It { struct Hayvon asos; char zoti[20]; };\n// C++: class It : public Hayvon { string zoti; };"
-          },
-          {
-            "type": "dual_diff",
-            "q": "Polimorfizm: C va C++",
-            "options": [
-              "C da funksiya körsatkiçlari, C++ da virtual funksiyalar",
-              "Ikkalasida virtual",
-              "Ikkalasida switch",
-              "C da imkoni yöq"
-            ],
-            "answer": 0,
-            "explanation": "virtual — kompilyator yasaydigan funksiya körsatkiçlari jadvali."
-          },
-          {
-            "type": "concept",
-            "q": "vtable qaysi tilda avtomatik yasaladi?",
-            "options": [
-              "C++ (virtual metodlar bölsa)",
-              "C",
-              "Ikkalasida",
-              "Heç birida"
-            ],
-            "answer": 0,
-            "explanation": "C da uni qölda yasaymiz."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Asos qismini boşlaş",
-            "options": [
-              "C: asos_init(&h->asos, ...) qölda; C++: : Asos(...) initsializatsiya röyxatida",
-              "Ikkalasida avtomatik",
-              "C++ da qölda çaqiriladi",
-              "C da kerak emas"
-            ],
-            "answer": 0,
-            "explanation": "C++ asos konstruktorini kafolatlab çaqiradi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Hosila obyektni asos körsatkiçiga beriş",
-            "options": [
-              "C da aniq tur aylantiriş kerak, C++ da public merosda avtomatik",
-              "Ikkalasida aylantiriş kerak",
-              "C++ da mumkin emas",
-              "C da avtomatik"
-            ],
-            "answer": 0,
-            "explanation": "C++ kompilyatori meros munosabatini biladi.",
-            "code": "// C:   Hayvon *h = (Hayvon *)&mushuk;\n// C++: Hayvon *h = &mushuk;"
-          },
-          {
-            "type": "concept",
-            "q": "Abstrakt klass nima uçun kerak?",
-            "options": [
-              "Umumiy interfeysni belgilaş uçun — hosila klasslar uni amalga oşiradi",
-              "Xotira tejaş uçun",
-              "Tezlik uçun",
-              "Fayllar uçun"
-            ],
-            "answer": 0,
-            "explanation": "Masalan Şakl: yuza() bor, lekin har bir şakl özi hisoblaydi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Destruktorni dinamik tanlaş",
-            "options": [
-              "C da destroy funksiya körsatkiçi; C++ da virtual destruktor",
-              "Ikkalasida avtomatik",
-              "C da virtual destruktor",
-              "Kerak emas"
-            ],
-            "answer": 0,
-            "explanation": "Asos körsatkiçi orqali öçirişda muhim."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "\"is-a\" munosabati qaysi?",
-            "options": [
-              "It — bu Hayvon",
-              "Maşinada dvigatel bor",
-              "Kitobda sahifa bor",
-              "Talabada daftar bor"
-            ],
-            "answer": 0,
-            "explanation": "\"has-a\" munosabati meros emas, maydon bilan ifodalanadi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Ikkala variant ham nima çiqaradi?",
-            "options": [
-              "7",
-              "5",
-              "4",
-              "3"
-            ],
-            "answer": 0,
-            "explanation": "3·1·1 + 2·2 = 7.",
-            "code": "// C:   şakllar[i].yuza(&şakllar[i])  — doira(r=1), kvadrat(a=2)\n// C++: s->yuza()                      — Doira(1), Kvadrat(2)\n// pi = 3, jami yuza = ?"
-          },
-          {
-            "type": "concept",
-            "q": "Polimorfizmning asosiy foydasi:",
-            "options": [
-              "Yangi tur qöşilganda umumiy kod özgarmaydi",
-              "Kod tezroq işlaydi",
-              "Xotira kamroq",
-              "Kompilyatsiya tezlaşadi"
-            ],
-            "answer": 0,
-            "explanation": "Bitta sikl barça şakllar uçun işlaydi."
-          }
-        ]
-      }
-    },
-    {
-      "id": 21,
-      "moduleId": "module_21",
-      "title": "21-Bosqiç: Overloading, Şablonlar va STL",
-      "desc": "Funksiya va operator yuklaş, template, vector, map, sort, accumulate.",
-      "icon": "🧰",
-      "requiredXp": 1320,
-      "questions": {
-        "c": [
-          {
-            "type": "concept",
-            "q": "C tilida funksiya yuklaş (overloading) bormi?",
-            "options": [
-              "Yöq — har bir variantga alohida nom beriladi",
-              "Ha",
-              "Ha, faqat int uçun",
-              "Ha, C99 dan"
-            ],
-            "answer": 0,
-            "explanation": "Masalan `maks_int`, `maks_double`."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "C da umumiy (generic) saralaş funksiyasi:",
-            "options": [
-              "qsort",
-              "sort",
-              "std::sort",
-              "order"
-            ],
-            "answer": 0,
-            "explanation": "qsort `void*` va element hajmi bilan istalgan turni saralaydi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "9",
-              "5",
-              "7",
-              "3"
-            ],
-            "answer": 0,
-            "explanation": "Qavslar tufayli ((2 + 1) * (2 + 1)) = 9.",
-            "code": "#define KV(x) ((x) * (x))\nint main() {\n    printf(\"%d\", KV(2 + 1));\n}"
-          },
-          {
-            "type": "debug",
-            "q": "Bu makrosda nima xavfli?",
-            "options": [
-              "Qavs yöq: 2 + 1 * 2 + 1 = 5 böladi",
-              "Makros bölmaydi",
-              "x int emas",
-              "Xavf yöq"
-            ],
-            "answer": 0,
-            "explanation": "Makros parametrlarini doim qavsga oling.",
-            "code": "#define KV(x) x * x\nint a = KV(2 + 1);"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "`qsort` ning soliştiruvçi funksiyasi qanday turda?",
-            "options": [
-              "int (*)(const void *, const void *)",
-              "bool (*)(int, int)",
-              "void (*)(void)",
-              "int (*)(int)"
-            ],
-            "answer": 0,
-            "explanation": "Manfiy / 0 / musbat qaytaradi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "9 3 1",
-              "1 3 9",
-              "3 9 1",
-              "9 1 3"
-            ],
-            "answer": 0,
-            "explanation": "b − a — kamayiş tartibida saralaydi.",
-            "code": "int cmp(const void *a, const void *b) { return *(int*)b - *(int*)a; }\nint main() {\n    int a[] = {3, 9, 1};\n    qsort(a, 3, sizeof(int), cmp);\n    printf(\"%d %d %d\", a[0], a[1], a[2]);\n}"
-          },
-          {
-            "type": "concept",
-            "q": "C da şablon (template) örniga nima işlatiladi?",
-            "options": [
-              "void* + sizeof yoki makroslar",
-              "template kalit sözi",
-              "class",
-              "Heç narsa"
-            ],
-            "answer": 0,
-            "explanation": "Bular tur tekşiruvisiz, şuning uçun xavfliroq."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "C dasturida `int maks(int,int)` va `double maks(double,double)` ikkalasi bölsa:",
-            "options": [
-              "Kompilyatsiya xatosi",
-              "Ikkalasi işlaydi",
-              "Oxirgisi qoladi",
-              "Ogohlantiriş xolos"
-            ],
-            "answer": 0,
-            "explanation": "C da nom takrorlanmasligi kerak."
-          },
-          {
-            "type": "concept",
-            "q": "C da \"luğat\" (söz → son) qanday yasaladi?",
-            "options": [
-              "Struktura massivi + qölda qidiriş (yoki xeş jadval)",
-              "map turi bilan",
-              "dict bilan",
-              "Mumkin emas"
-            ],
-            "answer": 0,
-            "explanation": "C standart kutubxonasida tayyor konteyner yöq."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "9",
-              "6",
-              "4",
-              "19"
-            ],
-            "answer": 0,
-            "explanation": "maks(4, 9) = 9, maks(9, 6) = 9.",
-            "code": "int maks_int(int a, int b) { return a > b ? a : b; }\nint main() {\n    printf(\"%d\", maks_int(maks_int(4, 9), 6));\n}"
-          }
-        ],
-        "cpp": [
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "cid",
-              "iid",
-              "ccd",
-              "cdi"
-            ],
-            "answer": 0,
-            "explanation": "char, int, double versiyalari mos ravişda.",
-            "code": "void f(int)    { cout << \"i\"; }\nvoid f(double) { cout << \"d\"; }\nvoid f(char)   { cout << \"c\"; }\nint main() { f('x'); f(2); f(2.0); }"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "`cout << obj` işlaşi uçun qaysi funksiya yoziladi?",
-            "options": [
-              "ostream &operator<<(ostream &, const T &)",
-              "void print(T)",
-              "T::operator cout()",
-              "string toString()"
-            ],
-            "answer": 0,
-            "explanation": "ostream qaytarilişi zanjir uçun kerak."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "12 3",
-              "12 3.0",
-              "7 3.5",
-              "Kompilyatsiya xatosi"
-            ],
-            "answer": 0,
-            "explanation": "int uçun 12, double uçun 3 (cout 3.0 ni 3 deb çiqaradi).",
-            "code": "template <typename T>\nT kop(T a, T b) { return a * b; }\nint main() {\n    cout << kop(3, 4) << \" \" << kop(1.5, 2.0);\n}"
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "18",
-              "58",
-              "81",
-              "21"
-            ],
-            "answer": 0,
-            "explanation": "Saralangan: 1, 2, 5, 8.",
-            "code": "vector<int> v = {5, 2, 8, 1};\nsort(v.begin(), v.end());\ncout << v[0] << v[3];"
-          },
-          {
-            "type": "multiple_choice",
-            "q": "Sözlarni alifbo tartibida, takrorlanmasdan saqlaydigan konteyner:",
-            "options": [
-              "set<string>",
-              "vector<string>",
-              "string[]",
-              "queue<string>"
-            ],
-            "answer": 0,
-            "explanation": "set elementlarni saralangan va noyob holda saqlaydi."
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "223",
-              "212",
-              "323",
-              "225"
-            ],
-            "answer": 0,
-            "explanation": "a — 2, n — 2, harflar: a, b, n — 3.",
-            "code": "map<char, int> m;\nfor (char c : string(\"banan\")) m[c]++;\ncout << m['a'] << m['n'] << m.size();"
-          },
-          {
-            "type": "concept",
-            "q": "Faqat qaytariş turi bilan farq qiladigan funksiyalarni yuklaş mumkinmi?",
-            "options": [
-              "Yöq — parametrlar farq qilişi kerak",
-              "Ha",
-              "Faqat class içida",
-              "Faqat template bilan"
-            ],
-            "answer": 0,
-            "explanation": "Kompilyator çaqiruvdan qaytariş turini bilmaydi."
-          },
-          {
-            "type": "multiple_choice",
-            "q": "`accumulate` qaysi sarlavha faylida?",
-            "options": [
-              "<numeric>",
-              "<algorithm>",
-              "<vector>",
-              "<cmath>"
-            ],
-            "answer": 0,
-            "explanation": "sort, find, count — <algorithm> da, accumulate — <numeric> da."
-          },
-          {
-            "type": "debug",
-            "q": "Bu qator nima uçun xato beradi?",
-            "options": [
-              "int va double aralaş — qaysi versiya ekanini kompilyator tanlay olmaydi (ambiguous)",
-              "maks yuklanmaydi",
-              "4.5 xato son",
-              "Xato bermaydi"
-            ],
-            "answer": 0,
-            "explanation": "Yeçim: maks(3.0, 4.5) yoki aniq tur aylantiriş.",
-            "code": "int maks(int a, int b);\ndouble maks(double a, double b);\nmaks(3, 4.5);"
-          },
-          {
-            "type": "predict_output",
-            "q": "Kod ekranga nima çiqaradi?",
-            "options": [
-              "3 1",
-              "3 7",
-              "1 3",
-              "4 1"
-            ],
-            "answer": 0,
-            "explanation": "4 lar soni — 3, 7 ning indeksi — 1.",
-            "code": "vector<int> v = {4, 7, 4, 1, 4};\ncout << count(v.begin(), v.end(), 4) << \" \"\n     << (find(v.begin(), v.end(), 7) - v.begin());"
-          }
-        ],
-        "dual": [
-          {
-            "type": "dual_diff",
-            "q": "Bir xil nomli funksiyalar",
-            "options": [
-              "C++ da overloading bor, C da yöq",
-              "Ikkalasida bor",
-              "Faqat C da bor",
-              "Ikkalasida yöq"
-            ],
-            "answer": 0,
-            "explanation": "C da nomga tur qöşiladi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Saralaş: C va C++",
-            "options": [
-              "C++ sort turni biladi va odatda tezroq; C qsort void* bilan işlaydi",
-              "Ikkalasi bir xil",
-              "C da saralaş yöq",
-              "C++ da qsort yöq"
-            ],
-            "answer": 0,
-            "explanation": "sort şablon bölgani uçun soliştiriş inline qilinadi.",
-            "code": "// C:   qsort(a, n, sizeof(int), cmp);\n// C++: sort(v.begin(), v.end());"
-          },
-          {
-            "type": "dual_diff",
-            "q": "Umumiy kod yoziş",
-            "options": [
-              "C: makros / void*; C++: template",
-              "Ikkalasida template",
-              "C: template; C++: makros",
-              "Ikkalasida mumkin emas"
-            ],
-            "answer": 0,
-            "explanation": "Şablon tur xavfsiz."
-          },
-          {
-            "type": "concept",
-            "q": "Makros va şablon farqi:",
-            "options": [
-              "Makros matnni almaştiradi (tur tekşirilmaydi), şablon kompilyator tomonidan tur bilan tekşiriladi",
-              "Farqi yöq",
-              "Şablon C da ham bor",
-              "Makros tezroq va xavfsizroq"
-            ],
-            "answer": 0,
-            "explanation": "`KV(i++)` kabi holatlarda makros ikki marta hisoblaydi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Luğat (söz → son)",
-            "options": [
-              "C da struktura massivi va qölda qidiriş; C++ da map<string, int>",
-              "Ikkalasida map",
-              "C da map, C++ da yöq",
-              "Ikkalasida mumkin emas"
-            ],
-            "answer": 0,
-            "explanation": "STL tayyor, sinalgan konteynerlar beradi."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Operatorlarni yuklaş",
-            "options": [
-              "Faqat C++ da operator+ yoziş mumkin",
-              "Ikkalasida a + b işlaydi",
-              "C da operator yuklaş bor",
-              "C++ da ham funksiya kerak"
-            ],
-            "answer": 0,
-            "explanation": "C da struktura uçun + operatori aniqlanmaydi.",
-            "code": "// C:   Kasr c = kasr_qoş(a, b);\n// C++: Kasr c = a + b;"
-          },
-          {
-            "type": "predict_output",
-            "q": "Ikkala variant ham nima çiqaradi?",
-            "options": [
-              "123",
-              "312",
-              "321",
-              "6"
-            ],
-            "answer": 0,
-            "explanation": "Saralangan: 1, 2, 3.",
-            "code": "// C:   int a[] = {3, 1, 2}; qsort(...ösiş...); printf(\"%d\", a[0] * 100 + a[1] * 10 + a[2]);\n// C++: vector<int> v = {3, 1, 2}; sort(...); cout << v[0] * 100 + v[1] * 10 + v[2];"
-          },
-          {
-            "type": "concept",
-            "q": "STL nima?",
-            "options": [
-              "C++ ning şablonlar asosidagi standart kutubxonasi: konteynerlar, iteratorlar, algoritmlar",
-              "C kutubxonasi",
-              "Kompilyator",
-              "Fayl formati"
-            ],
-            "answer": 0,
-            "explanation": "Standard Template Library."
-          },
-          {
-            "type": "dual_diff",
-            "q": "Ösuvçi massiv",
-            "options": [
-              "C: malloc/realloc qölda; C++: vector",
-              "Ikkalasida vector",
-              "C da avtomatik",
-              "C++ da yöq"
-            ],
-            "answer": 0,
-            "explanation": "vector — STL konteyneri."
-          },
-          {
-            "type": "concept",
-            "q": "Iterator nima?",
-            "options": [
-              "Konteyner elementlari böyiça yuruvçi \"körsatkiç\"ga öxşaş obyekt",
-              "Sikl özgaruvçisi",
-              "Massiv ölçami",
-              "Funksiya nomi"
-            ],
-            "answer": 0,
-            "explanation": "v.begin() — birinçi element, v.end() — oxirgisidan keyingi joy."
-          }
-        ]
-      }
-    },
-    {
       "id": 22,
       "moduleId": "module_22",
-      "title": "22-Bosqiç: Satrlar: çuqurroq",
-      "desc": "strtok, snprintf, substr, find, replace, stringstream va satrlarni tahlil qiliş.",
+      "title": "1-Bosqiç: Satrlar: çuqurroq",
+      "desc": "strtok, strstr, snprintf, substr, find, stringstream.",
       "icon": "",
-      "requiredXp": 1390,
+      "requiredXp": 970,
       "questions": {
         "c": [
           {
@@ -14505,12 +12175,793 @@ const QUIZ_ARENA_DATA = {
       }
     },
     {
+      "id": 17,
+      "moduleId": "module_17",
+      "title": "2-Bosqiç: Dinamik massivlar",
+      "desc": "malloc, calloc, realloc, free, new/delete, vector, xotira oqişi.",
+      "icon": "",
+      "requiredXp": 1040,
+      "questions": {
+        "c": [
+          {
+            "type": "multiple_choice",
+            "q": "`malloc` qaysi sarlavha faylida e'lon qilingan?",
+            "options": [
+              "<stdlib.h>",
+              "<stdio.h>",
+              "<string.h>",
+              "<math.h>"
+            ],
+            "answer": 0,
+            "explanation": "malloc, calloc, realloc va free — `<stdlib.h>` da."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "12",
+              "6",
+              "246",
+              "Aniqlanmagan"
+            ],
+            "answer": 0,
+            "explanation": "2 + 4 + 6 = 12.",
+            "code": "int *a = malloc(3 * sizeof(int));\na[0] = 2; a[1] = 4; a[2] = 6;\nint s = 0;\nfor (int i = 0; i < 3; i++) s += a[i];\nprintf(\"%d\", s);\nfree(a);"
+          },
+          {
+            "type": "concept",
+            "q": "`malloc` xotira ajrata olmasa nima qaytaradi?",
+            "options": [
+              "NULL",
+              "0 baytli blok",
+              "-1",
+              "Dasturni töxtatadi"
+            ],
+            "answer": 0,
+            "explanation": "Natijani doim `NULL` bilan tekşiriş kerak."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`calloc(5, sizeof(int))` va `malloc(5 * sizeof(int))` farqi:",
+            "options": [
+              "calloc xotirani 0 bilan töldiradi",
+              "malloc 0 bilan töldiradi",
+              "calloc 5 bayt ajratadi",
+              "Farqi yöq"
+            ],
+            "answer": 0,
+            "explanation": "malloc dagi qiymatlar tasodifiy, calloc dagi — nol."
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda qanday xato bor?",
+            "options": [
+              "10 ta int emas, 10 bayt ajratilgan — sizeof(int) ga köpaytiriş kerak",
+              "malloc 10 dan katta bölmaydi",
+              "a[i] = i notöğri",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Töğrisi: `malloc(10 * sizeof(int))`.",
+            "code": "int *a = malloc(10);\nfor (int i = 0; i < 10; i++) a[i] = i;"
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda qanday xavf bor?",
+            "options": [
+              "realloc NULL qaytarsa, eski xotira manzili yöqoladi (oqiş)",
+              "realloc kiçraytirib bölmaydi",
+              "realloc ma'lumotni öçiradi",
+              "Xavf yöq"
+            ],
+            "answer": 0,
+            "explanation": "Natijani avval vaqtinçalik özgaruvçiga olib, keyin tekşiriş kerak.",
+            "code": "p = realloc(p, 1000 * sizeof(int));"
+          },
+          {
+            "type": "concept",
+            "q": "Xotira oqişi (memory leak) nima?",
+            "options": [
+              "Ajratilgan xotira free qilinmasdan unga yöl yöqolişi",
+              "Stek töliq tölişi",
+              "Massiv çegarasidan çiqiş",
+              "Fayl yopilmasligi"
+            ],
+            "answer": 0,
+            "explanation": "Bunday xotira dastur tugagunça band qoladi."
+          },
+          {
+            "type": "debug",
+            "q": "`free(p);` dan keyin `p` bilan nima qiliş tavsiya etiladi?",
+            "options": [
+              "p = NULL; qiliş",
+              "*p = 0; qiliş",
+              "Yana free(p) qiliş",
+              "Heç narsa"
+            ],
+            "answer": 0,
+            "explanation": "Osilib qolgan körsatkiçdan himoya: `p = NULL`."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "0 5",
+              "5 5",
+              "0 0",
+              "Tasodifiy"
+            ],
+            "answer": 0,
+            "explanation": "calloc nol beradi: a[0] = 0, a[2] = 0 + 5.",
+            "code": "int *a = calloc(3, sizeof(int));\na[2] += 5;\nprintf(\"%d %d\", a[0], a[2]);\nfree(a);"
+          },
+          {
+            "type": "concept",
+            "q": "Stek va uyum (heap) farqi:",
+            "options": [
+              "Stekdagi lokal özgaruvçilar avtomatik tozalanadi, heap xotirasi qölda qaytariladi",
+              "Heap avtomatik tozalanadi",
+              "Stek faqat global özgaruvçilar uçun",
+              "Farqi yöq"
+            ],
+            "answer": 0,
+            "explanation": "Heap xotirasining umri free çaqirilgunça davom etadi."
+          }
+        ],
+        "cpp": [
+          {
+            "type": "multiple_choice",
+            "q": "`int *p = new int[5];` bilan olingan xotira qanday qaytariladi?",
+            "options": [
+              "delete[] p;",
+              "delete p;",
+              "free(p);",
+              "p.clear();"
+            ],
+            "answer": 0,
+            "explanation": "new[] ↔ delete[]."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "4 16",
+              "4 9",
+              "3 16",
+              "16 4"
+            ],
+            "answer": 0,
+            "explanation": "4 ta element: 1, 4, 9, 16; v[3] = 16.",
+            "code": "vector<int> v;\nfor (int i = 1; i <= 4; i++) v.push_back(i * i);\ncout << v.size() << \" \" << v[3];"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "10",
+              "7",
+              "3",
+              "Manzil"
+            ],
+            "answer": 0,
+            "explanation": "`new int(7)` — 7 qiymatli bitta int.",
+            "code": "int *p = new int(7);\n*p += 3;\ncout << *p;\ndelete p;"
+          },
+          {
+            "type": "concept",
+            "q": "`new int[5]()` va `new int[5]` farqi:",
+            "options": [
+              "() bölsa elementlar 0 bilan boşlanadi",
+              "() bölsa 6 ta element",
+              "Farqi yöq",
+              "() — xato"
+            ],
+            "answer": 0,
+            "explanation": "Qavslar qiymat bilan boşlaşni (value-initialization) bildiradi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Qaysi aqlli körsatkiç xotirani avtomatik qaytaradi va nusxalanmaydi?",
+            "options": [
+              "unique_ptr",
+              "int*",
+              "void*",
+              "nullptr"
+            ],
+            "answer": 0,
+            "explanation": "`unique_ptr` doiradan çiqqanda delete ni özi çaqiradi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "93",
+              "73",
+              "94",
+              "63"
+            ],
+            "answer": 0,
+            "explanation": "7 olib taşlandi, 9 qöşildi: {5, 6, 9}.",
+            "code": "vector<int> v = {5, 6, 7};\nv.pop_back();\nv.push_back(9);\ncout << v.back() << v.size();"
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda qanday xato bor?",
+            "options": [
+              "Massiv uçun delete[] bölişi kerak",
+              "new int[10] notöğri",
+              "delete kerak emas",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "new[] bilan olingan xotira delete[] bilan qaytariladi.",
+            "code": "int *a = new int[10];\n// ...\ndelete a;"
+          },
+          {
+            "type": "concept",
+            "q": "`vector` ning `size()` va `capacity()` farqi:",
+            "options": [
+              "size — elementlar soni, capacity — ajratilgan joy",
+              "Ikkalasi bir xil",
+              "capacity — elementlar soni",
+              "size — baytlar soni"
+            ],
+            "answer": 0,
+            "explanation": "capacity ≥ size; joy tugasa vector kattalaşadi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`vector` xotirasini kim qaytaradi?",
+            "options": [
+              "vector özi (destruktorida)",
+              "Dasturçi delete[] bilan",
+              "Dasturçi free bilan",
+              "Heç kim — oqadi"
+            ],
+            "answer": 0,
+            "explanation": "vector — RAII: obyekt yöq bölganda xotira qaytariladi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "42 yöq",
+              "42 bor",
+              "0 yöq",
+              "Kompilyatsiya xatosi"
+            ],
+            "answer": 0,
+            "explanation": "`reset()` xotirani qaytaradi va körsatkiçni böşatadi.",
+            "code": "auto p = make_unique<int>(42);\ncout << *p << \" \";\np.reset();\ncout << (p ? \"bor\" : \"yöq\");"
+          }
+        ],
+        "dual": [
+          {
+            "type": "dual_diff",
+            "q": "Dinamik massiv: C va C++",
+            "options": [
+              "C da malloc/free, C++ da new/delete[]",
+              "Ikkalasida new/delete",
+              "Ikkalasida malloc/free majburiy",
+              "C++ da dinamik massiv yöq"
+            ],
+            "answer": 0,
+            "explanation": "C++ da malloc ham işlaydi, lekin new/delete (yoki vector) afzal.",
+            "code": "// C:   int *a = malloc(n * sizeof(int));  free(a);\n// C++: int *a = new int[n];               delete[] a;"
+          },
+          {
+            "type": "dual_diff",
+            "q": "C++ dagi `vector` ning C dagi eng yaqin muqobili:",
+            "options": [
+              "malloc + realloc bilan qölda boşqariladigan massiv",
+              "Oddiy statik massiv",
+              "union",
+              "enum"
+            ],
+            "answer": 0,
+            "explanation": "C da ösuvçi massivni realloc bilan özimiz yasaymiz."
+          },
+          {
+            "type": "concept",
+            "q": "`malloc` bilan olingan xotirani `delete` bilan qaytariş mumkinmi?",
+            "options": [
+              "Yöq: malloc ↔ free, new ↔ delete juftligi buzilmasligi kerak",
+              "Ha, farqi yöq",
+              "Faqat C da",
+              "Faqat massivlar uçun"
+            ],
+            "answer": 0,
+            "explanation": "Ajratiş va qaytariş usullarini aralaştiriş aniqlanmagan xatti-harakat."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Bitta strukturani dinamik yaratiş",
+            "options": [
+              "new xotira ajratadi va konstruktorni çaqiradi, malloc faqat bayt ajratadi",
+              "Ikkalasi bir xil",
+              "malloc konstruktorni çaqiradi",
+              "new faqat massiv uçun"
+            ],
+            "answer": 0,
+            "explanation": "Şuning uçun C++ obyektlari uçun new işlatiladi.",
+            "code": "// C:   T *p = malloc(sizeof(T));\n// C++: T *p = new T{...};"
+          },
+          {
+            "type": "dual_diff",
+            "q": "Xotira yetmasa nima böladi?",
+            "options": [
+              "C malloc NULL qaytaradi, C++ new esa bad_alloc istisnosini otadi",
+              "Ikkalasi NULL qaytaradi",
+              "Ikkalasi istisno otadi",
+              "Ikkalasida dastur jim davom etadi"
+            ],
+            "answer": 0,
+            "explanation": "C++ da `new (nothrow)` deb yozilsa ham nullptr qaytaradi."
+          },
+          {
+            "type": "predict_output",
+            "q": "C dagi bu kod nima çiqaradi? (C++ da vector bilan xuddi şunday)",
+            "options": [
+              "5 8",
+              "5 5",
+              "5 4",
+              "4 8"
+            ],
+            "answer": 0,
+            "explanation": "Siğim 2 → 4 → 8, elementlar 5 ta.",
+            "code": "int cap = 2, n = 0;\nint *a = malloc(cap * sizeof(int));\nfor (int x = 1; x <= 5; x++) {\n    if (n == cap) { cap *= 2; a = realloc(a, cap * sizeof(int)); }\n    a[n++] = x;\n}\nprintf(\"%d %d\", n, cap);"
+          },
+          {
+            "type": "concept",
+            "q": "Osilib qolgan körsatkiç (dangling pointer) nima?",
+            "options": [
+              "Qaytarilgan (free/delete) xotirani körsatib turgan körsatkiç",
+              "NULL körsatkiç",
+              "Hali ajratilmagan körsatkiç",
+              "Massiv nomi"
+            ],
+            "answer": 0,
+            "explanation": "Unga murojaat qiliş aniqlanmagan xatti-harakat."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Xotirani avtomatik qaytariş vositasi:",
+            "options": [
+              "C da yöq (qölda free); C++ da unique_ptr, vector, destruktorlar",
+              "C da garbage collector bor",
+              "Ikkalasida ham yöq",
+              "C++ da faqat free"
+            ],
+            "answer": 0,
+            "explanation": "C++ RAII tamoyili tufayli xotira obyekt bilan birga qaytariladi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Ikki marta `free(p)` qiliş (double free) nimaga olib keladi?",
+            "options": [
+              "Dastur buzilişi yoki xavfsizlik zaifligi",
+              "Heç narsa",
+              "Xotira 2 marta böşaydi",
+              "p NULL böladi"
+            ],
+            "answer": 0,
+            "explanation": "Şuning uçun free dan keyin p = NULL qilinadi (free(NULL) xavfsiz)."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Hajmni aniqlaş: C da `n * sizeof(int)`, C++ da `new int[n]` — nima uçun C++ da sizeof yozilmaydi?",
+            "options": [
+              "new turni biladi va hajmni özi hisoblaydi",
+              "C++ da int 1 bayt",
+              "sizeof C++ da yöq",
+              "new doim 1 bayt ajratadi"
+            ],
+            "answer": 0,
+            "explanation": "new — operator, u T turining hajmini özi qöyadi."
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "moduleId": "module_16",
+      "title": "3-Bosqiç: Strukturalar",
+      "desc": "struct, typedef, maydonlar, boşlanğiç qiymat va nusxalaş.",
+      "icon": "",
+      "requiredXp": 1110,
+      "questions": {
+        "c": [
+          {
+            "type": "multiple_choice",
+            "q": "C tilida struktura turidagi özgaruvçini `typedef` siz qanday e'lon qilinadi?",
+            "options": [
+              "struct Talaba t;",
+              "Talaba t;",
+              "new Talaba t;",
+              "class Talaba t;"
+            ],
+            "answer": 0,
+            "explanation": "C da `typedef` bölmasa, tur nomi `struct Talaba` deb töliq yoziladi.",
+            "code": "struct Talaba { int yosh; };"
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda qanday xato bor?",
+            "options": [
+              "Struktura e'lonidan keyin ; yöq",
+              "x, y bir qatorda e'lon qilinmaydi",
+              "main da struct sözi ortiqça",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Struktura e'loni `};` bilan tugaşi şart.",
+            "code": "struct Nuqta {\n    int x, y;\n}\nint main() { struct Nuqta n; return 0; }"
+          },
+          {
+            "type": "debug",
+            "q": "Satr maydoniga qiymat berişning töğri usuli qaysi?",
+            "options": [
+              "strcpy(t.ism, \"Ali\");",
+              "t.ism = \"Ali\";",
+              "t->ism = \"Ali\";",
+              "*t.ism = \"Ali\";"
+            ],
+            "answer": 0,
+            "explanation": "C da massivga `=` bilan satr berib bölmaydi — `strcpy` kerak.",
+            "code": "struct T { char ism[20]; } t;"
+          },
+          {
+            "type": "concept",
+            "q": "C99 da strukturani nomli maydonlar bilan boşlaş qanday yoziladi?",
+            "options": [
+              "T t = { .yosh = 19, .ball = 90 };",
+              "T t = { yosh: 19, ball: 90 };",
+              "T t(yosh = 19, ball = 90);",
+              "T t = [19, 90];"
+            ],
+            "answer": 0,
+            "explanation": "C99 dagi designated initializer: `.maydon = qiymat`."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct R { int eni, boyi; } r = {3, 5};\nprintf(\"%d\", r.eni * r.boyi);",
+            "options": [
+              "15",
+              "8",
+              "35",
+              "0"
+            ],
+            "answer": 0,
+            "explanation": "3 * 5 = 15."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Struktura özgaruvçisining maydoniga qaysi belgi bilan murojaat qilinadi?",
+            "options": [
+              ".",
+              "->",
+              "::",
+              "&"
+            ],
+            "answer": 0,
+            "explanation": "Masalan `t.ball`. `->` esa körsatkiç uçun kerak."
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda nima xato?",
+            "code": "struct N { int x, y; } a = {1, 2}, b = {1, 2};\nif (a == b) printf(\"teng\");",
+            "options": [
+              "Strukturalarni == bilan soliştirib bölmaydi",
+              "Maydonlar soni kam",
+              "typedef yozilmagan",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Maydonlar alohida soliştiriladi: `a.x == b.x && a.y == b.y`."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct P { int x, y; } a = {1, 2}, b = a;\nb.x = 9;\nprintf(\"%d %d\", a.x, b.x);",
+            "options": [
+              "1 9",
+              "9 9",
+              "1 1",
+              "9 1"
+            ],
+            "answer": 0,
+            "explanation": "`b = a` nusxa oladi, keyin ular mustaqil."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct T { int a, b, c; } t = {7};\nprintf(\"%d%d%d\", t.a, t.b, t.c);",
+            "options": [
+              "700",
+              "777",
+              "7",
+              "007"
+            ],
+            "answer": 0,
+            "explanation": "Körsatilmagan maydonlar 0 böladi."
+          },
+          {
+            "type": "concept",
+            "q": "Bitta strukturada ikki maydon bir xil nomda bölişi mumkinmi?",
+            "options": [
+              "Yöq, nomlar har xil bölişi kerak",
+              "Ha, turi boşqa bölsa",
+              "Ha, doim",
+              "Faqat massivlar uçun"
+            ],
+            "answer": 0,
+            "explanation": "Ikki xil strukturada esa bir xil nom bemalol işlatiladi."
+          }
+        ],
+        "cpp": [
+          {
+            "type": "multiple_choice",
+            "q": "C++ da struktura özgaruvçisini e'lon qilişda `struct` sözi kerakmi?",
+            "options": [
+              "Yöq: Talaba t; yetarli",
+              "Ha, doim şart",
+              "Faqat global özgaruvçilar uçun",
+              "Faqat massivlar uçun"
+            ],
+            "answer": 0,
+            "explanation": "C++ da struktura nomi töğridan-töğri tur nomi böladi.",
+            "code": "struct Talaba { string ism; };"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "56",
+              "66",
+              "55",
+              "65"
+            ],
+            "answer": 0,
+            "explanation": "`b` — `a` ning nusxasi. a.x = 5, b.x = 6.",
+            "code": "struct S { int x = 5; };\nint main() {\n    S a;\n    S b = a;\n    b.x++;\n    cout << a.x << b.x;\n}"
+          },
+          {
+            "type": "concept",
+            "q": "C++ da `struct` va `class` ning asosiy farqi nimada?",
+            "options": [
+              "struct da a'zolar standart holda public, class da private",
+              "struct da metod bölmaydi",
+              "class meros ololmaydi",
+              "Heç qanday farq yöq"
+            ],
+            "answer": 0,
+            "explanation": "Yagona farq — standart kiriş huquqi (va standart meros turi)."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C++ strukturasi içida nima bölişi mumkin?",
+            "options": [
+              "Maydonlar, metodlar va konstruktorlar",
+              "Faqat maydonlar",
+              "Faqat int maydonlar",
+              "Faqat static maydonlar"
+            ],
+            "answer": 0,
+            "explanation": "C++ da struct — deyarli klassning özi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct K { string nom; int bet; };\nK k{\"C++\", 320};\ncout << k.nom << \" \" << k.bet;",
+            "options": [
+              "C++ 320",
+              "320 C++",
+              "C++320",
+              "k 320"
+            ],
+            "answer": 0,
+            "explanation": "Qiymatlar maydonlar tartibida beriladi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct D {\n    int r;\n    int yuza() const { return 3 * r * r; }\n};\nint main() {\n    D d{2};\n    cout << d.yuza();\n}",
+            "options": [
+              "12",
+              "6",
+              "4",
+              "36"
+            ],
+            "answer": 0,
+            "explanation": "3 * 2 * 2 = 12."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Maydonga e'londa standart qiymat beriş (`int n = 1;`) qaysi standartdan boşlab bor?",
+            "options": [
+              "C++11",
+              "C++98",
+              "C++20",
+              "C++23"
+            ],
+            "answer": 0,
+            "explanation": "C tilida bunday yoziş mumkin emas."
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda nima xato?",
+            "code": "struct Nuqta { int x, y; };\nNuqta n{1, 2};\ncout << n;",
+            "options": [
+              "cout strukturani qanday çiqarişni bilmaydi",
+              "Qavslar notöğri",
+              "Maydonlar yaşirin",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Maydonlarni alohida çiqaring yoki `operator<<` yozing (11-ma'ruza)."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct N { int x, y; };\nN n{3, 8};\nauto [a, b] = n;\ncout << b - a;",
+            "options": [
+              "5",
+              "11",
+              "3",
+              "8"
+            ],
+            "answer": 0,
+            "explanation": "`auto [a, b]` maydonlarni ikkita özgaruvçiga ajratadi: 8 - 3."
+          },
+          {
+            "type": "concept",
+            "q": "`Talaba t{};` yozuvidagi böş qavslar nima beradi?",
+            "options": [
+              "Maydonlar nol yoki böş qiymat oladi",
+              "Struktura öçiriladi",
+              "Maydonlar tasodifiy qoladi",
+              "Kompilyatsiya xatosi"
+            ],
+            "answer": 0,
+            "explanation": "Qavssiz `Talaba t;` da oddiy sonlar noaniq bölişi mumkin."
+          }
+        ],
+        "dual": [
+          {
+            "type": "dual_diff",
+            "q": "Satr maydoniga qiymat beriş: C va C++ farqi",
+            "options": [
+              "C da strcpy, C++ string da oddiy = işlaydi",
+              "Ikkalasida ham = işlaydi",
+              "Ikkalasida ham strcpy kerak",
+              "C++ da satr maydoni bölmaydi"
+            ],
+            "answer": 0,
+            "explanation": "C massivlariga `=` bilan satr berib bölmaydi, `std::string` esa bunga ruxsat beradi.",
+            "code": "// C:   char ism[20];  strcpy(t.ism, \"Ali\");\n// C++: string ism;    t.ism = \"Ali\";"
+          },
+          {
+            "type": "dual_diff",
+            "q": "Struktura özgaruvçisini e'lon qiliş",
+            "options": [
+              "C: struct Talaba t;  C++: Talaba t;",
+              "Ikkalasida: Talaba t;",
+              "Ikkalasida: struct t;",
+              "C: Talaba t;  C++: struct Talaba t;"
+            ],
+            "answer": 0,
+            "explanation": "C da `typedef` bölmasa `struct` sözi şart, C++ da esa yöq.",
+            "code": "struct Talaba { int yosh; };"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`typedef struct { ... } Nuqta;` nima qiladi?",
+            "options": [
+              "Nomsiz strukturaga Nuqta degan qisqa nom beradi",
+              "Yangi özgaruvçi yaratadi",
+              "Strukturani öçiradi",
+              "Faqat C++ da işlaydi"
+            ],
+            "answer": 0,
+            "explanation": "Endi C da ham `Nuqta n;` yoziş mumkin."
+          },
+          {
+            "type": "predict_output",
+            "q": "Ikkala tilda ham kod nima çiqaradi?",
+            "options": [
+              "12",
+              "9",
+              "6",
+              "8"
+            ],
+            "answer": 0,
+            "explanation": "Tekislaş (padding): 4 + 1 (+3) + 4 = 12.",
+            "code": "struct S { int a; char b; int c; };\n// sizeof(int) == 4\nprintf(\"%zu\", sizeof(struct S));   // C++: cout << sizeof(S);"
+          },
+          {
+            "type": "dual_diff",
+            "q": "C++ strukturasi C strukturasidan nimasi bilan boy?",
+            "options": [
+              "Metodlar, konstruktorlar va kiriş huquqlari (private/public) bölişi mumkin",
+              "Faqat köproq maydon siğadi",
+              "Heç narsasi bilan",
+              "Faqat enum saqlaydi"
+            ],
+            "answer": 0,
+            "explanation": "C++ da struct klass imkoniyatlariga ega."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Strukturada ism saqlaş:",
+            "options": [
+              "C: char ism[20]; C++: string ism;",
+              "C: string ism; C++: char ism;",
+              "Ikkalasida faqat char *ism",
+              "C: text ism; C++: str ism;"
+            ],
+            "answer": 0,
+            "explanation": "C++ da `char` massivi ham işlaydi, lekin `string` qulay."
+          },
+          {
+            "type": "concept",
+            "q": "Struktura nima uçun kerak?",
+            "options": [
+              "Bir narsaga tegişli har xil ma'lumotni birga saqlaş uçun",
+              "Dasturni tezlaştiriş uçun",
+              "Sikl örniga",
+              "Faqat son saqlaş uçun"
+            ],
+            "answer": 0,
+            "explanation": "Talabaning ismi, yoşi va balli bitta özgaruvçida turadi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Ikkala tilda ham natija bir xil:",
+            "code": "struct P { int x, y; };\nstruct P p = {2, 3};\np.x += p.y;\nprintf(\"%d\", p.x);",
+            "options": [
+              "5",
+              "2",
+              "3",
+              "23"
+            ],
+            "answer": 0,
+            "explanation": "2 + 3 = 5."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Maydonning standart qiymati:",
+            "options": [
+              "C: yöq; C++: int n = 1;",
+              "C: int n = 1; C++: yöq",
+              "Ikkalasida ham yöq",
+              "C: default n; C++: auto n"
+            ],
+            "answer": 0,
+            "explanation": "C da qiymat özgaruvçi yaratilganda beriladi."
+          },
+          {
+            "type": "concept",
+            "q": "Nega `sizeof` maydonlar yiğindisidan katta çiqişi mumkin?",
+            "options": [
+              "Tekislaş uçun oraga böş baytlar qöyiladi",
+              "Struktura nomi ham saqlanadi",
+              "Har maydon ikki marta yoziladi",
+              "Bu kompilyator xatosi"
+            ],
+            "answer": 0,
+            "explanation": "Protsessor `int` ni 4 ga karrali manzildan tez öqiydi."
+          }
+        ]
+      }
+    },
+    {
       "id": 23,
       "moduleId": "module_23",
-      "title": "23-Bosqiç: Strukturalar massivi",
-      "desc": "Strukturalar massivi, funksiyaga uzatiş va qaytariş, saralaş, qidiriş.",
+      "title": "4-Bosqiç: Strukturalar bilan amallar",
+      "desc": "Strukturalar massivi, saralaş, qidiriş, funksiyaga uzatiş.",
       "icon": "",
-      "requiredXp": 1460,
+      "requiredXp": 1180,
       "questions": {
         "c": [
           {
@@ -14637,6 +13088,32 @@ const QUIZ_ARENA_DATA = {
             ],
             "answer": 0,
             "explanation": "`return a, b, c;` faqat oxirgisini qaytaradi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "1",
+              "99",
+              "0",
+              "Aniqlanmagan"
+            ],
+            "answer": 0,
+            "explanation": "Struktura qiymat böyiça uzatildi — funksiya nusxani özgartirdi, asl `a.x` 1 bölib qoldi.",
+            "code": "typedef struct { int x; } N;\nvoid f(N n) { n.x = 99; }\nint main() {\n    N a = {1};\n    f(a);\n    printf(\"%d\", a.x);\n    return 0;\n}"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "B",
+              "A",
+              "C",
+              "95"
+            ],
+            "answer": 0,
+            "explanation": "Eng katta ball 95 — \"B\" da.",
+            "code": "typedef struct { char nom[10]; int ball; } T;\nint main() {\n    T g[3] = {{\"A\", 70}, {\"B\", 95}, {\"C\", 80}};\n    int k = 0;\n    for (int i = 1; i < 3; i++)\n        if (g[i].ball > g[k].ball) k = i;\n    printf(\"%s\", g[k].nom);\n    return 0;\n}"
           }
         ],
         "cpp": [
@@ -14765,6 +13242,44 @@ const QUIZ_ARENA_DATA = {
             ],
             "answer": 0,
             "explanation": "Nusxa özgardi, asl ismga ta'sir qilmaydi: b - alohida obyekt."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "14",
+              "7",
+              "0",
+              "Kompilyatsiya xatosi"
+            ],
+            "answer": 0,
+            "explanation": "Havola orqali uzatilgan — asl obyekt özgaradi: 14.",
+            "code": "struct P { int v; };\nvoid f(P &p) { p.v *= 2; }\nint main() {\n    P a{7};\n    f(a);\n    cout << a.v;\n}"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "170",
+              "90",
+              "80",
+              "2"
+            ],
+            "answer": 0,
+            "explanation": "80 + 90 = 170.",
+            "code": "struct T { string ism; int ball; };\nint main() {\n    T g[] = {{\"Ali\", 80}, {\"Vali\", 90}};\n    int s = 0;\n    for (const T &t : g) s += t.ball;\n    cout << s;\n}"
+          },
+          {
+            "type": "concept",
+            "q": "Katta strukturani funksiyaga özgartirmasdan uzatişning eng yaxşi usuli:",
+            "options": [
+              "const T &",
+              "T (qiymat böyiça)",
+              "T *",
+              "T &&"
+            ],
+            "answer": 0,
+            "explanation": "`const &` nusxa olmaydi va özgartirişdan himoya qiladi."
           }
         ],
         "dual": [
@@ -14888,19 +13403,57 @@ const QUIZ_ARENA_DATA = {
             ],
             "answer": 0,
             "explanation": "Çapdan öngga öqiladi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Funksiya strukturani özgartirişi uçun nima uzatiladi?",
+            "options": [
+              "C: körsatkiç (T *p, f(&t));  C++: havola ham bölişi mumkin (T &p, f(t))",
+              "Ikkalasida faqat qiymat",
+              "C da havola, C++ da körsatkiç",
+              "Ikkalasida faqat global özgaruvçi"
+            ],
+            "answer": 0,
+            "explanation": "C da havola yöq, şuning uçun manzil uzatiladi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Strukturalar massivini aylanib çiqiş",
+            "options": [
+              "C++ da range-for bilan nusxasiz yuriş mumkin",
+              "C da ham range-for bor",
+              "C++ da indeks bilan yurib bölmaydi",
+              "Ikkalasi ham xato"
+            ],
+            "answer": 0,
+            "explanation": "Range-for C++11 dan beri bor, C da faqat indeksli sikl.",
+            "code": "// C:   for (int i = 0; i < n; i++) g[i].ball\n// C++: for (const T &t : g) t.ball"
           }
         ]
       }
     },
     {
-      "id": 24,
-      "moduleId": "module_24",
-      "title": "24-Bosqiç: Boğlangan röyxat",
-      "desc": "-> operatori, öziga körsatkiçli struktura, röyxatga qöşiş, qidiriş va öçiriş.",
+      "id": 29,
+      "moduleId": "module_29",
+      "title": "5-Bosqiç: Körsatkiç va struktura",
+      "desc": "-> operatori, obyektni manzil orqali uzatiş, heap dagi struktura.",
       "icon": "",
-      "requiredXp": 1530,
+      "requiredXp": 1250,
       "questions": {
         "c": [
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "14",
+              "7",
+              "13",
+              "Kompilyatsiya xatosi"
+            ],
+            "answer": 0,
+            "explanation": "`q->a = 10` asl `p` ni özgartiradi: 10 + 4 = 14.",
+            "code": "typedef struct { int a, b; } P;\nint main() {\n    P p = {3, 4};\n    P *q = &p;\n    q->a = 10;\n    printf(\"%d\", p.a + p.b);\n    return 0;\n}"
+          },
           {
             "type": "multiple_choice",
             "q": "`p->yosh` nimaga teng?",
@@ -14926,6 +13479,747 @@ const QUIZ_ARENA_DATA = {
             "answer": 0,
             "explanation": "`p` - n ning manzili, özgariş n da körinadi."
           },
+          {
+            "type": "concept",
+            "q": "Nega struktura öz turidagi obyektni içiga ololmaydi, körsatkiçni esa oladi?",
+            "options": [
+              "Obyekt çeksiz katta bölib ketardi, körsatkiç esa 8 bayt",
+              "Kompilyator sekinlaşadi",
+              "Bu faqat C++ da mumkin",
+              "Ikkalasi ham mumkin"
+            ],
+            "answer": 0,
+            "explanation": "Körsatkiç hajmi oldindan ma'lum."
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda nima xato?",
+            "code": "struct T { int x; } t, *p = &t;\np.x = 5;",
+            "options": [
+              "Körsatkiçda nuqta emas, -> kerak",
+              "p ga qiymat berilmagan",
+              "t e'lon qilinmagan",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Töğrisi: `p->x = 5;` yoki `(*p).x = 5;`."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct N { int x; } a[3] = {{1}, {4}, {9}}, *p = a;\np++;\nprintf(\"%d\", p->x);",
+            "options": [
+              "4",
+              "1",
+              "9",
+              "5"
+            ],
+            "answer": 0,
+            "explanation": "`p++` keyingi strukturaga ötadi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Heap da bitta `T` strukturasi uçun joy oliş:",
+            "options": [
+              "T *p = malloc(sizeof(T));",
+              "T *p = malloc(T);",
+              "T p = malloc(1);",
+              "T *p = sizeof(T);"
+            ],
+            "answer": 0,
+            "explanation": "Oxirida `free(p)` kerak."
+          },
+          {
+            "type": "debug",
+            "q": "Bu qatorda nima xato?",
+            "code": "typedef struct { char ism[50]; } T;\nT *p = malloc(sizeof(T *));",
+            "options": [
+              "Körsatkiç hajmida joy olindi, struktura siğmaydi",
+              "malloc faqat int uçun",
+              "* ortiqça yozilgan",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "`sizeof(T)` yoki `sizeof *p` yoziladi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct N { int x; };\nvoid f(struct N *n) { n->x = n->x + 10; }\nint main(void) {\n    struct N a = {5};\n    f(&a);\n    printf(\"%d\", a.x);\n}",
+            "options": [
+              "15",
+              "5",
+              "10",
+              "0"
+            ],
+            "answer": 0,
+            "explanation": "Funksiya asl obyektni manzil orqali özgartirdi."
+          },
+          {
+            "type": "concept",
+            "q": "`const T *p` parametri nimani bildiradi?",
+            "options": [
+              "p orqali obyektni özgartirib bölmaydi",
+              "p boşqa obyektga qaray olmaydi",
+              "Obyekt nusxalanadi",
+              "p doim NULL"
+            ],
+            "answer": 0,
+            "explanation": "Çop etadigan funksiyalar uçun eng mos yozuv."
+          }
+        ],
+        "cpp": [
+          {
+            "type": "multiple_choice",
+            "q": "C++ da böş körsatkiç:",
+            "options": [
+              "nullptr",
+              "NONE",
+              "void",
+              "empty"
+            ],
+            "answer": 0,
+            "explanation": "C++11 dan boşlab `NULL` örniga tavsiya etiladi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct T { int q; };\nT t{10};\nT *f(bool bor) { return bor ? &t : nullptr; }\nint main() {\n    if (T *p = f(true)) p->q += 5;\n    cout << t.q;\n}",
+            "options": [
+              "15",
+              "10",
+              "5",
+              "0"
+            ],
+            "answer": 0,
+            "explanation": "`if (T *p = ...)` körsatkiçni yaratib, darhol tekşiradi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct N { int x; };\nN a{3};\nN *p = &a;\nN &r = a;\np->x++;\nr.x++;\ncout << a.x;",
+            "options": [
+              "5",
+              "3",
+              "4",
+              "6"
+            ],
+            "answer": 0,
+            "explanation": "Körsatkiç ham, havola ham bitta `a` ga qaraydi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`T *p = new T{1, 2};` dan keyin xotira qanday qaytariladi?",
+            "options": [
+              "delete p;",
+              "free(p);",
+              "delete[] p;",
+              "p = nullptr;"
+            ],
+            "answer": 0,
+            "explanation": "`new` ga `delete`, `malloc` ga `free` mos keladi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct N { int x; };\nauto p = make_unique<N>(N{6});\np->x *= 2;\ncout << p->x;",
+            "options": [
+              "12",
+              "6",
+              "2",
+              "36"
+            ],
+            "answer": 0,
+            "explanation": "Aqlli körsatkiçda ham `->` işlaydi."
+          },
+          {
+            "type": "concept",
+            "q": "`unique_ptr` ning foydasi nimada?",
+            "options": [
+              "Blok tugaganda obyektni özi öçiradi",
+              "Obyektni nusxalaydi",
+              "Dasturni tezlaştiradi",
+              "NULL ni taqiqlaydi"
+            ],
+            "answer": 0,
+            "explanation": "`delete` ni unutiş xavfi qolmaydi."
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda nima xato?",
+            "code": "struct N { int x; };\nN *p = nullptr;\ncout << p->x;",
+            "options": [
+              "Obyekt yöq: nullptr orqali murojaat dasturni qulatadi",
+              "nullptr örniga 1 kerak",
+              "x yaşirin maydon",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Avval tekşiring: `if (p) ...`."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct N { int x; };\nN a{1}, b{2};\nN *p = &a;\n*p = b;\nb.x = 7;\ncout << a.x;",
+            "options": [
+              "2",
+              "7",
+              "1",
+              "9"
+            ],
+            "answer": 0,
+            "explanation": "`*p = b` a ga b ning nusxasini yozdi. Keyingi özgariş a ga ta'sir qilmaydi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`N *p = new N[5];` qanday böşatiladi?",
+            "options": [
+              "delete[] p;",
+              "delete p;",
+              "delete p[5];",
+              "free p;"
+            ],
+            "answer": 0,
+            "explanation": "Massiv uçun kvadrat qavsli şakl."
+          },
+          {
+            "type": "concept",
+            "q": "Metod içidagi `this` nima?",
+            "options": [
+              "Metod çaqirilgan obyektning manzili",
+              "Obyekt nusxasi",
+              "Birinçi maydon",
+              "Struktura hajmi"
+            ],
+            "answer": 0,
+            "explanation": "Şuning uçun `this->x` deb yoziladi."
+          }
+        ],
+        "dual": [
+          {
+            "type": "concept",
+            "q": "`p->x` va `(*p).x` haqida töğri gap:",
+            "options": [
+              "Ikkala tilda ham bir xil ma'noda",
+              "Faqat C++ da işlaydi",
+              "Faqat C da işlaydi",
+              "Ular har xil natija beradi"
+            ],
+            "answer": 0,
+            "explanation": "`->` C va C++ da bir xil."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Struktura içidagi öz körsatkiçi:",
+            "options": [
+              "C: struct Tugun *k; C++: Tugun *k;",
+              "C: Tugun k; C++: Tugun k;",
+              "C: self *k; C++: this *k;",
+              "Ikkalasida ham faqat void *k"
+            ],
+            "answer": 0,
+            "explanation": "C da `typedef` tugamaguniça `struct` sözi kerak."
+          },
+          {
+            "type": "concept",
+            "q": "`->` operatori qaysi tilda bor?",
+            "options": [
+              "Ikkalasida ham",
+              "Faqat C",
+              "Faqat C++",
+              "Heç birida"
+            ],
+            "answer": 0,
+            "explanation": "C++ uni aqlli körsatkiçlar uçun ham qayta yuklaydi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Böş körsatkiçni tekşiriş:",
+            "options": [
+              "C: if (p != NULL); C++: if (p != nullptr)",
+              "C: if (p.null()); C++: if (p.empty())",
+              "Ikkalasida ham tekşirib bölmaydi",
+              "C: if (*p == 0); C++: if (*p == 0)"
+            ],
+            "answer": 0,
+            "explanation": "Ikkala tilda ham qisqaça `if (p)` işlaydi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Obyektni heap da yaratiş va öçiriş:",
+            "options": [
+              "C: malloc va free; C++: new va delete",
+              "C: new va delete; C++: malloc va free",
+              "Ikkalasida ham faqat free",
+              "Ikkalasida ham özi öçadi"
+            ],
+            "answer": 0,
+            "explanation": "C++ da `new` konstruktorni ham çaqiradi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Ikkala tilda ham natija bir xil:",
+            "code": "struct N { int x; };\nstruct N a = {4}, *p = &a, *q = p;\nq->x = 8;\nprintf(\"%d\", p->x);",
+            "options": [
+              "8",
+              "4",
+              "12",
+              "0"
+            ],
+            "answer": 0,
+            "explanation": "p va q bitta obyektga qaraydi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`(*p).x` da qavs nega kerak?",
+            "options": [
+              "Nuqta yulduzçadan oldin bajariladi",
+              "Çiroyli körinişi uçun",
+              "p son bölgani uçun",
+              "Qavs kerak emas"
+            ],
+            "answer": 0,
+            "explanation": "Qavssiz `*p.x` yozuvi `*(p.x)` deb tuşuniladi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Obyektni özgartiradigan funksiya parametri:",
+            "options": [
+              "C: T *p; C++: T *p yoki T &t",
+              "C: T &t; C++: T t",
+              "Ikkalasida ham T t",
+              "C: const T *p; C++: const T &t"
+            ],
+            "answer": 0,
+            "explanation": "C tilida havola (`&`) parametr yöq."
+          },
+          {
+            "type": "concept",
+            "q": "Katta strukturani manzil orqali uzatiş nima beradi?",
+            "options": [
+              "Nusxa olinmaydi, faqat manzil uzatiladi",
+              "Struktura kiçrayadi",
+              "Maydonlar şifrlanadi",
+              "Heç nima"
+            ],
+            "answer": 0,
+            "explanation": "64 bitli dasturda manzil 8 bayt."
+          },
+          {
+            "type": "concept",
+            "q": "Obyekt böşatilgandan keyin `p->x` ni öqiş mumkinmi?",
+            "options": [
+              "Yöq, u xotira endi bizniki emas",
+              "Ha, doim",
+              "Ha, bir marta",
+              "Faqat int maydonni"
+            ],
+            "answer": 0,
+            "explanation": "Böşatgaç, körsatkiçga `NULL` yoki `nullptr` bering."
+          }
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "moduleId": "module_30",
+      "title": "6-Bosqiç: Union va enum",
+      "desc": "enum, enum class, union, tegli union va variant.",
+      "icon": "",
+      "requiredXp": 1320,
+      "questions": {
+        "c": [
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "0 11",
+              "1 11",
+              "0 2",
+              "0 10"
+            ],
+            "answer": 0,
+            "explanation": "A = 0, B = 10, C = 11.",
+            "code": "enum { A, B = 10, C };\nint main() {\n    printf(\"%d %d\", A, C);\n    return 0;\n}"
+          },
+          {
+            "type": "concept",
+            "q": "`union` ning hajmi qanday aniqlanadi?",
+            "options": [
+              "Eng katta maydon hajmiga teng (tekislaş bilan)",
+              "Barça maydonlar yiğindisiga teng",
+              "Doim 8 bayt",
+              "Eng kiçik maydon hajmiga teng"
+            ],
+            "answer": 0,
+            "explanation": "Union maydonlari bitta xotira joyini böliş oladi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "enum K { DU, SE, CH };\nprintf(\"%d\", CH);",
+            "options": [
+              "2",
+              "3",
+              "0",
+              "1"
+            ],
+            "answer": 0,
+            "explanation": "Sanoq 0 dan boşlanadi: DU = 0, SE = 1, CH = 2."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "enum { A = 1, B = 2, C = 4 };\nprintf(\"%d\", A | C);",
+            "options": [
+              "5",
+              "7",
+              "4",
+              "14"
+            ],
+            "answer": 0,
+            "explanation": "1 | 4 = 101 (ikkilik) = 5."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`enum` da qiymat berilmasa, birinçi nom nimaga teng?",
+            "options": [
+              "0",
+              "1",
+              "-1",
+              "Tasodifiy"
+            ],
+            "answer": 0,
+            "explanation": "Keyingilari bittadan oşib boradi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "union U { int i; char c[4]; };\nprintf(\"%d\", (int)sizeof(union U));",
+            "options": [
+              "4",
+              "8",
+              "5",
+              "1"
+            ],
+            "answer": 0,
+            "explanation": "Ikkala maydon bitta 4 baytni böliş işlatadi."
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda nima xato?",
+            "code": "union V { int i; double d; } v;\nv.i = 5;\nv.d = 2.5;\nprintf(\"%d\", v.i);",
+            "options": [
+              "v.d yozilgaç, v.i dagi 5 yöqoladi",
+              "union da double bölmaydi",
+              "printf union ni bilmaydi",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Union da faqat oxirgi yozilgan maydon ma'noli."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "enum R { QIZIL, SARIQ, YASHIL } r = SARIQ;\nswitch (r) {\n    case QIZIL: printf(\"stop\"); break;\n    case SARIQ: printf(\"kut\"); break;\n    default: printf(\"yur\");\n}",
+            "options": [
+              "kut",
+              "stop",
+              "yur",
+              "kutyur"
+            ],
+            "answer": 0,
+            "explanation": "`switch` enum bilan qulay işlaydi."
+          },
+          {
+            "type": "concept",
+            "q": "Tegli union dagi teg nima qiladi?",
+            "options": [
+              "Hozir qaysi maydon faolligini eslab turadi",
+              "Xotirani tozalaydi",
+              "Maydonlarni saralaydi",
+              "Hajmni ikki barobar oşiradi"
+            ],
+            "answer": 0,
+            "explanation": "Odatda teg `enum` turida böladi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C da `enum` nomlari qanday qiymat?",
+            "options": [
+              "Butun son",
+              "Satr",
+              "Haqiqiy son",
+              "Körsatkiç"
+            ],
+            "answer": 0,
+            "explanation": "Şuning uçun ular massiv indeksi sifatida ham işlaydi."
+          }
+        ],
+        "cpp": [
+          {
+            "type": "multiple_choice",
+            "q": "`enum class Rang { QIZIL, KOK };` qiymatiga töğri murojaat:",
+            "options": [
+              "Rang::QIZIL",
+              "QIZIL",
+              "Rang.QIZIL",
+              "enum::QIZIL"
+            ],
+            "answer": 0,
+            "explanation": "`enum class` nomlari faqat tur nomi bilan yoziladi."
+          },
+          {
+            "type": "debug",
+            "q": "Bu qator nima uçun xato?",
+            "options": [
+              "enum class int ga öz-özidan aylanmaydi — static_cast<int> kerak",
+              "Kun::SESH mavjud emas",
+              "enum class da qiymat bölmaydi",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "`int n = static_cast<int>(Kun::SESH);` deb yoziş kerak.",
+            "code": "enum class Kun { DUSH, SESH };\nint n = Kun::SESH;"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "4",
+              "5",
+              "1",
+              "8"
+            ],
+            "answer": 0,
+            "explanation": "Union hajmi eng katta maydonga (int — 4 bayt) teng.",
+            "code": "union U { int i; char c; };\nint main() {\n    cout << sizeof(U);\n}"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "enum class R { A = 3, B };\ncout << static_cast<int>(R::B);",
+            "options": [
+              "4",
+              "3",
+              "1",
+              "B"
+            ],
+            "answer": 0,
+            "explanation": "A = 3, keyingisi 4."
+          },
+          {
+            "type": "concept",
+            "q": "`enum class` oddiy `enum` dan nimasi bilan yaxşi?",
+            "options": [
+              "Nomlar töqnaşmaydi va özidan int ga aylanmaydi",
+              "Kamroq xotira oladi",
+              "Satr saqlay oladi",
+              "Tezroq işlaydi"
+            ],
+            "answer": 0,
+            "explanation": "Nomga `Rang::QIZIL` deb murojaat qilinadi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C++17 da union örniga xavfsiz tur:",
+            "options": [
+              "std::variant",
+              "std::array",
+              "std::pair",
+              "std::set"
+            ],
+            "answer": 0,
+            "explanation": "U faol turni özi eslab turadi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "variant<int, string> v = 5;\nv = string(\"salom\");\ncout << v.index();",
+            "options": [
+              "1",
+              "0",
+              "2",
+              "5"
+            ],
+            "answer": 0,
+            "explanation": "`index()` faol tur raqamini beradi: int - 0, string - 1."
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda nima xato?",
+            "code": "enum class Rang { QIZIL };\nRang r = 0;",
+            "options": [
+              "int qiymat enum class ga özidan aylanmaydi",
+              "QIZIL kiçik harfda bölişi kerak",
+              "enum böş",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Töğrisi: `Rang r = Rang::QIZIL;`."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "enum Kun { DU = 1, SE, CH };\nint s = 0;\nfor (int k = DU; k <= CH; k++) s += k;\ncout << s;",
+            "options": [
+              "6",
+              "3",
+              "5",
+              "10"
+            ],
+            "answer": 0,
+            "explanation": "1 + 2 + 3 = 6."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`variant<int, string> v` dan butun sonni oliş:",
+            "options": [
+              "get<int>(v)",
+              "v.int()",
+              "v[int]",
+              "(int)v"
+            ],
+            "answer": 0,
+            "explanation": "Faol tur boşqa bölsa, `bad_variant_access` istisnosi otiladi."
+          }
+        ],
+        "dual": [
+          {
+            "type": "dual_diff",
+            "q": "enum farqi",
+            "options": [
+              "C++ enum class uçun static_cast<int>(Rang::QIZIL) kerak",
+              "Ikkalasida int x = QIZIL;",
+              "C++ da enum yöq",
+              "C da enum class bor"
+            ],
+            "answer": 0,
+            "explanation": "`enum class` qat'iy turli, C enum esa oddiy int.",
+            "code": "// C:   enum Rang { QIZIL };      int x = QIZIL;\n// C++: enum class Rang { QIZIL };  int x = ???;"
+          },
+          {
+            "type": "concept",
+            "q": "Tegli union (tagged union) nima?",
+            "options": [
+              "Qaysi maydon faolligini bildiruvçi enum + union juftligi",
+              "Faqat bitta maydonli union",
+              "Nomli union",
+              "Massivli union"
+            ],
+            "answer": 0,
+            "explanation": "Teg (enum) union içida hozir qaysi ma'lumot borligini aytadi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "enum özgaruvçisini e'lon qiliş:",
+            "options": [
+              "C: enum Rang r; C++: Rang r;",
+              "C: Rang r; C++: enum r;",
+              "C: int Rang; C++: auto Rang;",
+              "Ikkalasida ham mumkin emas"
+            ],
+            "answer": 0,
+            "explanation": "C da `typedef` bölsa, `enum` sözi yozilmaydi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Ikkala tilda ham natija bir xil:",
+            "code": "union U { int a; int b; } u;\nu.a = 7;\nu.b = 9;\nprintf(\"%d\", u.a);",
+            "options": [
+              "9",
+              "7",
+              "16",
+              "79"
+            ],
+            "answer": 0,
+            "explanation": "a va b bitta joyda turadi."
+          },
+          {
+            "type": "concept",
+            "q": "Union bir vaqtda neçta maydon qiymatini saqlaydi?",
+            "options": [
+              "Bitta",
+              "Ikkita",
+              "Hammasini",
+              "Heç birini"
+            ],
+            "answer": 0,
+            "explanation": "Maydonlar xotirada ustma-ust yotadi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Faol maydonni biliş:",
+            "options": [
+              "C: enum tegni özimiz yuritamiz; C++: std::variant özi biladi",
+              "C: union özi biladi; C++: bilib bölmaydi",
+              "Ikkalasida sizeof bilan",
+              "Ikkalasida typeof bilan"
+            ],
+            "answer": 0,
+            "explanation": "C++ da oddiy union işlatilsa, unda ham teg kerak."
+          },
+          {
+            "type": "concept",
+            "q": "Bir neçta `#define` örniga `enum` nega qulay?",
+            "options": [
+              "Qiymatlar bir guruhda turadi va özi raqamlanadi",
+              "Tezroq işlaydi",
+              "Faqat enum da son bor",
+              "Farqi yöq"
+            ],
+            "answer": 0,
+            "explanation": "Yangi nom qöşilsa, raqamlar özi yangilanadi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Ikkala tilda ham natija bir xil:",
+            "code": "enum { A, B = 5, C, D = 2 };\nprintf(\"%d%d%d%d\", A, B, C, D);",
+            "options": [
+              "0562",
+              "0123",
+              "0567",
+              "1562"
+            ],
+            "answer": 0,
+            "explanation": "A = 0, B = 5, C = 6, D = 2."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "struct va union xotirada nimasi bilan farq qiladi?",
+            "options": [
+              "struct da har maydonga alohida joy, union da umumiy joy",
+              "union da alohida, struct da umumiy",
+              "Farqi yöq",
+              "union faqat heap da turadi"
+            ],
+            "answer": 0,
+            "explanation": "Union hajmi eng katta maydonga qarab belgilanadi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Ikkita enum da bir xil `QIZIL` nomi:",
+            "options": [
+              "C: xato beradi; C++: enum class bilan mumkin",
+              "C: mumkin; C++: heç qaçon mumkin emas",
+              "Ikkalasida ham mumkin",
+              "Ikkalasida ham bitta enum bölişi şart"
+            ],
+            "answer": 0,
+            "explanation": "C da enum nomlari umumiy sohaga tuşadi."
+          }
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "moduleId": "module_24",
+      "title": "7-Bosqiç: Boğlangan röyxat",
+      "desc": "Tugun, röyxatga qöşiş, qidiriş va öçiriş, std::list.",
+      "icon": "",
+      "requiredXp": 1390,
+      "questions": {
+        "c": [
           {
             "type": "multiple_choice",
             "q": "Röyxatning oxirgi tugunida keyingi maydoni nimaga teng?",
@@ -14963,18 +14257,6 @@ const QUIZ_ARENA_DATA = {
             ],
             "answer": 0,
             "explanation": "Avval `T *t = r->k;`, keyin `free(r); r = t;`."
-          },
-          {
-            "type": "concept",
-            "q": "Nega struktura öz turidagi obyektni içiga ololmaydi, körsatkiçni esa oladi?",
-            "options": [
-              "Obyekt çeksiz katta bölib ketardi, körsatkiç esa 8 bayt",
-              "Kompilyator sekinlaşadi",
-              "Bu faqat C++ da mumkin",
-              "Ikkalasi ham mumkin"
-            ],
-            "answer": 0,
-            "explanation": "Körsatkiç hajmi oldindan ma'lum."
           },
           {
             "type": "multiple_choice",
@@ -15025,21 +14307,46 @@ const QUIZ_ARENA_DATA = {
             ],
             "answer": 0,
             "explanation": "FIFO. Stekda esa aksinça: LIFO."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct T { int q; struct T *k; };\nstruct T c = {3, NULL}, b = {2, &c}, a = {1, &b};\na.k = b.k;\nfor (struct T *p = &a; p; p = p->k) printf(\"%d \", p->q);",
+            "options": [
+              "1 3 ",
+              "1 2 3 ",
+              "2 3 ",
+              "1 2 "
+            ],
+            "answer": 0,
+            "explanation": "`a.k = b.k` örtadagi tugunni çetlab ötdi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Yangi `t` tugunini röyxat boşiga qöşiş:",
+            "options": [
+              "t->k = bosh; bosh = t;",
+              "bosh = t; t->k = bosh;",
+              "bosh->k = t;",
+              "t = bosh;"
+            ],
+            "answer": 0,
+            "explanation": "Avval ulanadi, keyin boş köçiriladi."
+          },
+          {
+            "type": "concept",
+            "q": "Röyxat boşining manzili yöqolsa nima böladi?",
+            "options": [
+              "Tugunlarga yetib bölmaydi, xotira oqadi",
+              "Röyxat özi öçadi",
+              "Oxirgi tugun boşga aylanadi",
+              "Heç nima özgarmaydi"
+            ],
+            "answer": 0,
+            "explanation": "Bir tomonlama röyxatda yöl faqat boşdan boşlanadi."
           }
         ],
         "cpp": [
-          {
-            "type": "multiple_choice",
-            "q": "C++ da böş körsatkiç:",
-            "options": [
-              "nullptr",
-              "NONE",
-              "void",
-              "empty"
-            ],
-            "answer": 0,
-            "explanation": "C++11 dan boşlab `NULL` örniga tavsiya etiladi."
-          },
           {
             "type": "predict_output",
             "q": "Kod ekranga nima çiqaradi?",
@@ -15143,15 +14450,28 @@ const QUIZ_ARENA_DATA = {
           {
             "type": "predict_output",
             "q": "Kod ekranga nima çiqaradi?",
-            "code": "struct T { int q; };\nT t{10};\nT *f(bool bor) { return bor ? &t : nullptr; }\nint main() {\n    if (T *p = f(true)) p->q += 5;\n    cout << t.q;\n}",
+            "code": "list<int> r = {1, 2, 3};\nr.reverse();\nr.pop_front();\nfor (int x : r) cout << x << \" \";",
             "options": [
-              "15",
-              "10",
-              "5",
-              "0"
+              "2 1 ",
+              "3 2 1 ",
+              "1 2 ",
+              "2 3 "
             ],
             "answer": 0,
-            "explanation": "`if (T *p = ...)` körsatkiçni yaratib, darhol tekşiradi."
+            "explanation": "Ağdarilgandan keyin 3 2 1, birinçisi olib taşlandi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "queue<int> q;\nq.push(4);\nq.push(7);\nq.pop();\ncout << q.front();",
+            "options": [
+              "7",
+              "4",
+              "11",
+              "2"
+            ],
+            "answer": 0,
+            "explanation": "Navbatda birinçi kelgan 4 birinçi çiqdi."
           }
         ],
         "dual": [
@@ -15169,18 +14489,6 @@ const QUIZ_ARENA_DATA = {
           },
           {
             "type": "dual_diff",
-            "q": "Struktura içidagi öz körsatkiçi:",
-            "options": [
-              "C: struct Tugun *k; C++: Tugun *k;",
-              "C: Tugun k; C++: Tugun k;",
-              "C: self *k; C++: this *k;",
-              "Ikkalasida ham faqat void *k"
-            ],
-            "answer": 0,
-            "explanation": "C da `typedef` tugamaguniça `struct` sözi kerak."
-          },
-          {
-            "type": "dual_diff",
             "q": "Tayyor röyxat:",
             "options": [
               "C: yöq, özimiz yozamiz; C++: std::list",
@@ -15190,18 +14498,6 @@ const QUIZ_ARENA_DATA = {
             ],
             "answer": 0,
             "explanation": "C standart kutubxonasida konteynerlar yöq."
-          },
-          {
-            "type": "concept",
-            "q": "`->` operatori qaysi tilda bor?",
-            "options": [
-              "Ikkalasida ham",
-              "Faqat C",
-              "Faqat C++",
-              "Heç birida"
-            ],
-            "answer": 0,
-            "explanation": "C++ uni aqlli körsatkiçlar uçun ham qayta yuklaydi."
           },
           {
             "type": "dual_diff",
@@ -15253,18 +14549,6 @@ const QUIZ_ARENA_DATA = {
             "explanation": "Massivda hamma elementni suriş kerak."
           },
           {
-            "type": "dual_diff",
-            "q": "Böş körsatkiçni tekşiriş:",
-            "options": [
-              "C: if (p != NULL); C++: if (p != nullptr)",
-              "C: if (p.null()); C++: if (p.empty())",
-              "Ikkalasida ham tekşirib bölmaydi",
-              "C: if (*p == 0); C++: if (*p == 0)"
-            ],
-            "answer": 0,
-            "explanation": "Ikkala tilda ham qisqaça `if (p)` işlaydi."
-          },
-          {
             "type": "concept",
             "q": "Xotirani özi tozalaydigan variant:",
             "options": [
@@ -15275,19 +14559,179 @@ const QUIZ_ARENA_DATA = {
             ],
             "answer": 0,
             "explanation": "Destruktor hamma tugunni öçiradi."
+          },
+          {
+            "type": "concept",
+            "q": "Halqasimon röyxatda oxirgi tugun qayerga qaraydi?",
+            "options": [
+              "Birinçi tugunga",
+              "NULL ga",
+              "Öziga",
+              "Örtadagi tugunga"
+            ],
+            "answer": 0,
+            "explanation": "Navbatma-navbat öyinlarda qulay."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Bitta tugunni xotiradan öçiriş:",
+            "options": [
+              "C: free(t); C++: delete t;",
+              "C: delete t; C++: free(t);",
+              "C: t = 0; C++: t = 0;",
+              "Ikkalasida ham remove(t)"
+            ],
+            "answer": 0,
+            "explanation": "Oldin `t->k` ni saqlab qöyiş kerak."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Ikki tomonlama röyxat tugunida neçta körsatkiç bor?",
+            "options": [
+              "2",
+              "1",
+              "3",
+              "0"
+            ],
+            "answer": 0,
+            "explanation": "Oldingi va keyingi tugun manzillari."
           }
         ]
       }
     },
     {
-      "id": 25,
-      "moduleId": "module_25",
-      "title": "25-Bosqiç: Fayllar: qöşimça",
-      "desc": "CSV tahlili, massivga yuklaş, fseek/ftell, seekg/seekp, yozuvni joyida özgartiriş.",
+      "id": 18,
+      "moduleId": "module_18",
+      "title": "8-9-10-Bosqiç: Fayllar",
+      "desc": "fopen, fprintf, fscanf, fstream, ikkilik fayl, CSV, fseek va seekg.",
       "icon": "",
-      "requiredXp": 1600,
+      "requiredXp": 1460,
       "questions": {
         "c": [
+          {
+            "type": "multiple_choice",
+            "q": "Faylni öqiş uçun qaysi rejim işlatiladi?",
+            "options": [
+              "r",
+              "w",
+              "a",
+              "x"
+            ],
+            "answer": 0,
+            "explanation": "\"r\" — read (öqiş).",
+            "code": "FILE *f = fopen(\"a.txt\", \"___\");"
+          },
+          {
+            "type": "concept",
+            "q": "`\"w\"` rejimida mavjud fayl oçilsa nima böladi?",
+            "options": [
+              "Eski mazmuni öçirilib, fayl böş holda oçiladi",
+              "Oxiriga qöşiladi",
+              "Xato beradi",
+              "Faqat öqiş mumkin"
+            ],
+            "answer": 0,
+            "explanation": "Qöşiş uçun \"a\" kerak."
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda nima yetişmaydi?",
+            "options": [
+              "f == NULL tekşiruvi",
+              "fclose oldin çaqirilişi",
+              "& belgisi ortiqça",
+              "Heç narsa"
+            ],
+            "answer": 0,
+            "explanation": "Fayl oçilmasa f = NULL va fscanf dasturni yiqitadi.",
+            "code": "FILE *f = fopen(\"data.txt\", \"r\");\nfscanf(f, \"%d\", &n);"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Faylga formatlangan matn yozadigan funksiya:",
+            "options": [
+              "fprintf",
+              "printf",
+              "fscanf",
+              "fopen"
+            ],
+            "answer": 0,
+            "explanation": "fprintf(f, ...) — printf ning fayl versiyasi."
+          },
+          {
+            "type": "predict_output",
+            "q": "`fscanf` muvaffaqiyatli 2 ta qiymat öqisa nima qaytaradi?",
+            "options": [
+              "2",
+              "1",
+              "0",
+              "EOF"
+            ],
+            "answer": 0,
+            "explanation": "fscanf öqilgan qiymatlar sonini qaytaradi; fayl tugasa EOF.",
+            "code": "int k = fscanf(f, \"%s %d\", ism, &ball);"
+          },
+          {
+            "type": "concept",
+            "q": "`fgets(q, 100, f)` qanday işlaydi?",
+            "options": [
+              "Qatorni (\\n bilan birga) köpi bilan 99 belgigaça öqiydi",
+              "Faqat bitta sözni öqiydi",
+              "100 ta qatorni öqiydi",
+              "Faylni öçiradi"
+            ],
+            "answer": 0,
+            "explanation": "Oxiriga '\\0' qöşadi; fayl tugasa NULL qaytaradi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Ikkilik faylga struktura yozadigan funksiya:",
+            "options": [
+              "fwrite",
+              "fprintf",
+              "fputs",
+              "fputc"
+            ],
+            "answer": 0,
+            "explanation": "fwrite(manzil, hajm, soni, f) baytlarni bevosita yozadi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Har bir yozuv 12 bayt. `fseek(f, 2 * 12, SEEK_SET)` dan keyin `fread` qaysi yozuvni öqiydi?",
+            "options": [
+              "3-yozuvni (indeks 2)",
+              "2-yozuvni",
+              "1-yozuvni",
+              "Oxirgisini"
+            ],
+            "answer": 0,
+            "explanation": "24 bayt — oldindagi 2 ta yozuv ötkazib yuborildi."
+          },
+          {
+            "type": "debug",
+            "q": "Bu sikl nima uçun oxirgi qatorni ikki marta çiqarişi mumkin?",
+            "options": [
+              "feof faqat öqiş muvaffaqiyatsiz bölgandan keyin rost böladi — fgets natijasini tekşiriş kerak",
+              "fgets 2 marta öqiydi",
+              "printf xato",
+              "Bunday bölmaydi"
+            ],
+            "answer": 0,
+            "explanation": "Töğrisi: `while (fgets(q, 100, f) != NULL)`.",
+            "code": "while (!feof(f)) {\n    fgets(q, 100, f);\n    printf(\"%s\", q);\n}"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Faylni yopadigan funksiya:",
+            "options": [
+              "fclose",
+              "fend",
+              "close",
+              "fstop"
+            ],
+            "answer": 0,
+            "explanation": "fclose buferdagi ma'lumotni yozib, faylni yopadi."
+          },
           {
             "type": "multiple_choice",
             "q": "`ftell(f)` nimani qaytaradi?",
@@ -15413,6 +14857,129 @@ const QUIZ_ARENA_DATA = {
           }
         ],
         "cpp": [
+          {
+            "type": "multiple_choice",
+            "q": "Faylga yoziş uçun qaysi C++ oqim klassi işlatiladi?",
+            "options": [
+              "ofstream",
+              "ifstream",
+              "istream",
+              "cin"
+            ],
+            "answer": 0,
+            "explanation": "o — output (çiqiş), i — input (kiriş)."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Fayl oxiriga qöşiş uçun bayroq:",
+            "options": [
+              "ios::app",
+              "ios::in",
+              "ios::trunc",
+              "ios::end"
+            ],
+            "answer": 0,
+            "explanation": "app — append.",
+            "code": "ofstream f(\"log.txt\", ___);"
+          },
+          {
+            "type": "predict_output",
+            "q": "Fayl \"5 7 9\" ni saqlaydi. Kod nima çiqaradi?",
+            "options": [
+              "21",
+              "5",
+              "9",
+              "579"
+            ],
+            "answer": 0,
+            "explanation": "Sikl barça sonlarni öqiydi: 5 + 7 + 9.",
+            "code": "ifstream in(\"s.txt\");\nint x, s = 0;\nwhile (in >> x) s += x;\ncout << s;"
+          },
+          {
+            "type": "concept",
+            "q": "`ofstream` obyektini yopiş uçun nima qiliş kerak?",
+            "options": [
+              "Doiradan çiqqanda özi yopiladi (xohlasa close())",
+              "Albatta fclose çaqiriş",
+              "delete qiliş",
+              "Heç qaçon yopilmaydi"
+            ],
+            "answer": 0,
+            "explanation": "Destruktor faylni yopadi — RAII."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Fayldan butun qatorni öqiş:",
+            "options": [
+              "getline(in, qator)",
+              "in >> qator",
+              "in.get(qator)",
+              "fgets(in, qator)"
+            ],
+            "answer": 0,
+            "explanation": "`>>` faqat bitta sözni (probelgaça) öqiydi."
+          },
+          {
+            "type": "debug",
+            "q": "Fayl oçilganini qanday tekşiramiz?",
+            "options": [
+              "if (!in) { ... }",
+              "if (in == NULL)",
+              "if (in.size() == 0)",
+              "Tekşirib bölmaydi"
+            ],
+            "answer": 0,
+            "explanation": "Oqim xato holatida bölsa `!in` rost böladi.",
+            "code": "ifstream in(\"yoq.txt\");"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Ikkilik rejimda oçiş bayroği:",
+            "options": [
+              "ios::binary",
+              "ios::bin",
+              "ios::raw",
+              "ios::byte"
+            ],
+            "answer": 0,
+            "explanation": "Masalan: `ofstream out(\"a.bin\", ios::binary);`."
+          },
+          {
+            "type": "concept",
+            "q": "`out.write(...)` qanday turdagi manzil oladi?",
+            "options": [
+              "const char* (reinterpret_cast bilan aylantiriladi)",
+              "int*",
+              "string",
+              "void"
+            ],
+            "answer": 0,
+            "explanation": "`out.write(reinterpret_cast<const char*>(&obj), sizeof obj);`."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "fstream da öqiş joyini siljituvçi metod:",
+            "options": [
+              "seekg",
+              "seekp",
+              "tellp",
+              "move"
+            ],
+            "answer": 0,
+            "explanation": "g — get (öqiş), p — put (yoziş)."
+          },
+          {
+            "type": "debug",
+            "q": "Nima uçun `std::string` maydonli strukturani `write` bilan bayt-bayt yoziş notöğri?",
+            "options": [
+              "string içida matnga körsatkiç saqlanadi — faylga matn emas, manzil yoziladi",
+              "string yozib bölmaydi",
+              "write faqat int yozadi",
+              "Notöğri emas"
+            ],
+            "answer": 0,
+            "explanation": "Bunday holatda maydonlarni alohida, matn sifatida yoziş kerak."
+          },
           {
             "type": "multiple_choice",
             "q": "Öqiş kursorini siljitadigan metod:",
@@ -15541,6 +15108,128 @@ const QUIZ_ARENA_DATA = {
         "dual": [
           {
             "type": "dual_diff",
+            "q": "Faylga yoziş: C va C++",
+            "options": [
+              "C++ da oqim operatori << va avtomatik yopiliş",
+              "Ikkalasi bir xil sintaksis",
+              "C++ da faylga yozib bölmaydi",
+              "C da << işlaydi"
+            ],
+            "answer": 0,
+            "explanation": "C++ oqimlari cout bilan bir xil işlaydi.",
+            "code": "// C:   FILE *f = fopen(\"a.txt\", \"w\"); fprintf(f, \"%d\", x); fclose(f);\n// C++: ofstream f(\"a.txt\"); f << x;"
+          },
+          {
+            "type": "dual_diff",
+            "q": "Qatorni öqiş: C dagi `fgets` ning C++ muqobili:",
+            "options": [
+              "getline",
+              "cin >>",
+              "read",
+              "gets"
+            ],
+            "answer": 0,
+            "explanation": "getline qatorni \\n siz öqiydi, fgets esa \\n ni ham saqlaydi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Fayl oçilmaganini tekşiriş",
+            "options": [
+              "C: if (f == NULL);  C++: if (!in)",
+              "Ikkalasida: if (f == NULL)",
+              "Ikkalasida: if (!f.open)",
+              "Tekşiriş kerak emas"
+            ],
+            "answer": 0,
+            "explanation": "Ikkala tilda ham tekşiriş muhim."
+          },
+          {
+            "type": "concept",
+            "q": "Matnli va ikkilik fayl farqi:",
+            "options": [
+              "Matnli — inson öqiydigan belgilar, ikkilik — xotiradagi baytlar",
+              "Ikkilik faqat 0 va 1 harflari",
+              "Farqi yöq",
+              "Matnli fayl kattaroq bölmaydi"
+            ],
+            "answer": 0,
+            "explanation": "Ikkilik yoziş tez va ixçam, lekin matn muharririda öqib bölmaydi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Qöşiş rejimi",
+            "options": [
+              "C: \"a\"; C++: ios::app",
+              "C: \"w\"; C++: ios::out",
+              "C: \"r+\"; C++: ios::in",
+              "C: \"x\"; C++: ios::ate"
+            ],
+            "answer": 0,
+            "explanation": "Ikkalasi ham faylning oxiriga yozadi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Ikkilik yoziş: C `fwrite` ning C++ muqobili:",
+            "options": [
+              "ostream::write",
+              "operator<<",
+              "getline",
+              "put"
+            ],
+            "answer": 0,
+            "explanation": "`out.write(ptr, n)` — n baytni yozadi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Ikkala tilda ham: \"10 20 x 30\" faylidan sonlarni öqiş sikli neçta sonni öqiydi?",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "0"
+            ],
+            "answer": 0,
+            "explanation": "\"x\" son emas — öqiş töxtaydi; faqat 10 va 20 öqiladi.",
+            "code": "// C:   while (fscanf(f, \"%d\", &n) == 1) k++;\n// C++: while (in >> n) k++;"
+          },
+          {
+            "type": "dual_diff",
+            "q": "Faylni yopiş",
+            "options": [
+              "C da fclose qölda, C++ oqimi destruktorida özi yopiladi",
+              "Ikkalasida qölda",
+              "Ikkalasida avtomatik",
+              "C++ da yopiş mumkin emas"
+            ],
+            "answer": 0,
+            "explanation": "C++ da RAII tufayli faylni yopiş unutilmaydi."
+          },
+          {
+            "type": "concept",
+            "q": "Fayl içida joy siljitiş:",
+            "options": [
+              "C: fseek; C++: seekg / seekp",
+              "C: seekg; C++: fseek",
+              "Ikkalasida rewind faqat",
+              "Siljitib bölmaydi"
+            ],
+            "answer": 0,
+            "explanation": "fseek(f, siljiş, SEEK_SET) ↔ in.seekg(siljiş)."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Faylga yozilgan ma'lumot qaçon diskka tuşadi?",
+            "options": [
+              "Bufer tölganda, fflush / flush yoki yopilganda",
+              "Har bir belgi darhol",
+              "Faqat dastur tugaganda",
+              "Heç qaçon"
+            ],
+            "answer": 0,
+            "explanation": "Şuning uçun faylni yopiş (yoki flush) muhim."
+          },
+          {
+            "type": "dual_diff",
             "q": "Kursorni 100-baytga köçiriş (öqiş uçun):",
             "options": [
               "C: fseek(f, 100, SEEK_SET); C++: f.seekg(100)",
@@ -15664,12 +15353,399 @@ const QUIZ_ARENA_DATA = {
       }
     },
     {
+      "id": 31,
+      "moduleId": "module_31",
+      "title": "11-Bosqiç: Operatorlarni yuklaş",
+      "desc": "Bir nomli funksiyalar, operator+, operator==, operator<<.",
+      "icon": "",
+      "requiredXp": 1530,
+      "questions": {
+        "c": [
+          {
+            "type": "concept",
+            "q": "C tilida funksiya yuklaş (overloading) bormi?",
+            "options": [
+              "Yöq — har bir variantga alohida nom beriladi",
+              "Ha",
+              "Ha, faqat int uçun",
+              "Ha, C99 dan"
+            ],
+            "answer": 0,
+            "explanation": "Masalan `maks_int`, `maks_double`."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C dasturida `int maks(int,int)` va `double maks(double,double)` ikkalasi bölsa:",
+            "options": [
+              "Kompilyatsiya xatosi",
+              "Ikkalasi işlaydi",
+              "Oxirgisi qoladi",
+              "Ogohlantiriş xolos"
+            ],
+            "answer": 0,
+            "explanation": "C da nom takrorlanmasligi kerak."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "9",
+              "6",
+              "4",
+              "19"
+            ],
+            "answer": 0,
+            "explanation": "maks(4, 9) = 9, maks(9, 6) = 9.",
+            "code": "int maks_int(int a, int b) { return a > b ? a : b; }\nint main() {\n    printf(\"%d\", maks_int(maks_int(4, 9), 6));\n}"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "typedef struct { int x, y; } V;\nV qosh(V a, V b) { V c = {a.x + b.x, a.y + b.y}; return c; }\nint main(void) {\n    V a = {1, 2}, b = {3, 4}, c = qosh(a, b);\n    printf(\"%d %d\", c.x, c.y);\n}",
+            "options": [
+              "4 6",
+              "3 7",
+              "1 2",
+              "10 0"
+            ],
+            "answer": 0,
+            "explanation": "C da qöşiş oddiy funksiya bilan yoziladi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C da ikkita `V` strukturasini qöşiş qanday yoziladi?",
+            "options": [
+              "V c = qosh(a, b);",
+              "V c = a + b;",
+              "V c = a.operator+(b);",
+              "V c = {a + b};"
+            ],
+            "answer": 0,
+            "explanation": "`qosh` funksiyasini özimiz yozamiz."
+          },
+          {
+            "type": "debug",
+            "q": "Bu C kodida nima xato?",
+            "code": "typedef struct { int x; } V;\nV a = {1}, b = {2};\nV c = a + b;",
+            "options": [
+              "C da + strukturalar uçun işlamaydi",
+              "V da maydon yöq",
+              "c ga joy ajratilmagan",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Funksiya yoziş kerak: `qosh(a, b)`."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C kutubxonasida int va double modulini nima hisoblaydi?",
+            "options": [
+              "abs va fabs: ikki xil nom",
+              "Bitta abs",
+              "Bitta mod",
+              "sqrt va pow"
+            ],
+            "answer": 0,
+            "explanation": "Overloading yöqligi uçun har turga alohida nom berilgan."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "typedef struct { int x, y; } V;\nint teng(V a, V b) { return a.x == b.x && a.y == b.y; }\nint main(void) {\n    V a = {1, 2}, b = {1, 2}, c = {2, 1};\n    printf(\"%d%d\", teng(a, b), teng(a, c));\n}",
+            "options": [
+              "10",
+              "11",
+              "01",
+              "00"
+            ],
+            "answer": 0,
+            "explanation": "Birinçi juftlik teng, ikkinçisi yöq."
+          },
+          {
+            "type": "concept",
+            "q": "C da `a + b + c` ga mos zanjir:",
+            "options": [
+              "qosh(qosh(a, b), c)",
+              "qosh(a, b, c, qosh)",
+              "qosh(a) + qosh(b)",
+              "qosh(a; b; c)"
+            ],
+            "answer": 0,
+            "explanation": "Içki çaqiruv natijasi taşqisiga beriladi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "typedef struct { int x, y; } V;\nV kop(V a, int k) { a.x *= k; a.y *= k; return a; }\nint main(void) {\n    V a = {2, 5}, b = kop(a, 3);\n    printf(\"%d %d\", a.x, b.y);\n}",
+            "options": [
+              "2 15",
+              "6 15",
+              "2 5",
+              "6 5"
+            ],
+            "answer": 0,
+            "explanation": "Parametr nusxa, şuning uçun `a` özgarmadi."
+          }
+        ],
+        "cpp": [
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "cid",
+              "iid",
+              "ccd",
+              "cdi"
+            ],
+            "answer": 0,
+            "explanation": "char, int, double versiyalari mos ravişda.",
+            "code": "void f(int)    { cout << \"i\"; }\nvoid f(double) { cout << \"d\"; }\nvoid f(char)   { cout << \"c\"; }\nint main() { f('x'); f(2); f(2.0); }"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`cout << obj` işlaşi uçun qaysi funksiya yoziladi?",
+            "options": [
+              "ostream &operator<<(ostream &, const T &)",
+              "void print(T)",
+              "T::operator cout()",
+              "string toString()"
+            ],
+            "answer": 0,
+            "explanation": "ostream qaytarilişi zanjir uçun kerak."
+          },
+          {
+            "type": "concept",
+            "q": "Faqat qaytariş turi bilan farq qiladigan funksiyalarni yuklaş mumkinmi?",
+            "options": [
+              "Yöq — parametrlar farq qilişi kerak",
+              "Ha",
+              "Faqat class içida",
+              "Faqat template bilan"
+            ],
+            "answer": 0,
+            "explanation": "Kompilyator çaqiruvdan qaytariş turini bilmaydi."
+          },
+          {
+            "type": "debug",
+            "q": "Bu qator nima uçun xato beradi?",
+            "options": [
+              "int va double aralaş — qaysi versiya ekanini kompilyator tanlay olmaydi (ambiguous)",
+              "maks yuklanmaydi",
+              "4.5 xato son",
+              "Xato bermaydi"
+            ],
+            "answer": 0,
+            "explanation": "Yeçim: maks(3.0, 4.5) yoki aniq tur aylantiriş.",
+            "code": "int maks(int a, int b);\ndouble maks(double a, double b);\nmaks(3, 4.5);"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct V { int x, y; };\nV operator+(V a, V b) { return {a.x + b.x, a.y + b.y}; }\nint main() {\n    V c = V{1, 2} + V{3, 4};\n    cout << c.y;\n}",
+            "options": [
+              "6",
+              "4",
+              "10",
+              "2"
+            ],
+            "answer": 0,
+            "explanation": "y maydonlari qöşildi: 2 + 4."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Qaysi operatorni qayta yuklab bölmaydi?",
+            "options": [
+              "::",
+              "+",
+              "==",
+              "[]"
+            ],
+            "answer": 0,
+            "explanation": "`.`, `::`, `?:` va `sizeof` ham taqiqlangan."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "struct K {\n    int s;\n    bool operator==(const K &b) const { return s == b.s; }\n};\nint main() {\n    K a{3}, b{3}, c{4};\n    cout << (a == b) << (a == c);\n}",
+            "options": [
+              "10",
+              "11",
+              "01",
+              "00"
+            ],
+            "answer": 0,
+            "explanation": "true - 1, false - 0 bölib çiqadi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`h++` (postfiks) qaysi e'lon bilan yoziladi?",
+            "options": [
+              "operator++(int)",
+              "operator++()",
+              "operator+(1)",
+              "operator--(int)"
+            ],
+            "answer": 0,
+            "explanation": "`int` parametri faqat ikki şaklni farqlaş uçun kerak."
+          },
+          {
+            "type": "concept",
+            "q": "`operator+=` odatda nimani qaytaradi?",
+            "options": [
+              "Obyektning öziga havola (*this)",
+              "Yangi nusxa",
+              "true yoki false",
+              "Heç nima"
+            ],
+            "answer": 0,
+            "explanation": "Şunda `a += b += c` ham işlaydi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`sort` öz strukturangizni saralaşi uçun qaysi operator kerak?",
+            "options": [
+              "operator<",
+              "operator=",
+              "operator<<",
+              "operator()"
+            ],
+            "answer": 0,
+            "explanation": "Yoki `sort` ga lambda beriladi."
+          }
+        ],
+        "dual": [
+          {
+            "type": "dual_diff",
+            "q": "Bir xil nomli funksiyalar",
+            "options": [
+              "C++ da overloading bor, C da yöq",
+              "Ikkalasida bor",
+              "Faqat C da bor",
+              "Ikkalasida yöq"
+            ],
+            "answer": 0,
+            "explanation": "C da nomga tur qöşiladi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Operatorlarni yuklaş",
+            "options": [
+              "Faqat C++ da operator+ yoziş mumkin",
+              "Ikkalasida a + b işlaydi",
+              "C da operator yuklaş bor",
+              "C++ da ham funksiya kerak"
+            ],
+            "answer": 0,
+            "explanation": "C da struktura uçun + operatori aniqlanmaydi.",
+            "code": "// C:   Kasr c = kasr_qoş(a, b);\n// C++: Kasr c = a + b;"
+          },
+          {
+            "type": "dual_diff",
+            "q": "Strukturani ekranga çiqariş:",
+            "options": [
+              "C: öz funksiyamiz chop(a); C++: cout << a",
+              "C: cout << a; C++: chop(a)",
+              "Ikkalasida ham printf(a)",
+              "Mumkin emas"
+            ],
+            "answer": 0,
+            "explanation": "C++ da buning uçun `operator<<` yoziladi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Ikki obyekt tengligi:",
+            "options": [
+              "C: teng(a, b); C++: a == b (operator== bilan)",
+              "C: a == b; C++: teng(a, b) şart",
+              "Ikkalasida ham a = b",
+              "Ikkalasida ham strcmp"
+            ],
+            "answer": 0,
+            "explanation": "C da `==` strukturalarga qöllanmaydi."
+          },
+          {
+            "type": "concept",
+            "q": "C++ da yangi belgi, masalan `**` operatorini yaratsa böladimi?",
+            "options": [
+              "Yöq, faqat mavjud operatorlar yuklanadi",
+              "Ha, istalganini",
+              "Ha, faqat sonlar uçun",
+              "Faqat C++20 dan"
+            ],
+            "answer": 0,
+            "explanation": "Ustunlik tartibini ham özgartirib bölmaydi."
+          },
+          {
+            "type": "concept",
+            "q": "Bir nomli funksiyalardan keraklisini kompilyator qanday tanlaydi?",
+            "options": [
+              "Argumentlar soni va turiga qarab",
+              "Qaytariş turiga qarab",
+              "Birinçi yozilganini oladi",
+              "Tasodifiy"
+            ],
+            "answer": 0,
+            "explanation": "Mos variant topilmasa yoki ikkitasi teng bölsa, xato beradi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Modul hisoblaş:",
+            "options": [
+              "C: abs, labs, fabs; C++: bitta std::abs",
+              "C: std::abs; C++: fabs şart",
+              "Ikkalasida ham mod",
+              "C: yöq; C++: abs"
+            ],
+            "answer": 0,
+            "explanation": "Overloading bitta nomni hamma turga ulaydi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Ikkala tilda ham natija bir xil:",
+            "code": "int kv(int a) { return a * a; }\nint main(void) {\n    printf(\"%d\", kv(3) + kv(4));\n}",
+            "options": [
+              "25",
+              "49",
+              "12",
+              "7"
+            ],
+            "answer": 0,
+            "explanation": "9 + 16 = 25."
+          },
+          {
+            "type": "concept",
+            "q": "`operator+` içida ayiriş yozsa nima böladi?",
+            "options": [
+              "Kompilyator ruxsat beradi, lekin kod çalğitadi",
+              "Kompilyatsiya xatosi",
+              "Dastur qulaydi",
+              "Özi töğrilanadi"
+            ],
+            "answer": 0,
+            "explanation": "Operator ma'nosi kutilganidek bölsin."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Saralaş mezonini beriş:",
+            "options": [
+              "C: qsort ga funksiya; C++: operator< yoki lambda",
+              "C: operator<; C++: qsort şart",
+              "Ikkalasida ham mezon kerak emas",
+              "C: lambda; C++: makros"
+            ],
+            "answer": 0,
+            "explanation": "C dagi funksiya manfiy, 0 yoki musbat son qaytaradi."
+          }
+        ]
+      }
+    },
+    {
       "id": 26,
       "moduleId": "module_26",
-      "title": "26-Bosqiç: Xatolar va istisnolar",
+      "title": "12-Bosqiç: Xatolar va istisnolar",
       "desc": "Xato kodi, errno, assert, setjmp; try, throw, catch va öz istisno turlari.",
       "icon": "",
-      "requiredXp": 1670,
+      "requiredXp": 1600,
       "questions": {
         "c": [
           {
@@ -16049,9 +16125,398 @@ const QUIZ_ARENA_DATA = {
       }
     },
     {
+      "id": 21,
+      "moduleId": "module_21",
+      "title": "13-Bosqiç: Qoliplar va STL",
+      "desc": "template, void*, vector, map, sort, accumulate.",
+      "icon": "",
+      "requiredXp": 1670,
+      "questions": {
+        "c": [
+          {
+            "type": "multiple_choice",
+            "q": "C da umumiy (generic) saralaş funksiyasi:",
+            "options": [
+              "qsort",
+              "sort",
+              "std::sort",
+              "order"
+            ],
+            "answer": 0,
+            "explanation": "qsort `void*` va element hajmi bilan istalgan turni saralaydi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "9",
+              "5",
+              "7",
+              "3"
+            ],
+            "answer": 0,
+            "explanation": "Qavslar tufayli ((2 + 1) * (2 + 1)) = 9.",
+            "code": "#define KV(x) ((x) * (x))\nint main() {\n    printf(\"%d\", KV(2 + 1));\n}"
+          },
+          {
+            "type": "debug",
+            "q": "Bu makrosda nima xavfli?",
+            "options": [
+              "Qavs yöq: 2 + 1 * 2 + 1 = 5 böladi",
+              "Makros bölmaydi",
+              "x int emas",
+              "Xavf yöq"
+            ],
+            "answer": 0,
+            "explanation": "Makros parametrlarini doim qavsga oling.",
+            "code": "#define KV(x) x * x\nint a = KV(2 + 1);"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`qsort` ning soliştiruvçi funksiyasi qanday turda?",
+            "options": [
+              "int (*)(const void *, const void *)",
+              "bool (*)(int, int)",
+              "void (*)(void)",
+              "int (*)(int)"
+            ],
+            "answer": 0,
+            "explanation": "Manfiy / 0 / musbat qaytaradi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "9 3 1",
+              "1 3 9",
+              "3 9 1",
+              "9 1 3"
+            ],
+            "answer": 0,
+            "explanation": "b − a — kamayiş tartibida saralaydi.",
+            "code": "int cmp(const void *a, const void *b) { return *(int*)b - *(int*)a; }\nint main() {\n    int a[] = {3, 9, 1};\n    qsort(a, 3, sizeof(int), cmp);\n    printf(\"%d %d %d\", a[0], a[1], a[2]);\n}"
+          },
+          {
+            "type": "concept",
+            "q": "C da şablon (template) örniga nima işlatiladi?",
+            "options": [
+              "void* + sizeof yoki makroslar",
+              "template kalit sözi",
+              "class",
+              "Heç narsa"
+            ],
+            "answer": 0,
+            "explanation": "Bular tur tekşiruvisiz, şuning uçun xavfliroq."
+          },
+          {
+            "type": "concept",
+            "q": "C da \"luğat\" (söz → son) qanday yasaladi?",
+            "options": [
+              "Struktura massivi + qölda qidiriş (yoki xeş jadval)",
+              "map turi bilan",
+              "dict bilan",
+              "Mumkin emas"
+            ],
+            "answer": 0,
+            "explanation": "C standart kutubxonasida tayyor konteyner yöq."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "#define MAKS(a, b) ((a) > (b) ? (a) : (b))\nint main(void) {\n    printf(\"%d\", MAKS(3, 8) + 1);\n}",
+            "options": [
+              "9",
+              "8",
+              "4",
+              "3"
+            ],
+            "answer": 0,
+            "explanation": "Kattasi 8, ustiga 1 qöşildi."
+          },
+          {
+            "type": "concept",
+            "q": "`void *p` dagi qiymatni öqişdan oldin nima qilinadi?",
+            "options": [
+              "Kerakli turdagi körsatkiçga ötkaziladi",
+              "free qilinadi",
+              "p++ qilinadi",
+              "Heç nima, töğridan-töğri *p"
+            ],
+            "answer": 0,
+            "explanation": "Masalan `*(int *)p`."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C11 da argument turiga qarab ifoda tanlaydigan vosita:",
+            "options": [
+              "_Generic",
+              "template",
+              "typeof_switch",
+              "auto"
+            ],
+            "answer": 0,
+            "explanation": "Makros bilan birga işlatiladi."
+          }
+        ],
+        "cpp": [
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "12 3",
+              "12 3.0",
+              "7 3.5",
+              "Kompilyatsiya xatosi"
+            ],
+            "answer": 0,
+            "explanation": "int uçun 12, double uçun 3 (cout 3.0 ni 3 deb çiqaradi).",
+            "code": "template <typename T>\nT kop(T a, T b) { return a * b; }\nint main() {\n    cout << kop(3, 4) << \" \" << kop(1.5, 2.0);\n}"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "18",
+              "58",
+              "81",
+              "21"
+            ],
+            "answer": 0,
+            "explanation": "Saralangan: 1, 2, 5, 8.",
+            "code": "vector<int> v = {5, 2, 8, 1};\nsort(v.begin(), v.end());\ncout << v[0] << v[3];"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Sözlarni alifbo tartibida, takrorlanmasdan saqlaydigan konteyner:",
+            "options": [
+              "set<string>",
+              "vector<string>",
+              "string[]",
+              "queue<string>"
+            ],
+            "answer": 0,
+            "explanation": "set elementlarni saralangan va noyob holda saqlaydi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "223",
+              "212",
+              "323",
+              "225"
+            ],
+            "answer": 0,
+            "explanation": "a — 2, n — 2, harflar: a, b, n — 3.",
+            "code": "map<char, int> m;\nfor (char c : string(\"banan\")) m[c]++;\ncout << m['a'] << m['n'] << m.size();"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`accumulate` qaysi sarlavha faylida?",
+            "options": [
+              "<numeric>",
+              "<algorithm>",
+              "<vector>",
+              "<cmath>"
+            ],
+            "answer": 0,
+            "explanation": "sort, find, count — <algorithm> da, accumulate — <numeric> da."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "3 1",
+              "3 7",
+              "1 3",
+              "4 1"
+            ],
+            "answer": 0,
+            "explanation": "4 lar soni — 3, 7 ning indeksi — 1.",
+            "code": "vector<int> v = {4, 7, 4, 1, 4};\ncout << count(v.begin(), v.end(), 4) << \" \"\n     << (find(v.begin(), v.end(), 7) - v.begin());"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "template <typename T, int N>\nint soni(T (&)[N]) { return N; }\nint main() {\n    int a[] = {1, 2, 3, 4};\n    cout << soni(a);\n}",
+            "options": [
+              "4",
+              "16",
+              "1",
+              "3"
+            ],
+            "answer": 0,
+            "explanation": "N massiv uzunligidan avtomatik aniqlandi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "code": "template <typename T>\nstruct Q {\n    T v;\n    T ikki() { return v + v; }\n};\nint main() {\n    Q<string> q{\"ab\"};\n    cout << q.ikki();\n}",
+            "options": [
+              "abab",
+              "ab2",
+              "aabb",
+              "ab ab"
+            ],
+            "answer": 0,
+            "explanation": "`string` uçun `+` ulaydi."
+          },
+          {
+            "type": "debug",
+            "q": "Bu çaqiruvda nima xato?",
+            "code": "template <typename T>\nT maks(T a, T b) { return a > b ? a : b; }\n\nmaks(3, 4.5);",
+            "options": [
+              "T ni aniqlab bölmaydi: int va double aralaş",
+              "T böş qolgan",
+              "return yetişmaydi",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Yeçim: `maks<double>(3, 4.5)`."
+          },
+          {
+            "type": "concept",
+            "q": "Qolipdan haqiqiy funksiya qaçon yaratiladi?",
+            "options": [
+              "Kompilyatsiyada, işlatilgan har bir tur uçun",
+              "Dastur işlayotganda",
+              "Faqat int uçun bir marta",
+              "Heç qaçon"
+            ],
+            "answer": 0,
+            "explanation": "Işlatilmagan tur uçun kod yaratilmaydi."
+          }
+        ],
+        "dual": [
+          {
+            "type": "dual_diff",
+            "q": "Saralaş: C va C++",
+            "options": [
+              "C++ sort turni biladi va odatda tezroq; C qsort void* bilan işlaydi",
+              "Ikkalasi bir xil",
+              "C da saralaş yöq",
+              "C++ da qsort yöq"
+            ],
+            "answer": 0,
+            "explanation": "sort şablon bölgani uçun soliştiriş inline qilinadi.",
+            "code": "// C:   qsort(a, n, sizeof(int), cmp);\n// C++: sort(v.begin(), v.end());"
+          },
+          {
+            "type": "dual_diff",
+            "q": "Umumiy kod yoziş",
+            "options": [
+              "C: makros / void*; C++: template",
+              "Ikkalasida template",
+              "C: template; C++: makros",
+              "Ikkalasida mumkin emas"
+            ],
+            "answer": 0,
+            "explanation": "Şablon tur xavfsiz."
+          },
+          {
+            "type": "concept",
+            "q": "Makros va şablon farqi:",
+            "options": [
+              "Makros matnni almaştiradi (tur tekşirilmaydi), şablon kompilyator tomonidan tur bilan tekşiriladi",
+              "Farqi yöq",
+              "Şablon C da ham bor",
+              "Makros tezroq va xavfsizroq"
+            ],
+            "answer": 0,
+            "explanation": "`KV(i++)` kabi holatlarda makros ikki marta hisoblaydi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Luğat (söz → son)",
+            "options": [
+              "C da struktura massivi va qölda qidiriş; C++ da map<string, int>",
+              "Ikkalasida map",
+              "C da map, C++ da yöq",
+              "Ikkalasida mumkin emas"
+            ],
+            "answer": 0,
+            "explanation": "STL tayyor, sinalgan konteynerlar beradi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Ikkala variant ham nima çiqaradi?",
+            "options": [
+              "123",
+              "312",
+              "321",
+              "6"
+            ],
+            "answer": 0,
+            "explanation": "Saralangan: 1, 2, 3.",
+            "code": "// C:   int a[] = {3, 1, 2}; qsort(...ösiş...); printf(\"%d\", a[0] * 100 + a[1] * 10 + a[2]);\n// C++: vector<int> v = {3, 1, 2}; sort(...); cout << v[0] * 100 + v[1] * 10 + v[2];"
+          },
+          {
+            "type": "concept",
+            "q": "STL nima?",
+            "options": [
+              "C++ ning şablonlar asosidagi standart kutubxonasi: konteynerlar, iteratorlar, algoritmlar",
+              "C kutubxonasi",
+              "Kompilyator",
+              "Fayl formati"
+            ],
+            "answer": 0,
+            "explanation": "Standard Template Library."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Ösuvçi massiv",
+            "options": [
+              "C: malloc/realloc qölda; C++: vector",
+              "Ikkalasida vector",
+              "C da avtomatik",
+              "C++ da yöq"
+            ],
+            "answer": 0,
+            "explanation": "vector — STL konteyneri."
+          },
+          {
+            "type": "concept",
+            "q": "Iterator nima?",
+            "options": [
+              "Konteyner elementlari böyiça yuruvçi \"körsatkiç\"ga öxşaş obyekt",
+              "Sikl özgaruvçisi",
+              "Massiv ölçami",
+              "Funksiya nomi"
+            ],
+            "answer": 0,
+            "explanation": "v.begin() — birinçi element, v.end() — oxirgisidan keyingi joy."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Istalgan tur uçun stek:",
+            "options": [
+              "C: void * saqlaydigan stek; C++: template <typename T> class Stek",
+              "C: template; C++: void * şart",
+              "Ikkalasida ham faqat int",
+              "Mumkin emas"
+            ],
+            "answer": 0,
+            "explanation": "Qolipda tur tekşiriladi, `void *` da esa yöq."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`template` qaysi tilda bor?",
+            "options": [
+              "Faqat C++",
+              "Faqat C",
+              "Ikkalasida ham",
+              "Heç birida"
+            ],
+            "answer": 0,
+            "explanation": "C da makros, `void *` va `_Generic` işlatiladi."
+          }
+        ]
+      }
+    },
+    {
       "id": 27,
       "moduleId": "module_27",
-      "title": "27-Bosqiç: Grafika",
+      "title": "14-Bosqiç: Grafika",
       "desc": "Matnli diagramma, funksiya grafigi, SVG va BMP fayllar, animatsiya kadrlari.",
       "icon": "",
       "requiredXp": 1740,
@@ -16437,7 +16902,7 @@ const QUIZ_ARENA_DATA = {
     {
       "id": 28,
       "moduleId": "module_28",
-      "title": "28-Bosqiç: Preprotsessor, kutubxona",
+      "title": "15-Bosqiç: Preprotsessor",
       "desc": "#define, #if, #ifdef, #include, header himoyasi, .h va .c fayllar.",
       "icon": "",
       "requiredXp": 1810,
@@ -16821,10 +17286,784 @@ const QUIZ_ARENA_DATA = {
       }
     },
     {
+      "id": 19,
+      "moduleId": "module_19",
+      "title": "Qöşimça 1: OOP: klass va obyekt",
+      "desc": "class, private/public, konstruktor, destruktor, this, static.",
+      "icon": "",
+      "requiredXp": 1880,
+      "questions": {
+        "c": [
+          {
+            "type": "concept",
+            "q": "C tilida klass (class) bormi?",
+            "options": [
+              "Yöq — OOP ğoyasi struct + funksiyalar bilan taqlid qilinadi",
+              "Ha, C99 dan beri",
+              "Ha, faqat C11 da",
+              "Ha, lekin metodsiz"
+            ],
+            "answer": 0,
+            "explanation": "class — C++ tuşunçasi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C da \"metod\"ni taqlid qiliş usuli:",
+            "options": [
+              "void hisob_deposit(Hisob *h, double s);",
+              "void Hisob::deposit(double s);",
+              "h.deposit(s);",
+              "Hisob->deposit(s);"
+            ],
+            "answer": 0,
+            "explanation": "Birinçi parametr sifatida strukturaga körsatkiç uzatiladi.",
+            "code": "typedef struct { double balans; } Hisob;"
+          },
+          {
+            "type": "concept",
+            "q": "C strukturasida maydonni yaşiriş (private) mumkinmi?",
+            "options": [
+              "Töğridan-töğri yöq — istalgan kod maydonga tega oladi",
+              "Ha, private kalit sözi bilan",
+              "Ha, static bilan",
+              "Ha, const bilan"
+            ],
+            "answer": 0,
+            "explanation": "C da kiriş huquqlari yöq; yaşiriş faqat \"opaque pointer\" kabi usullar bilan."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "21",
+              "33",
+              "12",
+              "11"
+            ],
+            "answer": 0,
+            "explanation": "Har bir struktura öz `n` iga ega.",
+            "code": "typedef struct { int n; } Sanagich;\nvoid bos(Sanagich *s) { s->n++; }\nint main() {\n    Sanagich a = {0}, b = {0};\n    bos(&a); bos(&a); bos(&b);\n    printf(\"%d%d\", a.n, b.n);\n}"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C da konstruktor vazifasini nima bajaradi?",
+            "options": [
+              "Qölda çaqiriladigan init funksiyasi",
+              "Kompilyator yaratadigan maxsus funksiya",
+              "main funksiyasi",
+              "typedef"
+            ],
+            "answer": 0,
+            "explanation": "Masalan `vaqt_init(&v, 9, 30);` — uni unutmaslik dasturçi zimmasida."
+          },
+          {
+            "type": "concept",
+            "q": "C++ dagi `this` ning C dagi muqobili:",
+            "options": [
+              "Funksiyaga aniq uzatiladigan struktura körsatkiçi (self)",
+              "Global özgaruvçi",
+              "static özgaruvçi",
+              "Muqobili yöq"
+            ],
+            "answer": 0,
+            "explanation": "C++ kompilyatori ham ički tomonda this ni yaşirin parametr qiladi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C da barça \"obyektlar\" uçun umumiy hisoblagiç qanday yasaladi?",
+            "options": [
+              "Fayl darajasidagi static özgaruvçi bilan",
+              "Struktura maydoni bilan",
+              "Lokal özgaruvçi bilan",
+              "Mumkin emas"
+            ],
+            "answer": 0,
+            "explanation": "`static int jami = 0;` — C++ dagi static a'zoning muqobili."
+          },
+          {
+            "type": "debug",
+            "q": "Bu C kodida nima xavfli?",
+            "options": [
+              "bufer_free çaqirilmagan — xotira oqadi",
+              "malloc notöğri",
+              "struct içida körsatkiç bölmaydi",
+              "Heç narsa"
+            ],
+            "answer": 0,
+            "explanation": "C da destruktor yöq, tozalaş qölda.",
+            "code": "typedef struct { int *data; } Bufer;\nvoid bufer_init(Bufer *b) { b->data = malloc(100 * sizeof(int)); }\nint main() { Bufer b; bufer_init(&b); return 0; }"
+          },
+          {
+            "type": "concept",
+            "q": "OOP ning tört asosiy tamoyili:",
+            "options": [
+              "Inkapsulyatsiya, meros, polimorfizm, abstraksiya",
+              "Sikl, şart, funksiya, massiv",
+              "Stek, heap, fayl, körsatkiç",
+              "C, C++, Java, Python"
+            ],
+            "answer": 0,
+            "explanation": "Bu tamoyillar tildan qat'i nazar bir xil."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "2 3",
+              "1 3",
+              "3 3",
+              "2 2"
+            ],
+            "answer": 0,
+            "explanation": "a = 1, b = 2, c = 3; jami = 3.",
+            "code": "static int jami = 0;\ntypedef struct { int id; } T;\nvoid init(T *t) { t->id = ++jami; }\nint main() {\n    T a, b, c;\n    init(&a); init(&b); init(&c);\n    printf(\"%d %d\", b.id, jami);\n}"
+          }
+        ],
+        "cpp": [
+          {
+            "type": "multiple_choice",
+            "q": "`class` da a'zolarning standart kiriş huquqi:",
+            "options": [
+              "private",
+              "public",
+              "protected",
+              "static"
+            ],
+            "answer": 0,
+            "explanation": "struct da esa public."
+          },
+          {
+            "type": "debug",
+            "q": "Qaysi qator xato?",
+            "options": [
+              "(2) — x private",
+              "(1) — set private",
+              "Ikkalasi",
+              "Heç biri"
+            ],
+            "answer": 0,
+            "explanation": "x ga taşqaridan murojaat qilib bölmaydi.",
+            "code": "class A {\n    int x;\npublic:\n    void set(int v) { x = v; }\n};\nint main() {\n    A a;\n    a.set(5);   // (1)\n    a.x = 7;    // (2)\n}"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "++-|-",
+              "++|--",
+              "+-+|-",
+              "+|+--"
+            ],
+            "answer": 0,
+            "explanation": "b içki blokda: yaratiladi va blok tugaşi bilan öçadi; a esa main oxirida.",
+            "code": "class T {\npublic:\n    T()  { cout << \"+\"; }\n    ~T() { cout << \"-\"; }\n};\nint main() {\n    T a;\n    { T b; }\n    cout << \"|\";\n}"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Konstruktor haqida qaysi gap töğri?",
+            "options": [
+              "Nomi klass nomi bilan bir xil va qaytariş turi yöq",
+              "void qaytaradi",
+              "Faqat bitta bölişi mumkin",
+              "Qölda çaqirilişi şart"
+            ],
+            "answer": 0,
+            "explanation": "Konstruktorlar yuklanişi (bir neçta bölişi) mumkin."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "3",
+              "1",
+              "0",
+              "Kompilyatsiya xatosi"
+            ],
+            "answer": 0,
+            "explanation": "static a'zo barça obyektlar uçun bitta.",
+            "code": "class A {\n    inline static int n = 0;\npublic:\n    A() { n++; }\n    static int soni() { return n; }\n};\nint main() {\n    A a, b, c;\n    cout << A::soni();\n}"
+          },
+          {
+            "type": "concept",
+            "q": "`this` nima?",
+            "options": [
+              "Metod çaqirilgan joriy obyektning manzili",
+              "Klass nomi",
+              "Asos klass",
+              "Yangi obyekt"
+            ],
+            "answer": 0,
+            "explanation": "`this->x` — joriy obyektning x maydoni."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Initsializatsiya röyxati qanday yoziladi?",
+            "options": [
+              "A(int v) : x(v) {}",
+              "A(int v) { : x(v) }",
+              "A(int v) -> x(v) {}",
+              "A(int v) = x(v) {}"
+            ],
+            "answer": 0,
+            "explanation": "Ikki nuqtadan keyin maydon(qiymat) juftliklari."
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda nima bölyapti?",
+            "options": [
+              "A a(); — funksiya e'loni, obyekt yaratilmaydi, heç narsa çiqmaydi",
+              "\"A\" çiqadi",
+              "Kompilyatsiya xatosi",
+              "Ikki marta \"A\""
+            ],
+            "answer": 0,
+            "explanation": "\"Most vexing parse\": obyekt uçun `A a;` yoki `A a{};`.",
+            "code": "class A { public: A() { cout << \"A\"; } };\nint main() {\n    A a();\n}"
+          },
+          {
+            "type": "concept",
+            "q": "`int getX() const` dagi `const` nimani bildiradi?",
+            "options": [
+              "Metod obyekt maydonlarini özgartirmaydi",
+              "Qaytarilgan qiymat özgarmas",
+              "Metod static",
+              "Metod virtual"
+            ],
+            "answer": 0,
+            "explanation": "const obyektlar uçun faqat const metodlarni çaqiriş mumkin."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "20",
+              "-180",
+              "70",
+              "100"
+            ],
+            "answer": 0,
+            "explanation": "100 − 30 = 70; 200 rad etiladi; 70 − 50 = 20.",
+            "code": "class Hisob {\n    double b = 100;\npublic:\n    bool yech(double s) { if (s > b) return false; b -= s; return true; }\n    double qoldiq() const { return b; }\n};\nint main() {\n    Hisob h;\n    h.yech(30); h.yech(200); h.yech(50);\n    cout << h.qoldiq();\n}"
+          }
+        ],
+        "dual": [
+          {
+            "type": "dual_diff",
+            "q": "Metod çaqiriş: C va C++",
+            "options": [
+              "C++ da obyekt manzili (this) yaşirin uzatiladi",
+              "C da this bor",
+              "C++ da manzil uzatib bölmaydi",
+              "Ikkalasi bir xil"
+            ],
+            "answer": 0,
+            "explanation": "C dagi birinçi parametr — C++ ning this i.",
+            "code": "// C:   hisob_deposit(&h, 500);\n// C++: h.deposit(500);"
+          },
+          {
+            "type": "dual_diff",
+            "q": "Inkapsulyatsiya",
+            "options": [
+              "C++ da private bilan majburiy; C da faqat kelişuv asosida",
+              "Ikkalasida private bor",
+              "C da kuçliroq",
+              "Ikkalasida yöq"
+            ],
+            "answer": 0,
+            "explanation": "C++ kompilyatori private maydonga murojaatni taqiqlaydi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Obyekt yaratiş va tozalaş",
+            "options": [
+              "C++ da konstruktor/destruktor avtomatik; C da init/free qölda",
+              "Ikkalasida avtomatik",
+              "Ikkalasida qölda",
+              "C da avtomatik"
+            ],
+            "answer": 0,
+            "explanation": "Bu RAII ning asosi."
+          },
+          {
+            "type": "concept",
+            "q": "C++ obyektining xotiradagi körinişi qanday?",
+            "options": [
+              "Oddiy C strukturasiga öxşaş: faqat maydonlar (+ virtual bölsa vtable körsatkiçi)",
+              "Har bir obyektda metodlar kodi nusxalanadi",
+              "Faqat metodlar saqlanadi",
+              "Heap da saqlanadi doim"
+            ],
+            "answer": 0,
+            "explanation": "Metodlar kodi bitta, obyektlarda faqat ma'lumot."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Umumiy hisoblagiç",
+            "options": [
+              "C: fayl darajasidagi static özgaruvçi; C++: static a'zo",
+              "Ikkalasida global özgaruvçi majburiy",
+              "C da static a'zo bor",
+              "C++ da imkoni yöq"
+            ],
+            "answer": 0,
+            "explanation": "C++ da u klass içida, nomlar fazosi toza qoladi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Getter/setter",
+            "options": [
+              "C da ham funksiya sifatida yoziladi, lekin maydonni töğridan-töğri özgartirişni taqiqlab bölmaydi",
+              "C da yozib bölmaydi",
+              "C++ da kerak emas",
+              "Faqat C da bor"
+            ],
+            "answer": 0,
+            "explanation": "C++ private bilan setterni majburiy yöl qiladi."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "OOP ning qaysi tamoyili ma'lumotni yaşiriş bilan boğliq?",
+            "options": [
+              "Inkapsulyatsiya",
+              "Meros",
+              "Polimorfizm",
+              "Rekursiya"
+            ],
+            "answer": 0,
+            "explanation": "Ma'lumot va uni boşqaruvçi metodlar bitta kapsulada."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Struktura bilan klass: qaysi biri C da ham bor?",
+            "options": [
+              "Faqat struct",
+              "Faqat class",
+              "Ikkalasi",
+              "Heç biri"
+            ],
+            "answer": 0,
+            "explanation": "class — faqat C++ da."
+          },
+          {
+            "type": "predict_output",
+            "q": "Ikkala variant ham nima çiqaradi?",
+            "options": [
+              "6",
+              "5",
+              "23",
+              "Xato"
+            ],
+            "answer": 0,
+            "explanation": "Hisob bir xil, faqat C++ da u metod içida.",
+            "code": "// C:   typedef struct { int a, b; } T;  T t = {2, 3};  printf(\"%d\", t.a * t.b);\n// C++: class T { public: int a, b; int kop() const { return a * b; } };  T t{2, 3}; cout << t.kop();"
+          },
+          {
+            "type": "concept",
+            "q": "Nima uçun C++ da OOP afzal?",
+            "options": [
+              "Kompilyator qoidalarni (private, konstruktor, destruktor) majburlaydi va xatolar kamayadi",
+              "C++ har doim tezroq",
+              "C da struct bölmaydi",
+              "C da funksiya bölmaydi"
+            ],
+            "answer": 0,
+            "explanation": "Ğoya bir xil, lekin C++ da uni buziş qiyin."
+          }
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "moduleId": "module_20",
+      "title": "Qöşimça 2: OOP: meros va polimorfizm",
+      "desc": "Base va derived klasslar, virtual, override, abstrakt klass.",
+      "icon": "",
+      "requiredXp": 1950,
+      "questions": {
+        "c": [
+          {
+            "type": "concept",
+            "q": "C tilida merosni qanday taqlid qilinadi?",
+            "options": [
+              "Asos strukturani hosila strukturaning birinçi maydoni qilib",
+              "extends kalit sözi bilan",
+              ": public bilan",
+              "Taqlid qilib bölmaydi"
+            ],
+            "answer": 0,
+            "explanation": "`struct It { Hayvon asos; ... };`."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "C da polimorfizm (dinamik tanlov) nima bilan yasaladi?",
+            "options": [
+              "Funksiya körsatkiçlari bilan",
+              "virtual kalit sözi bilan",
+              "Makroslar bilan",
+              "goto bilan"
+            ],
+            "answer": 0,
+            "explanation": "Strukturada funksiya körsatkiçi — qölda yasalgan vtable."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "10 25",
+              "25 10",
+              "10 10",
+              "5 5"
+            ],
+            "answer": 0,
+            "explanation": "Har bir obyekt öz funksiyasini çaqiradi.",
+            "code": "typedef struct { int (*f)(int); } Op;\nint ikki(int x) { return 2 * x; }\nint kvadrat(int x) { return x * x; }\nint main() {\n    Op a = {ikki}, b = {kvadrat};\n    printf(\"%d %d\", a.f(5), b.f(5));\n}"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Funksiya körsatkiçi maydonini töğri e'lon qiliş:",
+            "options": [
+              "double (*yuza)(const Shakl *s);",
+              "double *yuza(const Shakl *s);",
+              "double yuza*(Shakl s);",
+              "function yuza;"
+            ],
+            "answer": 0,
+            "explanation": "Qavs içidagi `*yuza` — körsatkiç ekanini bildiradi."
+          },
+          {
+            "type": "concept",
+            "q": "Nima uçun asos struktura aynan BIRINÇI maydon qilib qöyiladi?",
+            "options": [
+              "Şunda hosila strukturaning manzili asos strukturaning manziliga teng böladi va (Asos*) ga aylantiriş xavfsiz",
+              "Kompilyator talab qiladi",
+              "Xotira tejaladi",
+              "Farqi yöq"
+            ],
+            "answer": 0,
+            "explanation": "Bu C da \"meros\"ning poydevori."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "3",
+              "9",
+              "12",
+              "Aniqlanmagan"
+            ],
+            "answer": 0,
+            "explanation": "Muşukning boşida Hayvon joylaşgan.",
+            "code": "typedef struct { int yosh; } Hayvon;\ntypedef struct { Hayvon asos; int jon; } Mushuk;\nint main() {\n    Mushuk m = {{3}, 9};\n    Hayvon *h = (Hayvon *)&m;\n    printf(\"%d\", h->yosh);\n}"
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda nima xato?",
+            "options": [
+              "Funksiya körsatkiçi boşlanğiç qiymat olmagan — tasodifiy manzil çaqiriladi",
+              "ovoz void bölmaydi",
+              "h.ovoz() sintaksisi xato",
+              "Xato yöq"
+            ],
+            "answer": 0,
+            "explanation": "Körsatkiçni avval funksiyaga boğlaş kerak.",
+            "code": "typedef struct { void (*ovoz)(void); } Hayvon;\nint main() {\n    Hayvon h;\n    h.ovoz();\n}"
+          },
+          {
+            "type": "concept",
+            "q": "Statik va dinamik boğlaniş farqi:",
+            "options": [
+              "Statik — kompilyatsiyada, dinamik — dastur işlayotganda tanlanadi",
+              "Ikkalasi bir xil",
+              "Dinamik tezroq",
+              "Statik faqat C++ da"
+            ],
+            "answer": 0,
+            "explanation": "C da oddiy çaqiruv statik, funksiya körsatkiçi orqali — dinamik."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Qaysi standart C funksiyasi funksiya körsatkiçini parametr qilib oladi?",
+            "options": [
+              "qsort",
+              "printf",
+              "malloc",
+              "strlen"
+            ],
+            "answer": 0,
+            "explanation": "qsort ga soliştiruvçi funksiya beriladi."
+          },
+          {
+            "type": "concept",
+            "q": "C da \"vtable\" ğoyasi nima?",
+            "options": [
+              "Har bir tur uçun funksiya körsatkiçlari jadvali",
+              "Massivlar jadvali",
+              "Özgaruvçilar röyxati",
+              "Fayl jadvali"
+            ],
+            "answer": 0,
+            "explanation": "C++ kompilyatori aynan şuni avtomatik yasaydi."
+          }
+        ],
+        "cpp": [
+          {
+            "type": "multiple_choice",
+            "q": "`It` klassi `Hayvon` dan public meros olişi:",
+            "options": [
+              "class It : public Hayvon {};",
+              "class It extends Hayvon {};",
+              "class It(Hayvon) {};",
+              "class It < Hayvon {};"
+            ],
+            "answer": 0,
+            "explanation": "C++ sintaksisi: ikki nuqta va kiriş turi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "1342",
+              "3124",
+              "1324",
+              "3142"
+            ],
+            "answer": 0,
+            "explanation": "Yaratiş: A, B (1, 3). Öçiriş: B, A (4, 2).",
+            "code": "struct A { A() { cout << 1; } ~A() { cout << 2; } };\nstruct B : A { B() { cout << 3; } ~B() { cout << 4; } };\nint main() { B b; }"
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "B",
+              "A",
+              "AB",
+              "Kompilyatsiya xatosi"
+            ],
+            "answer": 0,
+            "explanation": "f virtual — haqiqiy tur (B) versiyasi işlaydi.",
+            "code": "struct A { virtual void f() { cout << \"A\"; } };\nstruct B : A { void f() override { cout << \"B\"; } };\nint main() {\n    B b;\n    A &r = b;\n    r.f();\n}"
+          },
+          {
+            "type": "concept",
+            "q": "`virtual void f() = 0;` nima?",
+            "options": [
+              "Sof virtual funksiya — klassni abstrakt qiladi",
+              "f ni 0 qaytaradigan qiladi",
+              "f ni öçiradi",
+              "Standart qiymat"
+            ],
+            "answer": 0,
+            "explanation": "Bunday klassdan obyekt yaratib bölmaydi."
+          },
+          {
+            "type": "debug",
+            "q": "Bu kodda qanday muammo bor?",
+            "options": [
+              "Asos destruktori virtual emas — ~Hosila çaqirilmaydi, xotira oqadi",
+              "new Hosila xato",
+              "delete a kerak emas",
+              "Muammo yöq"
+            ],
+            "answer": 0,
+            "explanation": "Asos klass destruktori virtual bölişi kerak.",
+            "code": "struct Asos { ~Asos() {} };\nstruct Hosila : Asos { int *p = new int[100]; ~Hosila() { delete[] p; } };\nint main() {\n    Asos *a = new Hosila;\n    delete a;\n}"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "`override` kalit sözining vazifasi:",
+            "options": [
+              "Metod asos virtual metodini almaştirişini kompilyatorga tekşirtiradi",
+              "Metodni tezlaştiradi",
+              "Metodni yaşiradi",
+              "Metodni static qiladi"
+            ],
+            "answer": 0,
+            "explanation": "Nomi yoki parametri xato bölsa, kompilyator xato beradi."
+          },
+          {
+            "type": "concept",
+            "q": "`protected` a'zo:",
+            "options": [
+              "Klass va undan meros olganlarga oçiq, taşqaridan yaşirin",
+              "Hammaga oçiq",
+              "Faqat klassning özi uçun",
+              "Faqat main uçun"
+            ],
+            "answer": 0,
+            "explanation": "private va public orasidagi daraja."
+          },
+          {
+            "type": "predict_output",
+            "q": "Kod ekranga nima çiqaradi?",
+            "options": [
+              "13",
+              "5",
+              "25",
+              "Kompilyatsiya xatosi"
+            ],
+            "answer": 0,
+            "explanation": "4 + 9 = 13.",
+            "code": "struct S { virtual int y() const = 0; virtual ~S() = default; };\nstruct K : S { int a; K(int a) : a(a) {} int y() const override { return a * a; } };\nint main() {\n    vector<unique_ptr<S>> v;\n    v.push_back(make_unique<K>(2));\n    v.push_back(make_unique<K>(3));\n    int s = 0;\n    for (auto &p : v) s += p->y();\n    cout << s;\n}"
+          },
+          {
+            "type": "multiple_choice",
+            "q": "Asos klass metodini hosila klassdan aniq çaqiriş:",
+            "options": [
+              "Asos::metod()",
+              "super.metod()",
+              "base->metod()",
+              "this::metod()"
+            ],
+            "answer": 0,
+            "explanation": "Masalan `Xodim::maosh()`."
+          },
+          {
+            "type": "debug",
+            "q": "Qiymat böyiça nusxalaşda nima yöqoladi?",
+            "options": [
+              "Hosila qismi kesiladi (slicing) — \"A\" çiqadi",
+              "\"B\" çiqadi",
+              "Kompilyatsiya xatosi",
+              "Dastur yiqiladi"
+            ],
+            "answer": 0,
+            "explanation": "Polimorfizm uçun körsatkiç yoki havola kerak.",
+            "code": "struct A { virtual void f() { cout << \"A\"; } };\nstruct B : A { void f() override { cout << \"B\"; } };\nint main() { B b; A a = b; a.f(); }"
+          }
+        ],
+        "dual": [
+          {
+            "type": "dual_diff",
+            "q": "Meros: C va C++",
+            "options": [
+              "C da asos struktura maydon sifatida kiritiladi; C++ da til darajasida meros bor",
+              "Ikkalasida : public",
+              "C da extends",
+              "C++ da meros yöq"
+            ],
+            "answer": 0,
+            "explanation": "Ğoya bir xil — xotira körinişi ham öxşaş.",
+            "code": "// C:   struct It { struct Hayvon asos; char zoti[20]; };\n// C++: class It : public Hayvon { string zoti; };"
+          },
+          {
+            "type": "dual_diff",
+            "q": "Polimorfizm: C va C++",
+            "options": [
+              "C da funksiya körsatkiçlari, C++ da virtual funksiyalar",
+              "Ikkalasida virtual",
+              "Ikkalasida switch",
+              "C da imkoni yöq"
+            ],
+            "answer": 0,
+            "explanation": "virtual — kompilyator yasaydigan funksiya körsatkiçlari jadvali."
+          },
+          {
+            "type": "concept",
+            "q": "vtable qaysi tilda avtomatik yasaladi?",
+            "options": [
+              "C++ (virtual metodlar bölsa)",
+              "C",
+              "Ikkalasida",
+              "Heç birida"
+            ],
+            "answer": 0,
+            "explanation": "C da uni qölda yasaymiz."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Asos qismini boşlaş",
+            "options": [
+              "C: asos_init(&h->asos, ...) qölda; C++: : Asos(...) initsializatsiya röyxatida",
+              "Ikkalasida avtomatik",
+              "C++ da qölda çaqiriladi",
+              "C da kerak emas"
+            ],
+            "answer": 0,
+            "explanation": "C++ asos konstruktorini kafolatlab çaqiradi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Hosila obyektni asos körsatkiçiga beriş",
+            "options": [
+              "C da aniq tur aylantiriş kerak, C++ da public merosda avtomatik",
+              "Ikkalasida aylantiriş kerak",
+              "C++ da mumkin emas",
+              "C da avtomatik"
+            ],
+            "answer": 0,
+            "explanation": "C++ kompilyatori meros munosabatini biladi.",
+            "code": "// C:   Hayvon *h = (Hayvon *)&mushuk;\n// C++: Hayvon *h = &mushuk;"
+          },
+          {
+            "type": "concept",
+            "q": "Abstrakt klass nima uçun kerak?",
+            "options": [
+              "Umumiy interfeysni belgilaş uçun — hosila klasslar uni amalga oşiradi",
+              "Xotira tejaş uçun",
+              "Tezlik uçun",
+              "Fayllar uçun"
+            ],
+            "answer": 0,
+            "explanation": "Masalan Şakl: yuza() bor, lekin har bir şakl özi hisoblaydi."
+          },
+          {
+            "type": "dual_diff",
+            "q": "Destruktorni dinamik tanlaş",
+            "options": [
+              "C da destroy funksiya körsatkiçi; C++ da virtual destruktor",
+              "Ikkalasida avtomatik",
+              "C da virtual destruktor",
+              "Kerak emas"
+            ],
+            "answer": 0,
+            "explanation": "Asos körsatkiçi orqali öçirişda muhim."
+          },
+          {
+            "type": "multiple_choice",
+            "q": "\"is-a\" munosabati qaysi?",
+            "options": [
+              "It — bu Hayvon",
+              "Maşinada dvigatel bor",
+              "Kitobda sahifa bor",
+              "Talabada daftar bor"
+            ],
+            "answer": 0,
+            "explanation": "\"has-a\" munosabati meros emas, maydon bilan ifodalanadi."
+          },
+          {
+            "type": "predict_output",
+            "q": "Ikkala variant ham nima çiqaradi?",
+            "options": [
+              "7",
+              "5",
+              "4",
+              "3"
+            ],
+            "answer": 0,
+            "explanation": "3·1·1 + 2·2 = 7.",
+            "code": "// C:   şakllar[i].yuza(&şakllar[i])  — doira(r=1), kvadrat(a=2)\n// C++: s->yuza()                      — Doira(1), Kvadrat(2)\n// pi = 3, jami yuza = ?"
+          },
+          {
+            "type": "concept",
+            "q": "Polimorfizmning asosiy foydasi:",
+            "options": [
+              "Yangi tur qöşilganda umumiy kod özgarmaydi",
+              "Kod tezroq işlaydi",
+              "Xotira kamroq",
+              "Kompilyatsiya tezlaşadi"
+            ],
+            "answer": 0,
+            "explanation": "Bitta sikl barça şakllar uçun işlaydi."
+          }
+        ]
+      }
+    },
+    {
       "id": 99,
       "moduleId": "module_final_exam",
       "title": "Yakuniy: Yakuniy Imtihon (Final Comprehensive Exam)",
-      "desc": "Ikki semestr böyiça barça 28 ta modul mavzularini töliq qamrab oluvçi 50 ta maxsus saralangan kodli test va amaliy savollar majmui.",
+      "desc": "Ikki semestr böyiça barça 30 ta modul mavzularini töliq qamrab oluvçi 50 ta maxsus saralangan kodli test va amaliy savollar majmui.",
       "icon": "🎓",
       "requiredXp": 0,
       "isFinalExam": true,
